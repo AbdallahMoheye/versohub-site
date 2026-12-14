@@ -6,6 +6,7 @@
 All copy lives in CONTENT below, so the two languages stay in step and every product fact sits
 in one place. The output is plain HTML that GitHub Pages serves as-is; commit it with this file.
 """
+import json
 from html import escape
 from pathlib import Path
 
@@ -44,7 +45,7 @@ def svg(name, cls=""):
 # Do not add features, numbers or ratings here that the apps do not have.
 PRODUCTS = [
     {
-        "id": "masroof",
+        "id": "masroof", "schema_cat": "FinanceApplication",
         "play": "https://play.google.com/store/apps/details?id=com.moheyapps.masroof",
         "privacy": "https://masroof-notify.abdallahmohey.workers.dev/privacy",
         "ar": {
@@ -63,26 +64,28 @@ PRODUCTS = [
         },
     },
     {
-        "id": "sirr",
+        "id": "sirr", "schema_cat": "SecurityApplication",
         "play": "https://play.google.com/store/apps/details?id=com.moheyapps.sirr",
         "privacy": "https://gist.github.com/AbdallahMoheye/eae216d3cbd990fd956d2783ea7c8fcb",
         "ar": {
-            "name": "سر", "cat": "مدير الباسوردات",
-            "desc": "خزنة الباسوردات والكروت، متشفرة بالكامل على موبايلك، ومعاها نسخة احتياطية على Drive بتاعك.",
-            "points": ["تشفير <span class=\"ltr\">AES-256-GCM</span> بمفتاح من <span class=\"ltr\">Argon2id</span>، والباسورد الرئيسي مش بيتحفظ",
-                       "ملء تلقائي في التطبيقات، وفتح بالبصمة",
-                       "فحص أمان للباسوردات الضعيفة والمكررة والمسرّبة"],
+            "name": "سِرّ", "cat": "مدير باسوردات وخزنة آمنة",
+            "tag": "أسرارك الرقمية، محفوظة بأمان.",
+            "desc": "مكان آمن تحفظ فيه باسورداتك وأسرارك الرقمية وتديرها، متشفّر بالكامل على موبايلك.",
+            "points": ["تشفير <span class=\"ltr\">AES-256</span> بمفتاح من الباسورد الرئيسي (<span class=\"ltr\">Argon2id</span>)، من غير سيرفرات ولا إعلانات ولا تتبّع",
+                       "ملء تلقائي في التطبيقات والمواقع، وفتح بالبصمة، وأكواد التحقق بخطوتين (2FA) جوه التطبيق",
+                       "فحص أمان للباسوردات الضعيفة والمكررة والقديمة والمسرّبة، ومولّد باسوردات"],
         },
         "en": {
-            "name": "Sirr", "cat": "Password manager",
-            "desc": "A vault for your passwords and cards, fully encrypted on your phone, with a backup on your own Drive.",
-            "points": ["AES-256-GCM with an Argon2id key; your master password is never stored",
-                       "Autofill in your apps, and fingerprint unlock",
-                       "A security check for weak, reused and leaked passwords"],
+            "name": "Sirr", "cat": "Password Manager & Secure Vault",
+            "tag": "Your Digital Secrets. Securely Stored.",
+            "desc": "A secure place to store and manage your passwords and digital secrets, encrypted on your phone.",
+            "points": ["AES-256 encryption with a key derived from your master password (Argon2id); no servers, no ads, no tracking",
+                       "Autofill in apps and websites, fingerprint unlock, and built-in two-factor (2FA) codes",
+                       "A security check-up for weak, reused, old and leaked passwords, plus a password generator"],
         },
     },
     {
-        "id": "ishtirakati",
+        "id": "ishtirakati", "schema_cat": "FinanceApplication",
         "play": "https://play.google.com/store/apps/details?id=com.moheyapps.ishtirakati",
         "privacy": "https://curadex.app/ishtirakati/privacy.html",
         "ar": {
@@ -101,7 +104,7 @@ PRODUCTS = [
         },
     },
     {
-        "id": "curadex",
+        "id": "curadex", "schema_cat": "HealthApplication",
         "site": "https://curadex.app",
         "privacy": "https://curadex.app/privacy.html",
         "ar": {
@@ -125,7 +128,7 @@ T = {
     "ar": {
         "dir": "rtl", "path": "/", "other": "en", "other_path": "/en/", "other_label": "English", "other_short": "EN",
         "title": "VersoHub: تكنولوجيا بتخلّي حياتك أبسط",
-        "desc": "VersoHub استوديو مستقل بيعمل تطبيقات بتحل مشاكل حقيقية وبتحترم خصوصيتك: مصروف البيت، سر، اشتراكاتي، وCuradex.",
+        "desc": "VersoHub استوديو مستقل بيعمل تطبيقات بتحل مشاكل حقيقية وبتحترم خصوصيتك: مصروف البيت، سِرّ لإدارة الباسوردات، اشتراكاتي، وCuradex.",
         "og_locale": "ar_EG", "skip": "تخطي للمحتوى",
         "nav": [("#products", "التطبيقات"), ("#privacy", "الخصوصية"), ("#about", "عن VersoHub"), ("#contact", "تواصل")],
         "menu": "القائمة",
@@ -150,7 +153,7 @@ T = {
         "priv_kicker": "الخصوصية", "priv_h": "خصوصيتك مش ميزة إضافية",
         "priv_p": "بنبني كل تطبيق على فكرة واحدة: بياناتك بتاعتك إنت.",
         "priv": [("nosale", "مش بنبيع بياناتك", "بياناتك بتفضل بتاعتك، ومش بنبيعها لأي حد."),
-                 ("lock", "التشفير على موبايلك", "سر بيشفّر كل حاجة على موبايلك قبل أي نسخة احتياطية، والباسورد الرئيسي مش بيتحفظ في أي مكان."),
+                 ("lock", "التشفير على موبايلك", "سِرّ بيشفّر كل حاجة على موبايلك قبل أي نسخة احتياطية، والباسورد الرئيسي مش بيتحفظ في أي مكان."),
                  ("phone", "على جهازك لما ينفع", "تذكيرات اشتراكاتي بتشتغل على الموبايل نفسه، من غير سيرفر."),
                  ("trash", "تحذف حسابك وقت ما تحب", "من جوه أي تطبيق: الإعدادات ← حذف حسابي، أو ابعتلنا وإحنا نحذفه.")],
         "priv_policies": "سياسات الخصوصية:",
@@ -158,7 +161,7 @@ T = {
         "about_big": "VersoHub استوديو صغير ومستقل بيعمل تطبيقات <em>للحياة اليومية</em>: البيت، والفلوس، والأمان، والصحة.",
         "about_body": ["بنبدأ من مشكلة حقيقية بنقابلها كل يوم، ونعمل لها أبسط حل ممكن. مفيش مميزات للاستعراض، ومفيش بيانات بتتجمع من غير سبب.",
                        "تطبيقاتنا متاحة على أندرويد، ومكتوبة بالعربي من الأول، ومعظمها بالإنجليزي كمان."],
-        "facts": [("٤ تطبيقات", "مصروف البيت، سر، اشتراكاتي، Curadex"), ("أندرويد", "على Google Play"), ("عربي وإنجليزي", "واجهات باللغتين")],
+        "facts": [("٤ تطبيقات", "مصروف البيت، سِرّ، اشتراكاتي، Curadex"), ("أندرويد", "على Google Play"), ("عربي وإنجليزي", "واجهات باللغتين")],
         "contact_h": "تواصل معانا", "contact_p": "أي سؤال أو مشكلة أو اقتراح، ابعتلنا وهنرد عليك.",
         "contact_note": "لحذف حسابك وبياناتك من أي تطبيق: من جوه التطبيق ← الإعدادات ← حذف حسابي، أو ابعتلنا من نفس الإيميل المسجّل بيه وهنحذفها لك.",
         "f_tag": "تكنولوجيا بتخلّي حياتك أبسط.",
@@ -168,7 +171,7 @@ T = {
     "en": {
         "dir": "ltr", "path": "/en/", "other": "ar", "other_path": "/", "other_label": "العربية", "other_short": "ع",
         "title": "VersoHub: Technology that makes everyday life simpler",
-        "desc": "VersoHub is an independent studio building thoughtful apps that solve real problems and respect your privacy: Masroof El Beit, Sirr, Ishtirakati and Curadex.",
+        "desc": "VersoHub is an independent studio building thoughtful apps that solve real problems and respect your privacy: Masroof El Beit, Sirr (password manager & secure vault), Ishtirakati and Curadex.",
         "og_locale": "en_US", "skip": "Skip to content",
         "nav": [("#products", "Products"), ("#privacy", "Privacy"), ("#about", "About"), ("#contact", "Contact")],
         "menu": "Menu",
@@ -231,6 +234,7 @@ def product_card(p, lang, t):
           <div><h3>{escape(c["name"])}</h3><div class="p-cat">{escape(c["cat"])}</div></div>
           {pill}
         </div>
+        {f'<p class="p-tag">{escape(c["tag"])}</p>' if c.get("tag") else ""}
         <p class="p-desc">{escape(c["desc"])}</p>
         <ul class="p-list">{pts}</ul>
         <div class="p-actions">{"".join(acts)}</div>
@@ -261,9 +265,18 @@ def page(lang):
     f_company = (f'<li><a href="#about">{escape(t["nav"][2][1])}</a></li>'
                  f'<li><a href="mailto:{EMAIL}" class="ltr">{EMAIL}</a></li>'
                  f'<li><a href="{t["other_path"]}" hreflang="{t["other"]}" lang="{t["other"]}">{t["other_label"]}</a></li>')
-    ld = ('{"@context":"https://schema.org","@type":"Organization","name":"VersoHub","alternateName":"فيرسو هب",'
-          f'"url":"{SITE}/","logo":"{SITE}/assets/img/mark.svg","email":"{EMAIL}",'
-          '"sameAs":["https://curadex.app"]}')
+    org = {"@type": "Organization", "@id": SITE + "/#org", "name": "VersoHub", "alternateName": "فيرسو هب",
+           "url": SITE + "/", "logo": SITE + "/assets/img/mark.svg", "email": EMAIL, "sameAs": ["https://curadex.app"]}
+    apps = []
+    for p in PRODUCTS:
+        c = p[lang]
+        app = {"@type": "MobileApplication", "name": c["name"], "applicationCategory": p["schema_cat"],
+               "operatingSystem": "Android", "description": c["desc"], "publisher": {"@id": SITE + "/#org"},
+               "url": p.get("play") or p.get("site")}
+        if c.get("cat"):
+            app["alternativeHeadline"] = c["cat"]
+        apps.append(app)
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [org] + apps}, ensure_ascii=False, separators=(",", ":"))
 
     return f'''<!DOCTYPE html>
 <html lang="{lang}" dir="{t["dir"]}" class="no-js">

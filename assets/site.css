@@ -179,6 +179,7 @@ h2.kicker { line-height: 1.4; }
 .p-top h3 { font-size: 22px; }
 .p-cat { color: var(--dim); font-size: 14px; margin-top: 2px; }
 .pill { margin-inline-start: auto; align-self: flex-start; font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(var(--tint), .4); color: rgb(var(--tint)); background: rgba(var(--tint), .08); white-space: nowrap; }
+.p-tag { color: rgb(var(--tint)); font-size: 15.5px; font-weight: 600; margin-bottom: -10px; }
 .p-desc { color: var(--muted); font-size: 16px; }
 .p-list { display: grid; gap: 10px; }
 .p-list li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; font-size: 15px; color: #cfdcd8; }
