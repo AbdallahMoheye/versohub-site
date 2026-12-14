@@ -1,412 +1,697 @@
 #!/usr/bin/env python3
 """Builds the static VersoHub site.
 
-    python3 build.py        -> writes index.html (Arabic, RTL) and en/index.html (English, LTR)
+    python3 build.py
 
-All copy lives in CONTENT below, so the two languages stay in step and every product fact sits
-in one place. The output is plain HTML that GitHub Pages serves as-is; commit it with this file.
+Writes every page in Arabic (at /) and English (at /en/), plus sitemap.xml and 404.html.
+Copy and product facts live in content.py; this file only holds layout. The output is plain
+HTML that GitHub Pages serves as-is: commit it together with the sources.
 """
+import json
 from html import escape
 from pathlib import Path
 
-ROOT = Path(__file__).parent
-SITE = "https://versohub.net"
-EMAIL = "support@versohub.net"
-YEAR = 2026
+from content import EMAIL, PRODUCTS, SITE, T, YEAR
 
-# --- icons (inline SVG, stroke style) ---------------------------------------------------------
+ROOT = Path(__file__).parent
+LANGS = ("ar", "en")
+FONT_PRELOAD = {"ar": "ibm-plex-sans-arabic-arabic-600-normal.woff2", "en": "inter-latin-wght-normal.woff2"}
+
+# --- icons (24px stroke icons, drawn for this site) ----------------------------------------------
 I = {
     "check": '<path d="M20 6 9 17l-5-5"/>',
     "arrow": '<path d="M5 12h14M13 5l7 7-7 7"/>',
+    "out": '<path d="M7 17 17 7M8 7h9v9"/>',
     "mail": '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>',
     "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
-    "menu": '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    "menu": '<path d="M4 8h16M4 16h16"/>',
+    "close": '<path d="M6 6l12 12M18 6 6 18"/>',
     "lock": '<rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
     "shield": '<path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>',
-    "spark": '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
+    "spark": '<path d="M12 3c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7Z"/>',
     "lang": '<path d="M4 5h8M8 3v2M6 5c0 4 2.5 7 6 8M10 5c0 4-3 7-6 8"/><path d="m13 21 4-9 4 9M14.5 18h5"/>',
     "phone": '<rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18h2"/>',
     "trash": '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
     "nosale": '<circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/>',
     "download": '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
-    "doc": '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+    "list": '<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/>',
+    "receipt": '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+    "plus": '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+    "wallet": '<path d="M4 7a2 2 0 0 1 2-2h11v4"/><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M16 13h1"/>',
+    "bell": '<path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+    "archive": '<rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10h14V9M10 13h4"/>',
+    "finger": '<path d="M7 11a5 5 0 0 1 10 0v2M12 11v4c0 2 .5 4 2 6M9 13c0 3 .5 5 2 7M15 16c0 1.6.3 3 .9 4.2M4.5 15c.3-2 .5-3 .5-4a7 7 0 0 1 12-4.9"/>',
+    "key": '<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3M14 9l2 2"/>',
+    "folder": '<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2h8.5A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/>',
+    "chart": '<path d="M4 20V4M4 20h16"/><path d="m8 15 3-4 3 2 5-6"/>',
+    "repeat": '<path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/>',
+    "coins": '<ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><path d="M9 15v2c0 1.7 2.7 3 6 3s6-1.3 6-3v-5c0-1.7-2.7-3-6-3"/>',
+    "people": '<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .6 3 2.8 3 6"/>',
+    "chat": '<path d="M4 18.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H7z"/><path d="M8 9h8M8 13h5"/>',
+    "share": '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+    "target": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    "info": '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
 }
 
 
-def svg(name, cls=""):
+def svg(name, cls="i"):
+    return (f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{I[name]}</svg>')
+
+
+# --- URLs -------------------------------------------------------------------------------------------
+def href(lang, page=""):
+    """Root-relative URL of a page: href('en', 'products/sirr/') -> '/en/products/sirr/'."""
+    return ("/en/" if lang == "en" else "/") + page
+
+
+def ext(url, label, cls="", extra=""):
     c = f' class="{cls}"' if cls else ""
-    return (f'<svg{c} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
-            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I[name]}</svg>')
+    return f'<a{c} href="{url}" rel="noopener" target="_blank"{extra}>{label}</a>'
 
 
-# --- content -----------------------------------------------------------------------------------
-# Product facts come from each app's store listing / README and the previous versohub.net page.
-# Do not add features, numbers or ratings here that the apps do not have.
-PRODUCTS = [
-    {
-        "id": "masroof",
-        "play": "https://play.google.com/store/apps/details?id=com.moheyapps.masroof",
-        "privacy": "https://masroof-notify.abdallahmohey.workers.dev/privacy",
-        "ar": {
-            "name": "مصروف البيت", "cat": "ميزانية البيت",
-            "desc": "مصروف البيت بين الزوج والزوجة: الطلبات والدفعات والسُلف وكشف «دفعت عنه» في مكان واحد.",
-            "points": ["طلب الشهر بيتكرر كل شهر، وبيتبعت بضغطة واحدة",
-                       "السداد كامل أو جزئي، بإنستاباي أو تحويل أو كاش، مع صورة التحويل",
-                       "إشعار فوري عند كل طلب أو سداد أو تعديل"],
-        },
-        "en": {
-            "name": "Masroof El Beit", "cat": "Household budget",
-            "desc": "The household budget between husband and wife: requests, payments, advances and a “paid on your behalf” statement in one place.",
-            "points": ["A monthly list that repeats itself and is sent with one tap",
-                       "Settle in full or in part by InstaPay, bank transfer or cash, with a photo of the transfer",
-                       "An instant notification for every request, payment or edit"],
-        },
-    },
-    {
-        "id": "sirr",
-        "play": "https://play.google.com/store/apps/details?id=com.moheyapps.sirr",
-        "privacy": "https://gist.github.com/AbdallahMoheye/eae216d3cbd990fd956d2783ea7c8fcb",
-        "ar": {
-            "name": "سر", "cat": "مدير الباسوردات",
-            "desc": "خزنة الباسوردات والكروت، متشفرة بالكامل على موبايلك، ومعاها نسخة احتياطية على Drive بتاعك.",
-            "points": ["تشفير <span class=\"ltr\">AES-256-GCM</span> بمفتاح من <span class=\"ltr\">Argon2id</span>، والباسورد الرئيسي مش بيتحفظ",
-                       "ملء تلقائي في التطبيقات، وفتح بالبصمة",
-                       "فحص أمان للباسوردات الضعيفة والمكررة والمسرّبة"],
-        },
-        "en": {
-            "name": "Sirr", "cat": "Password manager",
-            "desc": "A vault for your passwords and cards, fully encrypted on your phone, with a backup on your own Drive.",
-            "points": ["AES-256-GCM with an Argon2id key; your master password is never stored",
-                       "Autofill in your apps, and fingerprint unlock",
-                       "A security check for weak, reused and leaked passwords"],
-        },
-    },
-    {
-        "id": "ishtirakati",
-        "play": "https://play.google.com/store/apps/details?id=com.moheyapps.ishtirakati",
-        "privacy": "https://curadex.app/ishtirakati/privacy.html",
-        "ar": {
-            "name": "اشتراكاتي", "cat": "الاشتراكات والجمعيات",
-            "desc": "كل اشتراكاتك والجمعيات ومواعيد دفعها، مع تذكير قبل كل قسط.",
-            "points": ["الاشتراكات والأقساط والفواتير، وبالدولار واليورو بسعرك ورسوم البنك",
-                       "الجمعيات: دورك في القبض، وموقفك ليك ولا عليك",
-                       "تذكيرات على الموبايل نفسه، وقفل بالبصمة"],
-        },
-        "en": {
-            "name": "Ishtirakati", "cat": "Subscriptions & savings circles",
-            "desc": "All your subscriptions and savings circles (gam‘eyas) and their due dates, with a reminder before every payment.",
-            "points": ["Subscriptions, instalments and bills, including USD and EUR at your rate plus bank fees",
-                       "Savings circles: your payout turn, and whether you are owed or owing",
-                       "Reminders right on your phone, and fingerprint lock"],
-        },
-    },
-    {
-        "id": "curadex",
-        "site": "https://curadex.app",
-        "privacy": "https://curadex.app/privacy.html",
-        "ar": {
-            "name": "Curadex: ملفك الطبي", "cat": "الملف الطبي للعيلة", "pill": "قريباً",
-            "desc": "تحاليلك وأشعتك وأدويتك لكل أفراد العيلة، مع قراءة ذكية للنتايج.",
-            "points": ["صوّر التحليل، والذكاء الاصطناعي يقارن القيم بالمعدلات الطبيعية",
-                       "ملف لكل تخصص، وملف طبي لكل فرد في العيلة",
-                       "شارك ملفك مع الطبيب: شاشة عرض، أو PDF، أو رابط تقدر توقفه"],
-        },
-        "en": {
-            "name": "Curadex", "cat": "Family health records", "pill": "Coming soon",
-            "desc": "Lab results, scans and medicines for every family member, with smart reading of the results.",
-            "points": ["Photograph a lab result and AI compares each value with its normal range",
-                       "A file for each specialty, and a medical profile for each family member",
-                       "Share with your doctor: a show-the-doctor screen, a PDF, or a link you can turn off"],
-        },
-    },
-]
-
-T = {
-    "ar": {
-        "dir": "rtl", "path": "/", "other": "en", "other_path": "/en/", "other_label": "English", "other_short": "EN",
-        "title": "VersoHub: تكنولوجيا بتخلّي حياتك أبسط",
-        "desc": "VersoHub استوديو مستقل بيعمل تطبيقات بتحل مشاكل حقيقية وبتحترم خصوصيتك: مصروف البيت، سر، اشتراكاتي، وCuradex.",
-        "og_locale": "ar_EG", "skip": "تخطي للمحتوى",
-        "nav": [("#products", "التطبيقات"), ("#privacy", "الخصوصية"), ("#about", "عن VersoHub"), ("#contact", "تواصل")],
-        "menu": "القائمة",
-        "eyebrow": "استوديو منتجات رقمية مستقل",
-        "h1": 'تكنولوجيا <span class="grad">بتخلّي حياتك أبسط.</span>',
-        "lead": "بنعمل منتجات رقمية مدروسة بتحل مشاكل حقيقية وبتحترم خصوصيتك.",
-        "cta1": "شوف تطبيقاتنا", "cta2": "تواصل معانا",
-        "notes": ["بالعربي أولاً", "بياناتك مش للبيع", "أندرويد على Google Play"],
-        "pillars_kicker": "طريقتنا",
-        "pillars": [("spark", "بسيط عن قصد", "كل تطبيق بيعمل حاجة واحدة كويس، من غير زحمة ولا خطوات ملهاش لازمة."),
-                    ("lang", "بالعربي أولاً", "مصممين للحياة اليومية عندنا: الجمعيات، مصروف البيت، وإنستاباي."),
-                    ("shield", "خصوصيتك الأساس", "بياناتك بتاعتك. مش بنبيعها لحد، وتقدر تحذفها في أي وقت.")],
-        "prod_kicker": "التطبيقات", "prod_h": "أربع تطبيقات، كل واحد بيحل مشكلة",
-        "prod_p": "من حساب البيت لحد ملفك الطبي، كل تطبيق معمول عشان يوفّر وقتك ويريّح دماغك.",
-        "gp_small": "نزّله من", "privacy_link": "سياسة الخصوصية", "site_link": "الموقع",
-        "spot_kicker": "نظرة من جوه", "spot_h": "Curadex: ملفك الطبي وملف عيلتك في مكان واحد",
-        "spot_p": "احفظ التحاليل والأشعات والروشتات، ونظّمها حسب التخصص، واعرضها على طبيبك في ثواني.",
-        "spot_points": ["قراءة التحاليل بالذكاء الاصطناعي بلغة سهلة",
-                        "متابعة الضغط والسكر بنظرة واحدة",
-                        "شاشة «العرض على الطبيب» بخط كبير وواضح"],
-        "spot_cta": "اعرف أكتر على curadex.app", "shot_alt": "صورة من تطبيق Curadex",
-        "priv_kicker": "الخصوصية", "priv_h": "خصوصيتك مش ميزة إضافية",
-        "priv_p": "بنبني كل تطبيق على فكرة واحدة: بياناتك بتاعتك إنت.",
-        "priv": [("nosale", "مش بنبيع بياناتك", "بياناتك بتفضل بتاعتك، ومش بنبيعها لأي حد."),
-                 ("lock", "التشفير على موبايلك", "سر بيشفّر كل حاجة على موبايلك قبل أي نسخة احتياطية، والباسورد الرئيسي مش بيتحفظ في أي مكان."),
-                 ("phone", "على جهازك لما ينفع", "تذكيرات اشتراكاتي بتشتغل على الموبايل نفسه، من غير سيرفر."),
-                 ("trash", "تحذف حسابك وقت ما تحب", "من جوه أي تطبيق: الإعدادات ← حذف حسابي، أو ابعتلنا وإحنا نحذفه.")],
-        "priv_policies": "سياسات الخصوصية:",
-        "about_kicker": "عن VersoHub",
-        "about_big": "VersoHub استوديو صغير ومستقل بيعمل تطبيقات <em>للحياة اليومية</em>: البيت، والفلوس، والأمان، والصحة.",
-        "about_body": ["بنبدأ من مشكلة حقيقية بنقابلها كل يوم، ونعمل لها أبسط حل ممكن. مفيش مميزات للاستعراض، ومفيش بيانات بتتجمع من غير سبب.",
-                       "تطبيقاتنا متاحة على أندرويد، ومكتوبة بالعربي من الأول، ومعظمها بالإنجليزي كمان."],
-        "facts": [("٤ تطبيقات", "مصروف البيت، سر، اشتراكاتي، Curadex"), ("أندرويد", "على Google Play"), ("عربي وإنجليزي", "واجهات باللغتين")],
-        "contact_h": "تواصل معانا", "contact_p": "أي سؤال أو مشكلة أو اقتراح، ابعتلنا وهنرد عليك.",
-        "contact_note": "لحذف حسابك وبياناتك من أي تطبيق: من جوه التطبيق ← الإعدادات ← حذف حسابي، أو ابعتلنا من نفس الإيميل المسجّل بيه وهنحذفها لك.",
-        "f_tag": "تكنولوجيا بتخلّي حياتك أبسط.",
-        "f_products": "التطبيقات", "f_privacy": "الخصوصية", "f_company": "VersoHub",
-        "f_rights": f"© {YEAR} VersoHub · فيرسو هب", "f_made": "تطبيقات بتحترم خصوصيتك.",
-    },
-    "en": {
-        "dir": "ltr", "path": "/en/", "other": "ar", "other_path": "/", "other_label": "العربية", "other_short": "ع",
-        "title": "VersoHub: Technology that makes everyday life simpler",
-        "desc": "VersoHub is an independent studio building thoughtful apps that solve real problems and respect your privacy: Masroof El Beit, Sirr, Ishtirakati and Curadex.",
-        "og_locale": "en_US", "skip": "Skip to content",
-        "nav": [("#products", "Products"), ("#privacy", "Privacy"), ("#about", "About"), ("#contact", "Contact")],
-        "menu": "Menu",
-        "eyebrow": "Independent digital product studio",
-        "h1": 'Technology that makes <span class="grad">everyday life simpler.</span>',
-        "lead": "We build thoughtful digital products that solve real problems and respect your privacy.",
-        "cta1": "Explore our apps", "cta2": "Get in touch",
-        "notes": ["Arabic first", "Your data is not for sale", "Android, on Google Play"],
-        "pillars_kicker": "How we work",
-        "pillars": [("spark", "Simple on purpose", "Each app does one job well, without clutter or needless steps."),
-                    ("lang", "Arabic first", "Designed for everyday life in Egypt and the Arab world: savings circles, household budgets, InstaPay."),
-                    ("shield", "Privacy at the core", "Your data is yours. We don’t sell it, and you can delete it at any time.")],
-        "prod_kicker": "Products", "prod_h": "Four apps, each solving a real problem",
-        "prod_p": "From the household budget to your family’s medical file, every app is made to save you time and worry.",
-        "gp_small": "Get it on", "privacy_link": "Privacy policy", "site_link": "Website",
-        "spot_kicker": "A closer look", "spot_h": "Curadex: your family’s medical file, in one place",
-        "spot_p": "Keep lab results, scans and prescriptions, organise them by specialty, and show them to your doctor in seconds.",
-        "spot_points": ["AI reading of lab results, in plain language",
-                        "Blood pressure and sugar at a glance",
-                        "A large, clear “show the doctor” screen"],
-        "spot_cta": "Learn more at curadex.app", "shot_alt": "Screenshot of the Curadex app",
-        "priv_kicker": "Privacy", "priv_h": "Privacy is not an add-on",
-        "priv_p": "Every app starts from one idea: your data belongs to you.",
-        "priv": [("nosale", "We don’t sell your data", "Your data stays yours, and we don’t sell it to anyone."),
-                 ("lock", "Encrypted on your phone", "Sirr encrypts everything on your phone before any backup, and your master password is never stored anywhere."),
-                 ("phone", "On your device where possible", "Ishtirakati’s reminders run on the phone itself, with no server."),
-                 ("trash", "Delete your account any time", "In any app: Settings → Delete my account, or email us and we will delete it.")],
-        "priv_policies": "Privacy policies:",
-        "about_kicker": "About VersoHub",
-        "about_big": "VersoHub is a small, independent studio making apps for <em>everyday life</em>: home, money, security and health.",
-        "about_body": ["We start from a real problem we meet every day and build the simplest solution we can. No features for show, and no data collected without a reason.",
-                       "Our apps are on Android, written in Arabic from day one, and most are in English too."],
-        "facts": [("4 apps", "Masroof El Beit, Sirr, Ishtirakati, Curadex"), ("Android", "On Google Play"), ("Arabic & English", "Bilingual interfaces")],
-        "contact_h": "Get in touch", "contact_p": "Questions, problems or ideas: write to us and we will reply.",
-        "contact_note": "To delete your account and data from any app: in the app, Settings → Delete my account, or email us from the address you signed up with and we will delete it for you.",
-        "f_tag": "Technology that makes everyday life simpler.",
-        "f_products": "Products", "f_privacy": "Privacy", "f_company": "VersoHub",
-        "f_rights": f"© {YEAR} VersoHub", "f_made": "Apps that respect your privacy.",
-    },
-}
+def mailto(addr, cls="", inner=None):
+    c = f' class="{cls}"' if cls else ""
+    return f'<a{c} href="mailto:{addr}">{inner or f'<span class="ltr">{addr}</span>'}</a>'
 
 
-def product_card(p, lang, t):
+def esc(x):
+    return escape(x, quote=False)
+
+
+# --- shared components ------------------------------------------------------------------------------
+def brand(lang, t):
+    return (f'<a class="brand" href="{href(lang)}" aria-label="{escape(t["brand_alt"])}">'
+            f'<img src="/assets/img/mark.svg" width="28" height="28" alt="">'
+            f'<span class="wordmark" dir="ltr">Verso<b>Hub</b></span></a>')
+
+
+def app_icon(p, size=56, cls="app-icon", lazy=True):
+    load = ' loading="lazy"' if lazy else ""
+    return (f'<img class="{cls}" src="/assets/img/{p["id"]}-256.webp" width="{size}" height="{size}" '
+            f'alt=""{load} decoding="async">')
+
+
+def status_chip(p, t):
+    if p["status"] == "soon":
+        return f'<span class="chip chip-soon">{esc(t["soon"])}</span>'
+    return f'<span class="chip">{esc(t["on_play"])}</span>'
+
+
+def play_button(p, lang, t, cls=""):
+    name = p[lang]["name"]
+    return (f'<a class="store {cls}" href="{p["play"]}" rel="noopener" target="_blank" '
+            f'aria-label="{escape(name)}: {escape(t["gp_small"])} Google Play">{svg("download")}'
+            f'<span><small>{esc(t["gp_small"])}</small><b>Google Play</b></span></a>')
+
+
+def header(lang, t, current, other_url):
+    items = [("home", href(lang)), ("products", href(lang, "products/")),
+             ("about", href(lang, "about/")), ("support", href(lang, "support/"))]
+    links = "".join(
+        f'<a href="{u}"{' aria-current="page"' if k == current else ""}>{esc(t["nav"][k])}</a>' for k, u in items)
+    return f'''<header class="site-header">
+  <div class="wrap header-inner">
+    {brand(lang, t)}
+    <nav class="nav" id="site-nav" aria-label="{escape(t["menu"])}">
+      <div class="nav-links">{links}</div>
+      <a class="lang" href="{other_url}" hreflang="{t["other"]}" lang="{t["other"]}">{svg("globe")}<span>{t["other_label"]}</span></a>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="{escape(t["menu"])}" data-open-label="{escape(t["menu"])}" data-close-label="{escape(t["close"])}">{svg("menu", "i i-open")}{svg("close", "i i-close")}</button>
+  </div>
+</header>'''
+
+
+def footer(lang, t, other_url):
+    prods = "".join(f'<li><a href="{href(lang, "products/" + p["id"] + "/")}">{esc(p[lang]["name"])}</a></li>'
+                    for p in PRODUCTS)
+    company = (f'<li><a href="{href(lang, "about/")}">{esc(t["nav"]["about"])}</a></li>'
+               f'<li><a href="{href(lang, "support/")}">{esc(t["nav"]["support"])}</a></li>'
+               f'<li><a href="mailto:{EMAIL}"><span class="ltr">{EMAIL}</span></a></li>')
+    legal = (f'<li><a href="{href(lang, "privacy/")}">{esc(t["f_privacy"])}</a></li>'
+             f'<li><a href="{href(lang, "terms/")}">{esc(t["f_terms"])}</a></li>'
+             f'<li><a href="{other_url}" hreflang="{t["other"]}" lang="{t["other"]}">{t["other_label"]}</a></li>')
+    return f'''<footer class="site-footer">
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand">{brand(lang, t)}<p>{esc(t["brand_line"])}</p></div>
+      <nav aria-label="{escape(t["f_products"])}"><h2 class="f-h">{esc(t["f_products"])}</h2><ul>{prods}</ul></nav>
+      <nav aria-label="{escape(t["f_company"])}"><h2 class="f-h">{esc(t["f_company"])}</h2><ul>{company}</ul></nav>
+      <nav aria-label="{escape(t["f_legal"])}"><h2 class="f-h">{esc(t["f_legal"])}</h2><ul>{legal}</ul></nav>
+    </div>
+    <div class="f-bottom"><span>{esc(t["f_rights"])}</span><span>{esc(t["tagline"])}</span></div>
+  </div>
+</footer>'''
+
+
+def section_head(kicker, h, p=None, h_id=None, tag="h2", center=False):
+    i = f' id="{h_id}"' if h_id else ""
+    c = " center" if center else ""
+    para = f"<p>{esc(p)}</p>" if p else ""
+    return f'<div class="section-head{c} reveal"><span class="kicker">{esc(kicker)}</span><{tag}{i}>{esc(h)}</{tag}>{para}</div>'
+
+
+def check_list(items, cls="checks"):
+    # items may contain trusted inline markup (<span class="ltr">) from content.py
+    return f'<ul class="{cls}">' + "".join(f"<li>{svg('check')}<span>{x}</span></li>" for x in items) + "</ul>"
+
+
+def product_card(p, lang, t, heading="h3", anchor=True):
     c = p[lang]
-    pts = "".join(f"<li>{svg('check')}<span>{x}</span></li>" for x in c["points"])
-    pill = f'<span class="pill">{escape(c["pill"])}</span>' if c.get("pill") else ""
-    acts = []
-    if p.get("play"):
-        acts.append(f'<a class="gp" href="{p["play"]}" rel="noopener" target="_blank" '
-                    f'aria-label="{escape(c["name"])}: Google Play">{svg("download")}'
-                    f'<span><small>{t["gp_small"]}</small>Google Play</span></a>')
-    if p.get("site"):
-        acts.append(f'<a class="btn btn-ghost btn-sm" href="{p["site"]}" rel="noopener" target="_blank">'
-                    f'<span class="ltr">curadex.app</span>{svg("arrow", "flip")}</a>')
-    acts.append(f'<a class="text-link" href="{p["privacy"]}" rel="noopener" target="_blank">{t["privacy_link"]}</a>')
-    return f'''
-      <article class="product reveal" data-app="{p["id"]}" id="{p["id"]}">
-        <div class="p-top">
-          <img src="{{a}}img/{p["id"]}-256.webp" width="64" height="64" alt="" loading="lazy" decoding="async">
-          <div><h3>{escape(c["name"])}</h3><div class="p-cat">{escape(c["cat"])}</div></div>
-          {pill}
-        </div>
-        <p class="p-desc">{escape(c["desc"])}</p>
-        <ul class="p-list">{pts}</ul>
-        <div class="p-actions">{"".join(acts)}</div>
-      </article>'''
+    url = href(lang, f"products/{p['id']}/")
+    aid = f' id="{p["id"]}"' if anchor else ""
+    return f'''<article class="product-card reveal" style="--tint:{p["tint"]};--soft:{p["soft"]}"{aid}>
+  <div class="pc-head">
+    {app_icon(p, 56)}
+    <div class="pc-title"><{heading}><a class="stretched" href="{url}">{esc(c["name"])}</a></{heading}><span class="pc-cat">{esc(c["cat"])}</span></div>
+    {status_chip(p, t) if p["status"] == "soon" else ""}
+  </div>
+  <p class="pc-tagline">{esc(c["tagline"])}</p>
+  {check_list(c["points"])}
+  <span class="pc-more" aria-hidden="true">{esc(t["learn"])}{svg("arrow", "i flip")}</span>
+</article>'''
 
 
-def page(lang):
+def ld(obj):
+    return f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False, separators=(",", ":"))}</script>'
+
+
+def breadcrumbs(lang, t, trail):
+    """trail: list of (label, page) after Home."""
+    items = [(t["nav"]["home"], "")] + trail
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + href(lang, pg)}
+                                for i, (n, pg) in enumerate(items)]}
+
+
+def document(lang, page, title, desc, body, current=None, schema=(), image="/assets/img/og.png", noindex=False):
+    """Wraps a page body in the full HTML document. page is the language-neutral path ('' for home)."""
     t = T[lang]
-    a = "assets/" if lang == "ar" else "../assets/"
-    url = SITE + t["path"]
-    names = {p["id"]: p[lang]["name"] for p in PRODUCTS}
-
-    nav = "".join(f'<a href="{h}">{escape(x)}</a>' for h, x in t["nav"])
-    notes = "".join(f"<span>{svg('check')}{escape(x)}</span>" for x in t["notes"])
-    pillars = "".join(f'<div class="pillar"><div class="ic">{svg(i)}</div><h3>{escape(h)}</h3><p>{escape(x)}</p></div>'
-                      for i, h, x in t["pillars"])
-    cards = "".join(product_card(p, lang, t) for p in PRODUCTS).replace("{a}", a)
-    shots = "".join(f'<figure><img src="{a}img/curadex-{lang}-{i}.webp" width="540" height="960" '
-                    f'alt="{t["shot_alt"]} ({i})" loading="lazy" decoding="async"></figure>' for i in (1, 2, 3, 4, 5))
-    spot_pts = "".join(f"<li>{svg('check')}<span>{escape(x)}</span></li>" for x in t["spot_points"])
-    priv = "".join(f'<div class="p-card reveal"><div class="ic">{svg(i)}</div><h3>{escape(h)}</h3><p>{escape(x)}</p></div>'
-                   for i, h, x in t["priv"])
-    policies = "".join(f'<a href="{p["privacy"]}" rel="noopener" target="_blank">{escape(names[p["id"]])}</a>' for p in PRODUCTS)
-    about_body = "".join(f"<p>{escape(x)}</p>" for x in t["about_body"])
-    facts = "".join(f'<div class="fact"><b>{escape(h)}</b><span>{escape(x)}</span></div>' for h, x in t["facts"])
-    f_products = "".join(f'<li><a href="#{p["id"]}">{escape(names[p["id"]])}</a></li>' for p in PRODUCTS)
-    f_privacy = "".join(f'<li><a href="{p["privacy"]}" rel="noopener" target="_blank">{escape(names[p["id"]])}</a></li>' for p in PRODUCTS)
-    f_company = (f'<li><a href="#about">{escape(t["nav"][2][1])}</a></li>'
-                 f'<li><a href="mailto:{EMAIL}" class="ltr">{EMAIL}</a></li>'
-                 f'<li><a href="{t["other_path"]}" hreflang="{t["other"]}" lang="{t["other"]}">{t["other_label"]}</a></li>')
-    ld = ('{"@context":"https://schema.org","@type":"Organization","name":"VersoHub","alternateName":"فيرسو هب",'
-          f'"url":"{SITE}/","logo":"{SITE}/assets/img/mark.svg","email":"{EMAIL}",'
-          '"sameAs":["https://curadex.app"]}')
-
+    url = SITE + href(lang, page)
+    other_url = href(t["other"], page)
+    robots = '<meta name="robots" content="noindex">\n' if noindex else ""
+    canon = "" if noindex else (
+        f'<link rel="canonical" href="{url}">\n'
+        f'<link rel="alternate" hreflang="ar" href="{SITE}{href("ar", page)}">\n'
+        f'<link rel="alternate" hreflang="en" href="{SITE}{href("en", page)}">\n'
+        f'<link rel="alternate" hreflang="x-default" href="{SITE}{href("ar", page)}">\n')
+    scripts = "".join(ld(s) for s in schema)
     return f'''<!DOCTYPE html>
 <html lang="{lang}" dir="{t["dir"]}" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{escape(t["title"])}</title>
-<meta name="description" content="{escape(t["desc"])}">
-<link rel="canonical" href="{url}">
-<link rel="alternate" hreflang="ar" href="{SITE}/">
-<link rel="alternate" hreflang="en" href="{SITE}/en/">
-<link rel="alternate" hreflang="x-default" href="{SITE}/">
-<meta name="theme-color" content="#070b0a">
+<title>{esc(title)}</title>
+<meta name="description" content="{escape(desc)}">
+{robots}{canon}<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VersoHub">
-<meta property="og:title" content="{escape(t["title"])}">
-<meta property="og:description" content="{escape(t["desc"])}">
+<meta property="og:title" content="{escape(title)}">
+<meta property="og:description" content="{escape(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/assets/img/og.png">
+<meta property="og:image" content="{SITE}{image}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VersoHub">
 <meta property="og:locale" content="{t["og_locale"]}">
+<meta property="og:locale:alternate" content="{T[t["other"]]["og_locale"]}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{a}img/mark.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="{a}img/apple-touch-icon.png">
-<link rel="preload" href="{a}fonts/{"ibm-plex-sans-arabic-arabic-700-normal.woff2" if lang == "ar" else "inter-latin-wght-normal.woff2"}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{a}site.css">
-<script type="application/ld+json">{ld}</script>
+<meta name="twitter:title" content="{escape(title)}">
+<meta name="twitter:description" content="{escape(desc)}">
+<meta name="twitter:image" content="{SITE}{image}">
+<link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/{FONT_PRELOAD[lang]}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.className = "js";</script>
+<script src="/assets/site.js" defer></script>
+{scripts}
 </head>
 <body>
-<a class="skip" href="#main">{t["skip"]}</a>
-<div class="aura" aria-hidden="true"></div><div class="grid-lines" aria-hidden="true"></div>
-
-<header class="nav" id="top">
-  <div class="wrap nav-inner">
-    <a class="brand" href="{t["path"]}" aria-label="VersoHub"><img src="{a}img/mark.svg" width="30" height="30" alt=""><span>Verso<b>Hub</b></span></a>
-    <nav class="nav-links" id="nav-links" aria-label="{t["menu"]}">{nav}</nav>
-    <div class="nav-actions">
-      <a class="lang" href="{t["other_path"]}" hreflang="{t["other"]}" lang="{t["other"]}" aria-label="{t["other_label"]}">{svg("globe")}<span class="label">{t["other_label"]}</span><span class="label-short" aria-hidden="true">{t["other_short"]}</span></a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="{t["menu"]}">{svg("menu")}</button>
-    </div>
-  </div>
-</header>
-
+<a class="skip" href="#main">{esc(t["skip"])}</a>
+{header(lang, t, current, other_url)}
 <main id="main">
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow"><span class="dot"></span>{escape(t["eyebrow"])}</span>
-        <h1>{t["h1"]}</h1>
-        <p class="lead">{escape(t["lead"])}</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="#products">{escape(t["cta1"])}{svg("arrow", "flip")}</a>
-          <a class="btn btn-ghost" href="#contact">{svg("mail")}{escape(t["cta2"])}</a>
-        </div>
-        <div class="hero-note">{notes}</div>
-      </div>
-      <div class="stage" aria-hidden="true">
-        <div class="ring"></div><div class="ring r2"></div>
-        <div class="tile t1"><img src="{a}img/masroof-256.webp" width="256" height="256" alt=""></div>
-        <div class="tile t2"><img src="{a}img/sirr-256.webp" width="256" height="256" alt=""></div>
-        <div class="tile t3"><img src="{a}img/ishtirakati-256.webp" width="256" height="256" alt=""></div>
-        <div class="tile t4"><img src="{a}img/curadex-256.webp" width="256" height="256" alt=""></div>
-        <div class="core"><img src="{a}img/mark.svg" width="64" height="64" alt=""></div>
-      </div>
-    </div>
-  </section>
-
-  <div class="wrap reveal"><h2 class="kicker">{escape(t["pillars_kicker"])}</h2><div class="pillars">{pillars}</div></div>
-
-  <section id="products">
-    <div class="wrap">
-      <div class="section-head reveal"><span class="kicker">{escape(t["prod_kicker"])}</span><h2>{escape(t["prod_h"])}</h2><p>{escape(t["prod_p"])}</p></div>
-      <div class="products">{cards}
-      </div>
-    </div>
-  </section>
-
-  <section class="spot-wrap" aria-labelledby="spot-h">
-    <div class="wrap">
-      <div class="spotlight reveal">
-        <div>
-          <span class="kicker">{escape(t["spot_kicker"])}</span>
-          <h2 id="spot-h">{escape(t["spot_h"])}</h2>
-          <p>{escape(t["spot_p"])}</p>
-          <ul class="p-list">{spot_pts}</ul>
-          <div class="hero-cta"><a class="btn btn-ghost" href="https://curadex.app" rel="noopener" target="_blank">{escape(t["spot_cta"])}{svg("arrow", "flip")}</a></div>
-        </div>
-        <section class="shots" tabindex="0" aria-label="{escape(t["shot_alt"])}">{shots}</section>
-      </div>
-    </div>
-  </section>
-
-  <section id="privacy">
-    <div class="wrap">
-      <div class="section-head reveal"><span class="kicker">{escape(t["priv_kicker"])}</span><h2>{escape(t["priv_h"])}</h2><p>{escape(t["priv_p"])}</p></div>
-      <div class="privacy-grid">{priv}</div>
-      <div class="policies reveal"><span>{escape(t["priv_policies"])}</span>{policies}</div>
-    </div>
-  </section>
-
-  <div class="wrap"><div class="divider"></div></div>
-
-  <section id="about">
-    <div class="wrap about">
-      <div class="reveal"><span class="kicker">{escape(t["about_kicker"])}</span><p class="big">{t["about_big"]}</p></div>
-      <div class="body reveal">{about_body}<div class="facts">{facts}</div></div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="wrap">
-      <div class="contact reveal">
-        <h2>{escape(t["contact_h"])}</h2>
-        <p>{escape(t["contact_p"])}</p>
-        <a class="btn btn-primary mail" href="mailto:{EMAIL}">{svg("mail")}<span class="ltr">{EMAIL}</span></a>
-        <p class="note">{escape(t["contact_note"])}</p>
-      </div>
-    </div>
-  </section>
+{body}
 </main>
-
-<footer>
-  <div class="wrap">
-    <div class="f-grid">
-      <div><a class="brand" href="{t["path"]}"><img src="{a}img/mark.svg" width="30" height="30" alt=""><span>Verso<b>Hub</b></span></a><p>{escape(t["f_tag"])}</p></div>
-      <div><h2 class="f-h">{escape(t["f_products"])}</h2><ul>{f_products}</ul></div>
-      <div><h2 class="f-h">{escape(t["f_privacy"])}</h2><ul>{f_privacy}</ul></div>
-      <div><h2 class="f-h">{escape(t["f_company"])}</h2><ul>{f_company}</ul></div>
-    </div>
-    <div class="f-bottom"><span>{escape(t["f_rights"])}</span><span>{escape(t["f_made"])}</span></div>
-  </div>
-</footer>
-
-<script src="{a}site.js" defer></script>
+{footer(lang, t, other_url)}
 </body>
 </html>
 '''
 
 
+# --- pages -------------------------------------------------------------------------------------------
+def page_home(lang):
+    t = T[lang]
+    eco = "".join(
+        f'''<a class="eco-tile" href="{href(lang, "products/" + p["id"] + "/")}" style="--tint:{p["tint"]};--soft:{p["soft"]}">
+          {app_icon(p, 52, lazy=False)}<span class="eco-name">{esc(p[lang]["name"])}</span><span class="eco-cat">{esc(p[lang]["cat"])}</span>
+          {status_chip(p, t) if p["status"] == "soon" else ""}</a>''' for p in PRODUCTS)
+    meta = "".join(f"<li>{svg('check')}{esc(x)}</li>" for x in t["hero_meta"])
+    principles = "".join(f'<div class="principle reveal"><span class="ic">{svg(i)}</span><h3>{esc(h)}</h3><p>{esc(x)}</p></div>'
+                         for i, h, x in t["principles"])
+    cards = "".join(product_card(p, lang, t) for p in PRODUCTS)
+    cur = next(p for p in PRODUCTS if p["id"] == "curadex")
+    shots = "".join(f'<li><img src="/assets/img/curadex-{lang}-{i}.webp" width="540" height="960" '
+                    f'alt="{escape(t["shot_alt"])} {i}" loading="lazy" decoding="async"></li>' for i in range(1, 6))
+    priv = "".join(f'<div class="mini reveal"><span class="ic">{svg(i)}</span><div><h3>{esc(h)}</h3><p>{esc(x)}</p></div></div>'
+                   for i, h, x in t["priv"])
+    body = f'''<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">{esc(t["hero_eyebrow"])}</span>
+      <h1>{esc(t["hero_h1"])}</h1>
+      <p class="lead">{esc(t["hero_lead"])}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="{href(lang, "products/")}">{esc(t["cta_explore"])}{svg("arrow", "i flip")}</a>
+        <a class="btn btn-secondary" href="{href(lang, "about/")}">{esc(t["cta_discover"])}</a>
+      </div>
+      <ul class="hero-meta">{meta}</ul>
+    </div>
+    <div class="eco" role="group" aria-label="{escape(t["eco_label"])}">
+      <div class="eco-frame">
+        <div class="eco-bar"><img src="/assets/img/mark.svg" width="20" height="20" alt=""><span dir="ltr">VersoHub</span></div>
+        <div class="eco-grid">{eco}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="principles-h">
+  <div class="wrap">
+    {section_head(t["principles_kicker"], t["principles_h"], h_id="principles-h")}
+    <div class="principles">{principles}</div>
+  </div>
+</section>
+
+<section class="section section-alt" id="products" aria-labelledby="products-h">
+  <div class="wrap">
+    {section_head(t["products_kicker"], t["products_h"], t["products_p"], h_id="products-h")}
+    <div class="product-grid">{cards}</div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="spot-h">
+  <div class="wrap">
+    <div class="spotlight reveal" style="--tint:{cur["tint"]};--soft:{cur["soft"]}">
+      <div class="spot-copy">
+        <span class="kicker">{esc(t["spot_kicker"])}</span>
+        <h2 id="spot-h">{esc(t["spot_h"])}</h2>
+        <p>{esc(t["spot_p"])}</p>
+        {check_list(cur[lang]["points"])}
+        <div class="actions"><a class="btn btn-secondary" href="{href(lang, "products/curadex/")}">{esc(t["spot_cta"])}{svg("arrow", "i flip")}</a></div>
+      </div>
+      <ul class="shots" tabindex="0" aria-label="{escape(t["shot_alt"])}">{shots}</ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="privacy" aria-labelledby="privacy-h">
+  <div class="wrap split">
+    <div>
+      {section_head(t["priv_kicker"], t["priv_h"], t["priv_p"], h_id="privacy-h")}
+      <a class="link-arrow reveal" href="{href(lang, "privacy/")}">{esc(t["priv_cta"])}{svg("arrow", "i flip")}</a>
+    </div>
+    <div class="mini-grid">{priv}</div>
+  </div>
+</section>
+
+<section class="section" id="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <div class="statement reveal">
+      <span class="kicker" id="about-h">{esc(t["about_kicker"])}</span>
+      <p>{esc(t["about_teaser"])}</p>
+      <a class="link-arrow" href="{href(lang, "about/")}">{esc(t["about_cta"])}{svg("arrow", "i flip")}</a>
+    </div>
+  </div>
+</section>
+
+{contact_band(lang, t)}'''
+    org = {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org", "name": "VersoHub",
+           "alternateName": "فيرسو هب", "url": SITE + "/", "logo": SITE + "/assets/img/logo-512.png", "email": EMAIL,
+           "sameAs": ["https://curadex.app"]}
+    site = {"@context": "https://schema.org", "@type": "WebSite", "name": "VersoHub", "url": SITE + "/",
+            "inLanguage": ["ar", "en"], "publisher": {"@id": SITE + "/#org"}}
+    return document(lang, "", t["home_title"], t["home_desc"], body, "home", (org, site))
+
+
+def contact_band(lang, t, id_="contact"):
+    return f'''<section class="section" id="{id_}" aria-labelledby="{id_}-h">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <div><h2 id="{id_}-h">{esc(t["contact_h"])}</h2><p>{esc(t["contact_p"])}</p></div>
+      <div class="actions">
+        {mailto(EMAIL, "btn btn-primary", svg("mail") + f'<span class="ltr">{EMAIL}</span>')}
+        <a class="btn btn-secondary" href="{href(lang, "support/")}">{esc(t["contact_cta"])}</a>
+      </div>
+    </div>
+  </div>
+</section>'''
+
+
+def page_header(kicker, h1, lead, extra=""):
+    return f'''<section class="page-hero">
+  <div class="wrap">
+    <span class="kicker">{esc(kicker)}</span>
+    <h1>{esc(h1)}</h1>
+    <p class="lead">{esc(lead)}</p>{extra}
+  </div>
+</section>'''
+
+
+def page_products(lang):
+    t = T[lang]
+    rows = []
+    for p in PRODUCTS:
+        c = p[lang]
+        url = href(lang, f"products/{p['id']}/")
+        action = play_button(p, lang, t) if p.get("play") else ext(p["site"], f'{esc(t["visit"])} <span class="ltr">curadex.app</span>{svg("out", "i")}', "btn btn-secondary")
+        rows.append(f'''<article class="product-row reveal" style="--tint:{p["tint"]};--soft:{p["soft"]}" id="{p["id"]}">
+  <a class="pr-visual" href="{url}" tabindex="-1" aria-hidden="true">{app_icon(p, 112, "app-icon app-icon-lg")}</a>
+  <div class="pr-body">
+    <div class="pr-top"><span class="pc-cat">{esc(c["cat"])}</span>{status_chip(p, t)}</div>
+    <h2><a href="{url}">{esc(c["name"])}</a></h2>
+    <p class="pr-tagline">{esc(c["tagline"])}</p>
+    <p class="pr-desc">{esc(c["desc"])}</p>
+    {check_list(c["points"])}
+    <div class="actions"><a class="btn btn-primary" href="{url}">{esc(t["learn"])}{svg("arrow", "i flip")}</a>{action}</div>
+  </div>
+</article>''')
+    body = page_header(t["pi_kicker"], t["pi_h1"], t["pi_lead"]) + f'''
+<section class="section section-tight">
+  <div class="wrap product-list">{"".join(rows)}
+    <p class="fine">{esc(t["pi_note"])}</p>
+  </div>
+</section>
+{contact_band(lang, t)}'''
+    items = {"@context": "https://schema.org", "@type": "ItemList",
+             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": p[lang]["name"],
+                                  "url": SITE + href(lang, f"products/{p['id']}/")} for i, p in enumerate(PRODUCTS)]}
+    return document(lang, "products/", t["pi_title"], t["pi_desc"], body, "products",
+                    (breadcrumbs(lang, t, [(t["nav"]["products"], "products/")]), items))
+
+
+def page_product(lang, p):
+    t = T[lang]
+    c = p[lang]
+    page = f"products/{p['id']}/"
+    live = p["status"] == "live"
+    pill = f'<span class="chip chip-soon">{esc(c["pill"])}</span>' if c.get("pill") else ""
+    primary = play_button(p, lang, t) if live else ext(p["site"], f'{esc(t["visit"])} <span class="ltr">curadex.app</span>{svg("out", "i")}', "btn btn-primary")
+    privacy = ext(p["privacy"], esc(t["privacy_policy"]), "btn btn-ghost")
+    features = "".join(f'<div class="feature reveal"><span class="ic">{svg(i)}</span><h3>{esc(h)}</h3><p>{x}</p></div>'
+                       for i, h, x in c["features"])
+    steps = "".join(f'<li class="step reveal"><span class="step-n" aria-hidden="true">{n}</span><div><h3>{esc(h)}</h3><p>{esc(x)}</p></div></li>'
+                    for n, (h, x) in enumerate(c["steps"], 1))
+    notes = "".join(f"<li>{svg('info')}<span>{x}</span></li>" for x in c["notes"])
+    shots = ""
+    if p["shots"]:
+        figs = "".join(f'<li><img src="/assets/img/{p["id"]}-{lang}-{i}.webp" width="540" height="960" '
+                       f'alt="{escape(t["shot_alt"])} {i}" loading="lazy" decoding="async"></li>' for i in range(1, p["shots"] + 1))
+        shots = f'''<section class="section section-alt" aria-labelledby="shots-h" style="--tint:{p["tint"]};--soft:{p["soft"]}">
+  <div class="wrap">
+    {section_head(c["name"], t["pp_shots"], h_id="shots-h")}
+    <ul class="shots shots-wide" tabindex="0" aria-label="{escape(t["shot_alt"])}">{figs}</ul>
+  </div>
+</section>'''
+    access_p = t["pp_access_live"].format(name=c["name"]) if live else t["pp_soon_note"]
+    extra_links = [privacy]
+    if p.get("terms"):
+        extra_links.append(ext(p["terms"], esc(t["terms"]), "btn btn-ghost"))
+    if p.get("site") and live:
+        extra_links.append(ext(p["site"], '<span class="ltr">curadex.app</span>', "btn btn-ghost"))
+    delete = ""
+    if p.get("delete"):
+        delete = f'<li>{ext(p["delete"], esc(t["pp_delete"]) + svg("out", "i"), "link-arrow")}</li>'
+    else:
+        delete = f'<li><a class="link-arrow" href="{href(lang, "support/")}#delete">{esc(t["pp_delete"])}{svg("arrow", "i flip")}</a></li>'
+    others = "".join(product_card(o, lang, t, anchor=False) for o in PRODUCTS if o["id"] != p["id"])
+
+    body = f'''<section class="product-hero" style="--tint:{p["tint"]};--soft:{p["soft"]}">
+  <div class="wrap ph-grid">
+    <div class="ph-copy">
+      <nav class="crumbs" aria-label="{"مسار الصفحة" if lang == "ar" else "Breadcrumb"}"><a href="{href(lang, "products/")}">{esc(t["nav"]["products"])}</a><span aria-hidden="true">/</span><span aria-current="page">{esc(c["name"])}</span></nav>
+      <div class="ph-id">{app_icon(p, 72, "app-icon app-icon-md", lazy=False)}<div><span class="pc-cat">{esc(c["cat"])}</span>{pill}</div></div>
+      <h1>{esc(c["name"])}</h1>
+      <p class="lead">{esc(c["tagline"])}</p>
+      <p class="ph-desc">{esc(c["desc"])}</p>
+      <div class="actions">{primary}{privacy}</div>
+    </div>
+    <div class="ph-visual" aria-hidden="true">
+      <div class="ph-stage">{app_icon(p, 220, "app-icon app-icon-xl", lazy=False)}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="problem-h">
+  <div class="wrap"><div class="problem reveal" style="--tint:{p["tint"]}">
+    <span class="kicker" id="problem-h">{esc(t["pp_problem"])}</span>
+    <p>{esc(c["problem"])}</p>
+  </div></div>
+</section>
+
+<section class="section section-alt" aria-labelledby="features-h" style="--tint:{p["tint"]};--soft:{p["soft"]}">
+  <div class="wrap">
+    {section_head(c["name"], t["pp_features"], h_id="features-h")}
+    <div class="feature-grid">{features}</div>
+  </div>
+</section>
+
+{shots}
+
+<section class="section" aria-labelledby="how-h" style="--tint:{p["tint"]};--soft:{p["soft"]}">
+  <div class="wrap split">
+    <div>{section_head(c["name"], t["pp_how"], h_id="how-h")}</div>
+    <ol class="steps">{steps}</ol>
+  </div>
+</section>
+
+<section class="section section-tight" aria-labelledby="good-h" style="--tint:{p["tint"]};--soft:{p["soft"]}">
+  <div class="wrap">
+    <div class="access reveal">
+      <div class="access-main">
+        <h2 id="good-h">{esc(t["pp_access"])}</h2>
+        <p>{esc(access_p)}</p>
+        <div class="actions">{primary}</div>
+      </div>
+      <div class="access-side">
+        <h3>{esc(t["pp_good"])}</h3>
+        <ul class="notes">{notes}</ul>
+      </div>
+      <div class="access-side">
+        <h3>{esc(t["pp_support"])}</h3>
+        <p>{esc(t["pp_support_p"].format(name=c["name"]))} {mailto(p["support"])}</p>
+        <ul class="plain">{delete}<li>{ext(p["privacy"], esc(t["privacy_policy"]) + svg("out", "i"), "link-arrow")}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" aria-labelledby="more-h">
+  <div class="wrap">
+    <div class="section-head reveal"><h2 id="more-h">{esc(t["pp_more"])}</h2></div>
+    <div class="product-grid product-grid-3">{others}</div>
+  </div>
+</section>'''
+    app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": c["name"],
+           "alternateName": p["en" if lang == "ar" else "ar"]["name"], "description": c["desc"],
+           "applicationCategory": p["category"], "operatingSystem": "Android",
+           "url": SITE + href(lang, page), "image": SITE + f"/assets/img/{p['id']}-256.webp",
+           "publisher": {"@type": "Organization", "name": "VersoHub", "url": SITE + "/"}}
+    if live:
+        app["installUrl"] = p["play"]
+        app["sameAs"] = [p["play"]]
+    title = t["pp_title"].format(name=c["name"], cat=c["cat"])
+    return document(lang, page, title, c["desc"], body, "products",
+                    (breadcrumbs(lang, t, [(t["nav"]["products"], "products/"), (c["name"], page)]), app))
+
+
+def page_about(lang):
+    t = T[lang]
+    secs = "".join(f'<div class="prose-block reveal"><h2>{esc(h)}</h2>{"".join(f"<p>{esc(x)}</p>" for x in ps)}</div>'
+                   for h, ps in t["ab_sections"])
+    approach = "".join(f'<div class="principle reveal"><span class="ic">{svg(i)}</span><h3>{esc(h)}</h3><p>{esc(x)}</p></div>'
+                       for i, h, x in t["ab_approach"])
+    quality = "".join(f"<p>{esc(x)}</p>" for x in t["ab_quality"])
+    vision = "".join(f"<p>{esc(x)}</p>" for x in t["ab_vision"])
+    prods = "".join(f'''<a class="eco-tile" href="{href(lang, "products/" + p["id"] + "/")}" style="--tint:{p["tint"]};--soft:{p["soft"]}">
+          {app_icon(p, 52)}<span class="eco-name">{esc(p[lang]["name"])}</span><span class="eco-cat">{esc(p[lang]["cat"])}</span></a>''' for p in PRODUCTS)
+    body = page_header(t["ab_kicker"], t["ab_h1"], t["ab_lead"]) + f'''
+<section class="section section-tight">
+  <div class="wrap prose-grid">{secs}</div>
+</section>
+<section class="section section-alt" aria-labelledby="approach-h">
+  <div class="wrap">
+    <div class="section-head reveal"><h2 id="approach-h">{esc(t["ab_approach_h"])}</h2></div>
+    <div class="principles principles-4">{approach}</div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap prose-grid">
+    <div class="prose-block reveal"><h2>{esc(t["ab_quality_h"])}</h2>{quality}</div>
+    <div class="prose-block reveal"><h2>{esc(t["ab_vision_h"])}</h2>{vision}</div>
+  </div>
+</section>
+<section class="section section-alt" aria-labelledby="ab-products-h">
+  <div class="wrap">
+    <div class="section-head reveal"><h2 id="ab-products-h">{esc(t["ab_products_h"])}</h2></div>
+    <div class="eco-grid eco-grid-row">{prods}</div>
+  </div>
+</section>
+{contact_band(lang, t)}'''
+    return document(lang, "about/", t["ab_title"], t["ab_desc"], body, "about",
+                    (breadcrumbs(lang, t, [(t["nav"]["about"], "about/")]),))
+
+
+def page_support(lang):
+    t = T[lang]
+    rows = []
+    for p in PRODUCTS:
+        c = p[lang]
+        delete = (ext(p["delete"], esc(t["su_delete_link"])) if p.get("delete")
+                  else f'<a href="#delete">{esc(t["su_delete_in_app"])}</a>')
+        rows.append(f'''<tr><th scope="row"><a class="app-cell" href="{href(lang, "products/" + p["id"] + "/")}">{app_icon(p, 32)}<span>{esc(c["name"])}</span></a></th>
+<td data-label="{escape(t["su_col_contact"])}">{mailto(p["support"])}</td>
+<td data-label="{escape(t["su_col_privacy"])}">{ext(p["privacy"], esc(t["privacy_policy"]))}</td>
+<td data-label="{escape(t["su_col_delete"])}">{delete}</td></tr>''')
+    deletes = "".join(f'<div class="mini reveal"><span class="ic">{svg("trash")}</span><div><h3>{esc(n)}</h3><p>{esc(x)}</p></div></div>'
+                      for n, x in t["su_delete"])
+    body = page_header(t["su_kicker"], t["su_h1"], t["su_lead"]) + f'''
+<section class="section section-tight">
+  <div class="wrap">
+    <div class="email-card reveal">
+      <span class="ic ic-lg">{svg("mail")}</span>
+      <div><h2>{esc(t["su_email_h"])}</h2><p>{esc(t["su_email_p"])}</p></div>
+      {mailto(EMAIL, "btn btn-primary", f'<span class="ltr">{EMAIL}</span>')}
+    </div>
+  </div>
+</section>
+<section class="section section-alt" aria-labelledby="apps-h">
+  <div class="wrap">
+    <div class="section-head reveal"><h2 id="apps-h">{esc(t["su_apps_h"])}</h2></div>
+    <div class="table-wrap reveal">
+      <table class="support-table">
+        <thead><tr><th scope="col">{esc(t["su_col_app"])}</th><th scope="col">{esc(t["su_col_contact"])}</th><th scope="col">{esc(t["su_col_privacy"])}</th><th scope="col">{esc(t["su_col_delete"])}</th></tr></thead>
+        <tbody>{"".join(rows)}</tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="section" id="delete" aria-labelledby="delete-h">
+  <div class="wrap">
+    <div class="section-head reveal"><h2 id="delete-h">{esc(t["su_delete_h"])}</h2></div>
+    <div class="mini-grid mini-grid-2">{deletes}</div>
+    <p class="fine reveal">{esc(t["su_delete_mail"])}</p>
+  </div>
+</section>
+<section class="section section-tight section-alt">
+  <div class="wrap legal-links reveal">
+    <h2 class="f-h">{esc(t["su_legal_h"])}</h2>
+    <a href="{href(lang, "privacy/")}">{esc(t["f_privacy"])}</a><a href="{href(lang, "terms/")}">{esc(t["f_terms"])}</a>
+  </div>
+</section>'''
+    contact = {"@context": "https://schema.org", "@type": "ContactPage", "name": t["su_title"], "url": SITE + href(lang, "support/"),
+               "about": {"@type": "Organization", "name": "VersoHub", "email": EMAIL, "url": SITE + "/"}}
+    return document(lang, "support/", t["su_title"], t["su_desc"], body, "support",
+                    (breadcrumbs(lang, t, [(t["nav"]["support"], "support/")]), contact))
+
+
+def policy_list(lang, t, key):
+    out = []
+    for p in PRODUCTS:
+        url = p.get(key)
+        if url:
+            out.append(f'<li><a class="policy" href="{url}" rel="noopener" target="_blank">{app_icon(p, 40)}'
+                       f'<span><b>{esc(p[lang]["name"])}</b><small>{esc(t["privacy_policy"] if key == "privacy" else t["terms"])}</small></span>{svg("out", "i")}</a></li>')
+    return '<ul class="policy-list">' + "".join(out) + "</ul>"
+
+
+def page_privacy(lang):
+    t = T[lang]
+    body = page_header(t["pv_kicker"], t["pv_h1"], t["pv_lead"]) + f'''
+<section class="section section-tight">
+  <div class="wrap legal">
+    <div class="legal-block reveal"><h2>{esc(t["pv_site_h"])}</h2>{check_list([esc(x) for x in t["pv_site"]])}</div>
+    <div class="legal-block reveal"><h2>{esc(t["pv_apps_h"])}</h2><p>{esc(t["pv_apps_p"])}</p>{policy_list(lang, t, "privacy")}
+      <p><a class="link-arrow" href="{href(lang, "support/")}#delete">{esc(t["su_delete_h"])}{svg("arrow", "i flip")}</a></p></div>
+    <p class="fine">{esc(t["pv_updated"])}</p>
+  </div>
+</section>'''
+    return document(lang, "privacy/", t["pv_title"], t["pv_desc"], body, None,
+                    (breadcrumbs(lang, t, [(t["f_privacy"], "privacy/")]),))
+
+
+def page_terms(lang):
+    t = T[lang]
+    body = page_header(t["tm_kicker"], t["tm_h1"], t["tm_lead"]) + f'''
+<section class="section section-tight">
+  <div class="wrap legal">
+    <div class="legal-block reveal"><h2>{esc(t["tm_apps_h"])}</h2>{policy_list(lang, t, "terms")}{policy_list(lang, t, "privacy")}
+      <p>{esc(t["tm_play"])} {ext("https://play.google.com/about/play-terms/", esc(t["tm_play_link"]))}</p></div>
+    <div class="legal-block reveal"><h2>{esc(t["tm_site_h"])}</h2>{"".join(f"<p>{esc(x)}</p>" for x in t["tm_site"])}
+      <p>{esc(t["tm_contact"])} {mailto(EMAIL)}</p></div>
+  </div>
+</section>'''
+    return document(lang, "terms/", t["tm_title"], t["tm_desc"], body, None,
+                    (breadcrumbs(lang, t, [(t["f_terms"], "terms/")]),))
+
+
+def page_404():
+    # One bilingual page: GitHub Pages serves /404.html for every missing path.
+    t, te = T["ar"], T["en"]
+    body = f'''<section class="page-hero nf">
+  <div class="wrap">
+    <span class="kicker"><span class="ltr">404</span></span>
+    <h1>{esc(t["nf_h1"])}</h1><p class="lead">{esc(t["nf_p"])}</p>
+    <p class="lead" lang="en" dir="ltr">{esc(te["nf_h1"])} {esc(te["nf_p"])}</p>
+    <div class="actions"><a class="btn btn-primary" href="/">{esc(t["nf_cta"])}</a><a class="btn btn-secondary" href="/en/" lang="en">{esc(te["nf_cta"])}</a></div>
+  </div>
+</section>'''
+    return document("ar", "", t["nf_title"], t["nf_p"], body, None, noindex=True)
+
+
+# --- sitemap & output ----------------------------------------------------------------------------
+def all_pages():
+    pages = ["", "products/"] + [f"products/{p['id']}/" for p in PRODUCTS] + ["about/", "support/", "privacy/", "terms/"]
+    return pages
+
+
+def sitemap():
+    out = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for page in all_pages():
+        for lang in LANGS:
+            out.append(f'  <url><loc>{SITE}{href(lang, page)}</loc>')
+            for l2 in LANGS:
+                out.append(f'    <xhtml:link rel="alternate" hreflang="{l2}" href="{SITE}{href(l2, page)}"/>')
+            out.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{href("ar", page)}"/></url>')
+    out.append("</urlset>\n")
+    return "\n".join(out)
+
+
+def write(rel, html):
+    path = ROOT / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(line.rstrip() for line in html.split("\n")), encoding="utf-8")
+
+
+def main():
+    n = 0
+    for lang in LANGS:
+        base = "en/" if lang == "en" else ""
+        write(base + "index.html", page_home(lang))
+        write(base + "products/index.html", page_products(lang))
+        for p in PRODUCTS:
+            write(base + f"products/{p['id']}/index.html", page_product(lang, p))
+        write(base + "about/index.html", page_about(lang))
+        write(base + "support/index.html", page_support(lang))
+        write(base + "privacy/index.html", page_privacy(lang))
+        write(base + "terms/index.html", page_terms(lang))
+        n += 10
+    write("404.html", page_404())
+    write("sitemap.xml", sitemap())
+    print(f"built {n + 1} pages and sitemap.xml")
+
+
 if __name__ == "__main__":
-    clean = lambda h: "\n".join(l.rstrip() for l in h.split("\n"))
-    (ROOT / "index.html").write_text(clean(page("ar")), encoding="utf-8")
-    (ROOT / "en").mkdir(exist_ok=True)
-    (ROOT / "en" / "index.html").write_text(clean(page("en")), encoding="utf-8")
-    print("built index.html, en/index.html")
+    main()
