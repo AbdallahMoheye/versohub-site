@@ -6,10 +6,28 @@
   <url><loc>https://versohub.net/en/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/"/></url>
+  <url><loc>https://versohub.net/masroof/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/masroof/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/masroof/"/></url>
+  <url><loc>https://versohub.net/en/masroof/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/masroof/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/masroof/"/></url>
   <url><loc>https://versohub.net/sirr/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/sirr/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/sirr/"/></url>
   <url><loc>https://versohub.net/en/sirr/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/sirr/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/sirr/"/></url>
+  <url><loc>https://versohub.net/ishtirakati/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/ishtirakati/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/ishtirakati/"/></url>
+  <url><loc>https://versohub.net/en/ishtirakati/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/ishtirakati/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/ishtirakati/"/></url>
+  <url><loc>https://versohub.net/curadex/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/curadex/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/curadex/"/></url>
+  <url><loc>https://versohub.net/en/curadex/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/curadex/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/curadex/"/></url>
 </urlset>

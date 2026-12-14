@@ -46,7 +46,7 @@ def svg(name, cls=""):
 # Do not add features, numbers or ratings here that the apps do not have.
 PRODUCTS = [
     {
-        "id": "masroof", "schema_cat": "FinanceApplication",
+        "id": "masroof", "schema_cat": "FinanceApplication", "page": "masroof/",
         "play": "https://play.google.com/store/apps/details?id=com.moheyapps.masroof",
         "privacy": "https://masroof-notify.abdallahmohey.workers.dev/privacy",
         "ar": {
@@ -57,8 +57,8 @@ PRODUCTS = [
                        "إشعار فوري عند كل طلب أو سداد أو تعديل"],
         },
         "en": {
-            "name": "Masroof El Beit", "cat": "Household budget",
-            "desc": "The household budget between husband and wife: requests, payments, advances and a “paid on your behalf” statement in one place.",
+            "name": "Masroof", "cat": "Household Budget Manager",
+            "desc": "Track expenses, manage household budgets and stay in control of your money.",
             "points": ["A monthly list that repeats itself and is sent with one tap",
                        "Settle in full or in part by InstaPay, bank transfer or cash, with a photo of the transfer",
                        "An instant notification for every request, payment or edit"],
@@ -70,7 +70,6 @@ PRODUCTS = [
         "privacy": "https://gist.github.com/AbdallahMoheye/eae216d3cbd990fd956d2783ea7c8fcb",
         "ar": {
             "name": "سر", "cat": "مدير باسوردات وخزنة آمنة",
-            "tag": "أسرارك الرقمية، محفوظة بأمان.",
             "desc": "مكان آمن تحفظ فيه باسورداتك وأسرارك الرقمية وتديرها، متشفّر بالكامل على موبايلك.",
             "points": ["تشفير <span class=\"ltr\">AES-256</span> بمفتاح من الباسورد الرئيسي (<span class=\"ltr\">Argon2id</span>)، من غير سيرفرات ولا إعلانات ولا تتبّع",
                        "ملء تلقائي في التطبيقات والمواقع، وفتح بالبصمة، وأكواد التحقق بخطوتين (2FA) جوه التطبيق",
@@ -78,34 +77,33 @@ PRODUCTS = [
         },
         "en": {
             "name": "Sirr", "cat": "Password Manager & Secure Vault",
-            "tag": "Your Digital Secrets. Securely Stored.",
-            "desc": "A secure place to store and manage your passwords and digital secrets, encrypted on your phone.",
+            "desc": "Keep your passwords and digital secrets organized and secure.",
             "points": ["AES-256 encryption with a key derived from your master password (Argon2id); no servers, no ads, no tracking",
                        "Autofill in apps and websites, fingerprint unlock, and built-in two-factor (2FA) codes",
                        "A security check-up for weak, reused, old and leaked passwords, plus a password generator"],
         },
     },
     {
-        "id": "ishtirakati", "schema_cat": "FinanceApplication",
+        "id": "ishtirakati", "schema_cat": "FinanceApplication", "page": "ishtirakati/",
         "play": "https://play.google.com/store/apps/details?id=com.moheyapps.ishtirakati",
         "privacy": "https://curadex.app/ishtirakati/privacy.html",
         "ar": {
             "name": "اشتراكاتي", "cat": "الاشتراكات والجمعيات",
             "desc": "كل اشتراكاتك والجمعيات ومواعيد دفعها، مع تذكير قبل كل قسط.",
-            "points": ["الاشتراكات والأقساط والفواتير، وبالدولار واليورو بسعرك ورسوم البنك",
-                       "الجمعيات: دورك في القبض، وموقفك ليك ولا عليك",
-                       "تذكيرات على الموبايل نفسه، وقفل بالبصمة"],
+            "points": ["أي اشتراك أو مبلغ ثابت: شهري أو سنوي أو أسبوعي أو لمدة تحددها، بالجنيه أو الدولار أو اليورو بسعرك",
+                       "الجمعيات: القسط وعدد الأسامي ودورك في القبض، واسم كامل أو نص أو ربع",
+                       "تذكير قبل كل قسط أو تجديد، وقفل بالبصمة"],
         },
         "en": {
-            "name": "Ishtirakati", "cat": "Subscriptions & savings circles",
-            "desc": "All your subscriptions and savings circles (gam‘eyas) and their due dates, with a reminder before every payment.",
-            "points": ["Subscriptions, instalments and bills, including USD and EUR at your rate plus bank fees",
-                       "Savings circles: your payout turn, and whether you are owed or owing",
-                       "Reminders right on your phone, and fingerprint lock"],
+            "name": "Ishtirakati", "cat": "Subscriptions & Savings Groups",
+            "desc": "Manage recurring subscriptions and organize group savings.",
+            "points": ["Any subscription or fixed payment: monthly, yearly, weekly or a period you set, in EGP, USD or EUR at your own rate",
+                       "Savings groups (gam‘eya): instalment, number of shares, start date and your payout turn",
+                       "A reminder before every instalment or renewal, and fingerprint lock"],
         },
     },
     {
-        "id": "curadex", "schema_cat": "HealthApplication",
+        "id": "curadex", "schema_cat": "HealthApplication", "page": "curadex/",
         "site": "https://curadex.app",
         "privacy": "https://curadex.app/privacy.html",
         "ar": {
@@ -116,8 +114,8 @@ PRODUCTS = [
                        "شارك ملفك مع الطبيب: شاشة عرض، أو PDF، أو رابط تقدر توقفه"],
         },
         "en": {
-            "name": "Curadex", "cat": "Family health records", "pill": "Coming soon",
-            "desc": "Lab results, scans and medicines for every family member, with smart reading of the results.",
+            "name": "Curadex", "cat": "Family Medical Records & Lab Results", "pill": "Coming soon",
+            "desc": "Organize family medical records and test results in one place.",
             "points": ["Photograph a lab result and AI compares each value with its normal range",
                        "A file for each specialty, and a medical profile for each family member",
                        "Share with your doctor: a show-the-doctor screen, a PDF, or a link you can turn off"],
@@ -172,7 +170,7 @@ T = {
     "en": {
         "dir": "ltr", "path": "/en/", "other": "ar", "other_path": "/", "other_label": "العربية", "other_short": "ع",
         "title": "VersoHub: Technology that makes everyday life simpler",
-        "desc": "VersoHub is an independent studio building thoughtful apps that solve real problems and respect your privacy: Masroof El Beit, Sirr (password manager & secure vault), Ishtirakati and Curadex.",
+        "desc": "VersoHub is an independent studio building thoughtful apps that respect your privacy: Masroof (household budget manager), Sirr (password manager & secure vault), Ishtirakati (subscriptions & savings groups) and Curadex (family medical records).",
         "og_locale": "en_US", "skip": "Skip to content",
         "nav": [("#products", "Products"), ("#privacy", "Privacy"), ("#about", "About"), ("#contact", "Contact")],
         "menu": "Menu",
@@ -183,7 +181,7 @@ T = {
         "notes": ["Arabic first", "Your data is not for sale", "Android, on Google Play"],
         "pillars_kicker": "How we work",
         "pillars": [("spark", "Simple on purpose", "Each app does one job well, without clutter or needless steps."),
-                    ("lang", "Arabic first", "Designed for everyday life in Egypt and the Arab world: savings circles, household budgets, InstaPay."),
+                    ("lang", "Arabic first", "Designed for everyday life in Egypt and the Arab world: savings groups, household budgets, InstaPay."),
                     ("shield", "Privacy at the core", "Your data is yours. We don’t sell it, and you can delete it at any time.")],
         "prod_kicker": "Products", "prod_h": "Four apps, each solving a real problem",
         "prod_p": "From the household budget to your family’s medical file, every app is made to save you time and worry.",
@@ -205,7 +203,7 @@ T = {
         "about_big": "VersoHub is a small, independent studio making apps for <em>everyday life</em>: home, money, security and health.",
         "about_body": ["We start from a real problem we meet every day and build the simplest solution we can. No features for show, and no data collected without a reason.",
                        "Our apps are on Android, written in Arabic from day one, and most are in English too."],
-        "facts": [("4 apps", "Masroof El Beit, Sirr, Ishtirakati, Curadex"), ("Android", "On Google Play"), ("Arabic & English", "Bilingual interfaces")],
+        "facts": [("4 apps", "Masroof, Sirr, Ishtirakati, Curadex"), ("Android", "On Google Play"), ("Arabic & English", "Bilingual interfaces")],
         "contact_h": "Get in touch", "contact_p": "Questions, problems or ideas: write to us and we will reply.",
         "contact_note": "To delete your account and data from any app: in the app, Settings → Delete my account, or email us from the address you signed up with and we will delete it for you.",
         "f_tag": "Technology that makes everyday life simpler.",
@@ -234,10 +232,9 @@ def product_card(p, lang, t):
       <article class="product reveal" data-app="{p["id"]}" id="{p["id"]}">
         <div class="p-top">
           <img src="{{a}}img/{p["id"]}-256.webp" width="64" height="64" alt="" loading="lazy" decoding="async">
-          <div><h3>{escape(c["name"])}</h3><div class="p-cat">{escape(c["cat"])}</div></div>
+          {(f'<div><span class="p-brand">{escape(c["name"])}</span><h3 class="p-head">{escape(c["cat"])}</h3></div>') if lang == "en" else (f'<div><h3>{escape(c["name"])}</h3><div class="p-cat">{escape(c["cat"])}</div></div>')}
           {pill}
         </div>
-        {f'<p class="p-tag">{escape(c["tag"])}</p>' if c.get("tag") else ""}
         <p class="p-desc">{escape(c["desc"])}</p>
         <ul class="p-list">{pts}</ul>
         <div class="p-actions">{"".join(acts)}</div>
@@ -368,7 +365,7 @@ def chrome(lang, a, home, title, desc, url, alt_ar, alt_en, ld, main, other_path
     names = {p["id"]: p[lang]["name"] for p in PRODUCTS}
     nav = "".join(f'<a href="{anchor_base}{h}">{escape(x)}</a>' for h, x in t["nav"])
     def prod_link(p):
-        return (home + "sirr/") if p["id"] == "sirr" else f'{anchor_base}#{p["id"]}'
+        return home + p["page"] if p.get("page") else f'{anchor_base}#{p["id"]}'
     f_products = "".join(f'<li><a href="{prod_link(p)}">{escape(names[p["id"]])}</a></li>' for p in PRODUCTS)
     f_privacy = "".join(f'<li><a href="{p["privacy"]}" rel="noopener" target="_blank">{escape(names[p["id"]])}</a></li>' for p in PRODUCTS)
     f_company = (f'<li><a href="{anchor_base}#about">{escape(t["nav"][2][1])}</a></li>'
@@ -438,126 +435,260 @@ def chrome(lang, a, home, title, desc, url, alt_ar, alt_en, ld, main, other_path
 '''
 
 
-# --- Sirr product page -----------------------------------------------------------------------
-# Every line below is from Sirr's Google Play listing (checked 14 Dec 2026). Keep it that way.
-SIRR = {
-    "ar": {
-        "title": "سر: مدير باسوردات وخزنة آمنة | VersoHub",
-        "desc": "سر بيحفظ كل باسورداتك وأسرارك الرقمية في مكان واحد، متشفّرة على موبايلك بمفتاح محدش يفتحه غيرك. ملء تلقائي، بصمة، أكواد 2FA، وفحص أمان.",
-        "back": "كل التطبيقات",
-        "lead": "مكان آمن تحفظ فيه باسورداتك وأسرارك الرقمية وتديرها، متشفّر بالتشفير اللي إنت بس تقدر تفتحه.",
-        "privacy": "سياسة الخصوصية",
-        "groups": [
-            ("lock", "خصوصي من الأساس", [
-                "الخزنة بتتشفّر على موبايلك بـ <span class=\"ltr\">AES-256</span> وبمفتاح جاي من الباسورد الرئيسي (<span class=\"ltr\">Argon2id</span>).",
-                "من غير سيرفرات، ولا حسابات عندنا، ولا إعلانات، ولا تتبّع. إحنا عمرنا ما بنشوف باسورداتك.",
-                "تصوير الشاشة مقفول من الأول."]),
-            ("spark", "سريع كل يوم", [
-                "افتح ببصمتك.",
-                "ملء تلقائي لأسماء المستخدمين والباسوردات في التطبيقات والمواقع.",
-                "أكواد التحقق بخطوتين (2FA) جوه التطبيق: امسح الـ QR مرة، وانسخ الكود بلمسة.",
-                "نسخ آمن: الباسورد المنسوخ مش بيظهر في معاينة الحافظة، وبيتمسح بعد 30 ثانية."]),
-            ("doc", "متنظّم بطريقتك", [
-                "فولدرات للبنوك والمحافظ والمواقع والتطبيقات والإيميل وغيرها، وفولدراتك إنت.",
-                "اختيار البنك أو المحفظة، مع دعم حسابات الشركات ولينك الدخول ورقم الشركة.",
-                "المفضلة والبحث والفلاتر."]),
-            ("shield", "فحص أمان", [
-                "درجة أمان وخطة واضحة ترفعها.",
-                "بيلاقي الباسوردات الضعيفة والمكررة والقديمة والمسرّبة. فحص التسريب عن طريق <span class=\"ltr\">Have I Been Pwned</span>، وبيتبعت 5 حروف بس من الـ hash.",
-                "مولّد باسوردات: عشوائية أو جُمل سهلة تفتكرها.",
-                "بيحتفظ بباسورداتك القديمة لو احتجتها."]),
-            ("download", "تنقل بسهولة", [
-                "استيراد من Google Password Manager وChrome وSamsung وFirefox وBitwarden (ملف CSV)، مع اكتشاف المكرر.",
-                "نسخة احتياطية متشفّرة أوتوماتيك على Google Drive بتاعك، واسترجاعها على موبايل جديد.",
-                "إضافة لـ Chrome تملا بيانات الدخول على الكمبيوتر."]),
-        ],
-        "plans_h": "مجاني وPro",
-        "plans": "عربي وإنجليزي. مجاني لحد 30 حساب، وسر Pro بيفتح حسابات من غير حدود، والنسخة الاحتياطية على Drive، وإضافة Chrome، وفحص التسريب الكامل.",
-    },
-    "en": {
-        "title": "Sirr: Password Manager & Secure Vault | VersoHub",
-        "desc": "Sirr keeps all your passwords and digital secrets in one place, encrypted on your phone with a key only you can open. Autofill, fingerprint unlock, 2FA codes and a security check-up.",
-        "back": "All apps",
-        "lead": "A secure place to store and manage your passwords and digital secrets, protected by encryption only you can open.",
-        "privacy": "Privacy policy",
-        "groups": [
-            ("lock", "Private by design", [
-                "Your vault is encrypted on your phone with AES-256 and a key derived from your master password (Argon2id).",
-                "No servers, no accounts with us, no ads, no tracking. We never see your passwords.",
-                "Screenshots are blocked by default."]),
-            ("spark", "Fast every day", [
-                "Unlock with your fingerprint.",
-                "Autofill usernames and passwords in apps and websites.",
-                "Built-in two-factor (2FA) codes: scan the QR code once and copy the 6-digit code in a tap.",
-                "Copy safely: copied passwords are hidden from the clipboard preview and cleared after 30 seconds."]),
-            ("doc", "Organised the way you think", [
-                "Folders for banks, wallets, websites, apps, email and more, plus your own.",
-                "Bank and wallet picker with corporate (business) banking support, login link and Company ID.",
-                "Favorites, search and filters."]),
-            ("shield", "A security check-up", [
-                "Security score with a clear plan to raise it.",
-                "Finds weak, reused, old and leaked passwords (leak check via Have I Been Pwned; only 5 hash characters are sent).",
-                "Password generator: random or easy-to-remember phrases.",
-                "Keeps your previous passwords in case you need them."]),
-            ("download", "Move in easily", [
-                "Import from Google Password Manager, Chrome, Samsung, Firefox or Bitwarden (CSV), with duplicate detection.",
-                "Automatic encrypted backup to your own Google Drive, and restore on a new phone.",
-                "Companion Chrome extension to fill your logins on your computer."]),
-        ],
-        "plans_h": "Free and Pro",
-        "plans": "Arabic and English. Free for up to 30 accounts; Sirr Pro unlocks unlimited accounts, Drive backup, the Chrome extension and full leak checks.",
-    },
+# --- Product pages ---------------------------------------------------------------------------
+# Every feature line comes from the app's Google Play listing (Masroof, Sirr, Ishtirakati: live
+# listings checked 15 Dec 2026; Curadex: curadex/store/listing.md, the listing prepared for Play).
+# Do not add features, numbers, ratings or reviews that are not there.
+L = lambda x: f'<span class="ltr">{x}</span>'
+PAGES = {
+    "masroof": {"tint": "46, 230, 176",
+        "ar": {"lead": "مصروف البيت بيرتّب الحساب بين الزوج والزوجة ببساطة: الطلبات والمصروفات والسداد في مكان واحد.",
+               "groups": [
+                   ("doc", "طلب الشهر والمصروفات", [
+                       "طلب الشهر: قائمة احتياجات البيت بتتكرر كل شهر. الزوجة تعدّل المبالغ وتضيف اللي محتاجاه، وتبعتها بضغطة.",
+                       "بيان المصروفات: اللي دفعته الزوجة من فلوسها بيتسجل بنود ويوصل للزوج عشان يسدده.",
+                       "طلب إضافي في نص الشهر، وطلب سلفة بتتخصم أوتوماتيك من الشهر الجديد."]),
+                   ("check", "السداد والتعديل", [
+                       "السداد كامل أو جزئي، بإنستاباي أو تحويل بنكي أو كاش، مع صورة التحويل.",
+                       "الزوج يقدر يعدّل المبالغ، والتعديل بيظهر عند الاتنين."]),
+                   ("spark", "متابعة من غير مجهود", [
+                       "كل الشهور محفوظة: الشهر ده واللي قبله وأرشيف كامل.",
+                       "إشعارات فورية لما يوصل طلب أو سداد أو تعديل.",
+                       "كل بند بأيقونة معبّرة، والربط بين الموبايلين بكود بيت من 6 أرقام."]),
+                   ("shield", "خصوصيتك", ["من غير إعلانات ولا تتبّع."]),
+               ]},
+        "en": {"lead": "Masroof keeps the household budget between husband and wife simple: monthly requests, expenses and settlement in one place.",
+               "groups": [
+                   ("doc", "Monthly list and expenses", [
+                       "Monthly request: a list of household needs that repeats every month. The wife adjusts the amounts, adds what is needed and sends it with one tap.",
+                       "Expense statement: what the wife paid from her own money is logged item by item and sent to the husband to settle.",
+                       "An extra request mid-month, and an advance that is deducted automatically from the next month."]),
+                   ("check", "Settling and editing", [
+                       "Settle in full or in part by InstaPay, bank transfer or cash, with a photo of the transfer.",
+                       "The husband can edit amounts, and the change shows on both phones."]),
+                   ("spark", "Effortless tracking", [
+                       "Every month is kept: this month, last month and a full archive.",
+                       "Instant notifications when a request, payment or edit arrives.",
+                       "Each item has its own icon, and the two phones link with a 6-digit household code."]),
+                   ("shield", "Your privacy", ["No ads and no tracking."]),
+               ],
+               "note": "Masroof is in Arabic."}},
+    "sirr": {"tint": "139, 108, 255",
+        "ar": {"lead": "مكان آمن تحفظ فيه باسورداتك وأسرارك الرقمية وتديرها، متشفّر بتشفير إنت بس اللي تقدر تفتحه.",
+               "groups": [
+                   ("lock", "خصوصي من الأساس", [
+                       f"الخزنة بتتشفّر على موبايلك بـ {L('AES-256')} وبمفتاح جاي من الباسورد الرئيسي ({L('Argon2id')}).",
+                       "من غير سيرفرات، ولا حسابات عندنا، ولا إعلانات، ولا تتبّع. إحنا عمرنا ما بنشوف باسورداتك.",
+                       "تصوير الشاشة مقفول من الأول."]),
+                   ("spark", "سريع كل يوم", [
+                       "افتح ببصمتك.",
+                       "ملء تلقائي لأسماء المستخدمين والباسوردات في التطبيقات والمواقع.",
+                       "أكواد التحقق بخطوتين (2FA) جوه التطبيق: امسح الـ QR مرة، وانسخ الكود بلمسة.",
+                       "نسخ آمن: الباسورد المنسوخ مش بيظهر في معاينة الحافظة، وبيتمسح بعد 30 ثانية."]),
+                   ("doc", "متنظّم بطريقتك", [
+                       "فولدرات للبنوك والمحافظ والمواقع والتطبيقات والإيميل وغيرها، وفولدراتك إنت.",
+                       "اختيار البنك أو المحفظة، مع دعم حسابات الشركات ولينك الدخول ورقم الشركة.",
+                       "المفضلة والبحث والفلاتر."]),
+                   ("shield", "فحص أمان", [
+                       "درجة أمان وخطة واضحة ترفعها.",
+                       f"بيلاقي الباسوردات الضعيفة والمكررة والقديمة والمسرّبة. فحص التسريب عن طريق {L('Have I Been Pwned')}، وبيتبعت 5 حروف بس من الـ hash.",
+                       "مولّد باسوردات: عشوائية أو جُمل سهلة تفتكرها.",
+                       "بيحتفظ بباسورداتك القديمة لو احتجتها."]),
+                   ("download", "تنقل بسهولة", [
+                       "استيراد من Google Password Manager وChrome وSamsung وFirefox وBitwarden (ملف CSV)، مع اكتشاف المكرر.",
+                       "نسخة احتياطية متشفّرة أوتوماتيك على Google Drive بتاعك، واسترجاعها على موبايل جديد.",
+                       "إضافة لـ Chrome تملا بيانات الدخول على الكمبيوتر."]),
+               ],
+               "plans": ("مجاني وPro", "عربي وإنجليزي. مجاني لحد 30 حساب، وسر Pro بيفتح حسابات من غير حدود، والنسخة الاحتياطية على Drive، وإضافة Chrome، وفحص التسريب الكامل.")},
+        "en": {"lead": "A secure place to store and manage your passwords and digital secrets, protected by encryption only you can open.",
+               "groups": [
+                   ("lock", "Private by design", [
+                       "Your vault is encrypted on your phone with AES-256 and a key derived from your master password (Argon2id).",
+                       "No servers, no accounts with us, no ads, no tracking. We never see your passwords.",
+                       "Screenshots are blocked by default."]),
+                   ("spark", "Fast every day", [
+                       "Unlock with your fingerprint.",
+                       "Autofill usernames and passwords in apps and websites.",
+                       "Built-in two-factor (2FA) codes: scan the QR code once and copy the 6-digit code in a tap.",
+                       "Copy safely: copied passwords are hidden from the clipboard preview and cleared after 30 seconds."]),
+                   ("doc", "Organised the way you think", [
+                       "Folders for banks, wallets, websites, apps, email and more, plus your own.",
+                       "Bank and wallet picker with corporate (business) banking support, login link and Company ID.",
+                       "Favorites, search and filters."]),
+                   ("shield", "A security check-up", [
+                       "Security score with a clear plan to raise it.",
+                       "Finds weak, reused, old and leaked passwords (leak check via Have I Been Pwned; only 5 hash characters are sent).",
+                       "Password generator: random or easy-to-remember phrases.",
+                       "Keeps your previous passwords in case you need them."]),
+                   ("download", "Move in easily", [
+                       "Import from Google Password Manager, Chrome, Samsung, Firefox or Bitwarden (CSV), with duplicate detection.",
+                       "Automatic encrypted backup to your own Google Drive, and restore on a new phone.",
+                       "Companion Chrome extension to fill your logins on your computer."]),
+               ],
+               "plans": ("Free and Pro", "Arabic and English. Free for up to 30 accounts; Sirr Pro unlocks unlimited accounts, Drive backup, the Chrome extension and full leak checks.")}},
+    "ishtirakati": {"tint": "255, 200, 87",
+        "ar": {"lead": "اشتراكاتي بيجمع كل التزاماتك في مكان واحد: الاشتراكات الشهرية والسنوية، وأي مبلغ ثابت بتدفعه، والجمعيات على الطريقة المصرية.",
+               "groups": [
+                   ("doc", "ملخص الشهر من غير زحمة", [
+                       "المستحق والمدفوع والباقي لكل شهر.",
+                       "الدفعة الجاية متحددة.",
+                       "تذكير قبل كل قسط أو تجديد."]),
+                   ("spark", "الاشتراكات والالتزامات", [
+                       "أي اشتراك أو مصروف ثابت: شهري أو سنوي أو أسبوعي أو لمدة تحددها.",
+                       "تقدر تضيف اشتراك بتاريخ قديم وتعلّم على اللي اتدفع.",
+                       "بالجنيه أو الدولار أو اليورو، بسعر الصرف بتاعك."]),
+                   ("check", "الجمعيات", [
+                       "القسط، وعدد الأسامي، وتاريخ البداية، ودورك في القبض.",
+                       "اسم كامل أو نص اسم أو ربع اسم، وأكتر من دور.",
+                       "حصالة بتتملا مع كل قسط، وعدّ تنازلي لدفعتك الجاية.",
+                       "تكلم صاحب الجمعية أو تبعتله إيصال الدفع على واتساب."]),
+                   ("lock", "خصوصيتك", [
+                       "قفل بالبصمة.",
+                       "بياناتك على موبايلك، والمزامنة مع حساب جوجل اختيارية.",
+                       "من غير إعلانات."]),
+               ],
+               "plans": ("مجاني وPro", "النسخة المجانية فيها 5 اشتراكات وجمعية واحدة. Pro بيشيل الحدود، ويفتح وضع صاحب الجمعية، ومعاه 7 أيام مجاناً."),
+               "note": "اشتراكاتي للتنظيم والتذكير بس، ومش بيحوّل أو يستلم أي فلوس."},
+        "en": {"lead": "Ishtirakati brings all your obligations together in one place: monthly and yearly subscriptions, any fixed amount you pay, and Egyptian-style savings groups (gam‘eya).",
+               "groups": [
+                   ("doc", "A clear monthly summary", [
+                       "Due, paid and remaining for each month.",
+                       "Your next payment, scheduled.",
+                       "A reminder before every instalment or renewal."]),
+                   ("spark", "Subscriptions and obligations", [
+                       "Any subscription or fixed expense: monthly, yearly, weekly or for a period you set.",
+                       "Add a subscription with a past start date and mark what was paid.",
+                       "In Egyptian pounds, US dollars or euros, at your own exchange rate."]),
+                   ("check", "Savings groups", [
+                       "Instalment, number of shares, start date and your payout turn.",
+                       "A full, half or quarter share, and more than one turn.",
+                       "A piggy bank that fills with each instalment, and a countdown to your next payment.",
+                       "Contact the group organiser or send the payment receipt on WhatsApp."]),
+                   ("lock", "Your privacy", [
+                       "Fingerprint lock.",
+                       "Your data stays on your phone; syncing with your Google account is optional.",
+                       "No ads."]),
+               ],
+               "plans": ("Free and Pro", "The free version includes 5 subscriptions and 1 savings group. Pro removes the limits, unlocks organiser mode and comes with 7 free days."),
+               "note": "Ishtirakati is for organising and reminders only; it does not send or receive any money."}},
+    "curadex": {"tint": "64, 196, 150", "shots": True,
+        "ar": {"lead": "Curadex ملفك الطبي وملف عيلتك في مكان واحد: احفظ التحاليل والأشعات والروشتات، ونظّمها حسب التخصص، واقرا نتايجها بالذكاء الاصطناعي، واعرضها على طبيبك في ثواني.",
+               "groups": [
+                   ("spark", "قراءة التحاليل بالذكاء الاصطناعي", [
+                       "صوّر نتيجة التحليل، وCuradex بيطلّع القيم ويقارنها بالمعدلات الطبيعية ويكتبلك ملخص بسيط.",
+                       "بيشرح تقارير الأشعة والتقارير الطبية بلغة سهلة، حتى لو مكتوبة بالإنجليزي أو الفرنساوي."]),
+                   ("doc", "ملفات حسب التخصص ولكل العيلة", [
+                       "لكل تخصص ملف فيه التحاليل والأشعات والشكاوى ومواعيد الدكتور والأدوية الخاصة بيه، والذكاء الاصطناعي بيقترح الملف المناسب.",
+                       "ملف طبي لكل فرد: فصيلة الدم، والطول والوزن ومؤشر كتلة الجسم، والأمراض المزمنة، والحساسية، والأدوية، وجهة اتصال للطوارئ."]),
+                   ("check", "المشاركة مع الطبيب", [
+                       "شاشة «العرض على الطبيب» بخط كبير وواضح.",
+                       "تقرير PDF منظّم يتبعت على واتساب أو الإيميل.",
+                       "رابط يفتحه الطبيب من أي جهاز، وتقدر توقفه في أي وقت."]),
+                   ("phone", "متابعة وتذكيرات", [
+                       "سجّل قراءات الضغط والسكر وتابع تطورها برسوم بيانية.",
+                       "تذكير بمواعيد الأدوية والدكتور، وعدّاد لأكواب المية.",
+                       "أرقام الإسعاف والشرطة والمطافي حسب دولتك."]),
+                   ("lock", "خصوصيتك أولاً", ["بياناتك على موبايلك، ونسختها الاحتياطية على Google Drive بتاعك، مش على سيرفراتنا. من غير إعلانات، ومش بنبيع بياناتك."]),
+               ],
+               "plans": ("مجاني وPremium", "المجاني فيه فردين و3 قراءات ذكية في الشهر وملفين. Premium: أفراد وملفات من غير حدود، و30 قراءة ذكية في الشهر، وإرسال PDF ورابط للطبيب. تجربة مجانية 7 أيام."),
+               "note": "Curadex مش جهاز طبي، ولا بيشخّص أو يعالج أي مرض. نتايج الذكاء الاصطناعي للاسترشاد، فاستشير طبيبك دايماً."},
+        "en": {"lead": "Curadex keeps your family's medical file in one place. Store lab results, scans and prescriptions, organise them by specialty, read them with AI, and show them to your doctor in seconds.",
+               "groups": [
+                   ("spark", "AI lab reading", [
+                       "Snap a photo of a lab report and Curadex extracts the values, compares them with normal ranges and writes a simple summary.",
+                       "It also explains scan and medical reports in plain language, even when they are in English, French or Arabic."]),
+                   ("doc", "Folders by specialty, for the whole family", [
+                       "Each specialty gets a folder with its labs, scans, complaints, doctor appointments and medicines; AI suggests the right folder for every file.",
+                       "A medical profile for each person: blood type, height, weight and BMI, chronic conditions, allergies, medications and an emergency contact."]),
+                   ("check", "Share with your doctor", [
+                       "A “show the doctor” screen with large, clear text.",
+                       "A tidy PDF report via WhatsApp or email.",
+                       "A link your doctor can open on any device; stop it any time."]),
+                   ("phone", "Tracking and reminders", [
+                       "Log blood pressure and sugar readings and follow trends with charts.",
+                       "Medicine and doctor appointment reminders, plus a water cup counter.",
+                       "Ambulance, police and fire numbers for your country."]),
+                   ("lock", "Privacy first", ["Your data stays on your phone and backs up to your own Google Drive, not our servers. No ads, and we never sell your data."]),
+               ],
+               "plans": ("Free and Premium", "Free: 2 people, 3 AI readings a month and 2 folders. Premium: unlimited people and folders, 30 AI readings a month, PDF and doctor links. 7-day free trial."),
+               "note": "Curadex is not a medical device and does not diagnose, treat, cure or prevent any medical condition. AI results are for guidance only; always consult your doctor."}},
+}
+PAGE_UI = {
+    "ar": {"back": "كل التطبيقات", "privacy": "سياسة الخصوصية", "site": "الموقع", "soon": "قريباً على Google Play", "shots": "صور من التطبيق"},
+    "en": {"back": "All apps", "privacy": "Privacy policy", "site": "Website", "soon": "Coming soon to Google Play", "shots": "Screenshots of the app"},
 }
 
 
-def sirr_page(lang):
-    t, S = T[lang], SIRR[lang]
-    p = next(x for x in PRODUCTS if x["id"] == "sirr")
-    c = p[lang]
+def product_page(pid, lang):
+    t, ui = T[lang], PAGE_UI[lang]
+    p = next(x for x in PRODUCTS if x["id"] == pid)
+    c, P = p[lang], PAGES[pid]
+    S = P[lang]
     home = t["path"]
     a = "../assets/" if lang == "ar" else "../../assets/"
-    url = SITE + home + "sirr/"
-    other_path = T[t["other"]]["path"] + "sirr/"
+    url = SITE + home + pid + "/"
+    other_path = T[t["other"]]["path"] + pid + "/"
+    if lang == "en":
+        title = f'{c["name"]}: {c["cat"]} | VersoHub'
+        ident = f'<div><span class="pp-brand">{escape(c["name"])}</span><h1>{escape(c["cat"])}</h1></div>'
+    else:
+        title = f'{c["name"]}: {c["cat"]} | VersoHub'
+        ident = f'<div><h1>{escape(c["name"])}</h1><p class="pp-cat">{escape(c["cat"])}</p></div>'
+    desc = c["desc"] + " " + S["lead"] if lang == "en" else S["lead"]
+    if len(desc) > 300:
+        desc = S["lead"]
     groups = "".join(
         f'<div class="p-card reveal"><div class="ic">{svg(i)}</div><h2 class="pc-h">{escape(h)}</h2>'
         f'<ul class="p-list">{"".join(f"<li>{svg("check")}<span>{x}</span></li>" for x in items)}</ul></div>'
         for i, h, items in S["groups"])
-    ld = json.dumps({"@context": "https://schema.org", "@type": "MobileApplication", "name": c["name"],
-                     "alternativeHeadline": c["cat"], "description": S["desc"], "applicationCategory": "SecurityApplication",
-                     "operatingSystem": "Android 8.0+", "url": url, "installUrl": p["play"], "inLanguage": ["ar", "en"],
-                     "publisher": {"@type": "Organization", "name": "VersoHub", "url": SITE + "/"}},
-                    ensure_ascii=False, separators=(",", ":"))
-    main = f'''<main id="main" class="product-page" data-app="sirr">
+    acts = []
+    if p.get("play"):
+        acts.append(f'<a class="gp" href="{p["play"]}" rel="noopener" target="_blank">{svg("download")}<span><small>{t["gp_small"]} </small>Google Play</span></a>')
+    else:
+        acts.append(f'<span class="pill pp-soon">{escape(ui["soon"])}</span>')
+    if p.get("site"):
+        acts.append(f'<a class="btn btn-ghost btn-sm" href="{p["site"]}" rel="noopener" target="_blank"><span class="ltr">curadex.app</span>{svg("arrow", "flip")}</a>')
+    acts.append(f'<a class="btn btn-ghost btn-sm" href="{p["privacy"]}" rel="noopener" target="_blank">{escape(ui["privacy"])}</a>')
+    shots = ""
+    if P.get("shots"):
+        shots = ('<section class="pp-shots"><div class="wrap"><div class="shots" tabindex="0" aria-label="' + escape(ui["shots"]) + '">'
+                 + "".join(f'<figure><img src="{a}img/curadex-{lang}-{i}.webp" width="540" height="960" alt="{escape(ui["shots"])} ({i})" loading="lazy" decoding="async"></figure>' for i in range(1, 6))
+                 + '</div></div></section>')
+    plans = f'<div class="plans reveal"><h2>{escape(S["plans"][0])}</h2><p>{escape(S["plans"][1])}</p></div>' if S.get("plans") else ""
+    note = f'<p class="pp-note reveal">{escape(S["note"])}</p>' if S.get("note") else ""
+    app = {"@context": "https://schema.org", "@type": "MobileApplication", "name": c["name"], "alternativeHeadline": c["cat"],
+           "description": c["desc"], "applicationCategory": p["schema_cat"], "operatingSystem": "Android", "url": url,
+           "publisher": {"@type": "Organization", "name": "VersoHub", "url": SITE + "/"}}
+    if p.get("play"):
+        app["installUrl"] = p["play"]
+    ld = json.dumps(app, ensure_ascii=False, separators=(",", ":"))
+    main = f'''<main id="main" class="product-page" data-app="{pid}">
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <a class="eyebrow back" href="{home}#products">{svg("back", "flip")}{escape(S["back"])}</a>
-        <div class="pp-id"><img src="{a}img/sirr-256.webp" width="72" height="72" alt=""><div><h1>{escape(c["name"])}</h1><p class="pp-cat">{escape(c["cat"])}</p></div></div>
-        <p class="pp-tag">{escape(c["tag"])}</p>
+        <a class="eyebrow back" href="{home}#products">{svg("back", "flip")}{escape(ui["back"])}</a>
+        <div class="pp-id"><img src="{a}img/{pid}-256.webp" width="72" height="72" alt="">{ident}</div>
+        <p class="pp-tag">{escape(c["desc"])}</p>
         <p class="lead">{escape(S["lead"])}</p>
-        <div class="hero-cta">
-          <a class="gp" href="{p["play"]}" rel="noopener" target="_blank" aria-label="{t["gp_small"]} Google Play: {escape(c["name"])}">{svg("download")}<span><small>{t["gp_small"]}</small>Google Play</span></a>
-          <a class="btn btn-ghost btn-sm" href="{p["privacy"]}" rel="noopener" target="_blank">{escape(S["privacy"])}</a>
-        </div>
+        <div class="hero-cta">{"".join(acts)}</div>
       </div>
-      <div class="vault" aria-hidden="true"><div class="vault-ring"></div><div class="vault-ring r2"></div><img src="{a}img/sirr-256.webp" width="256" height="256" alt=""></div>
+      <div class="vault" aria-hidden="true"><div class="vault-ring"></div><div class="vault-ring r2"></div><img src="{a}img/{pid}-256.webp" width="256" height="256" alt=""></div>
     </div>
   </section>
+  {shots}
   <section class="pp-features">
-    <div class="wrap"><div class="privacy-grid">{groups}</div>
-      <div class="plans reveal"><h2>{escape(S["plans_h"])}</h2><p>{escape(S["plans"])}</p></div>
-    </div>
+    <div class="wrap"><div class="privacy-grid">{groups}</div>{plans}{note}</div>
   </section>
 </main>'''
-    return chrome(lang, a, home, S["title"], S["desc"], url, SITE + "/sirr/", SITE + "/en/sirr/", ld, main, other_path, home)
-
+    return chrome(lang, a, home, title, desc, url, SITE + "/" + pid + "/", SITE + "/en/" + pid + "/", ld, main, other_path, home)
 
 if __name__ == "__main__":
     clean = lambda h: "\n".join(l.rstrip() for l in h.split("\n"))
     (ROOT / "index.html").write_text(clean(page("ar")), encoding="utf-8")
     (ROOT / "en").mkdir(exist_ok=True)
     (ROOT / "en" / "index.html").write_text(clean(page("en")), encoding="utf-8")
-    for lang, d in (("ar", ROOT / "sirr"), ("en", ROOT / "en" / "sirr")):
-        d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(clean(sirr_page(lang)), encoding="utf-8")
-    print("built index.html, en/index.html, sirr/index.html, en/sirr/index.html")
+    for pid in PAGES:
+        for lang, d in (("ar", ROOT / pid), ("en", ROOT / "en" / pid)):
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "index.html").write_text(clean(product_page(pid, lang)), encoding="utf-8")
+    print("built home pages and product pages for", ", ".join(PAGES))
