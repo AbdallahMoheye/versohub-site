@@ -210,7 +210,7 @@ h2.kicker { line-height: 1.4; }
 .p-card:hover { border-color: var(--border-2); background: var(--bg-3); }
 .p-card .ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: rgba(46,230,176,.1); color: var(--teal); margin-bottom: 16px; }
 .p-card .ic svg { width: 21px; height: 21px; }
-.p-card h3 { font-size: 18.5px; }
+.p-card h3, .p-card .pc-h { font-size: 18.5px; }
 .p-card p { margin-top: 8px; color: var(--muted); font-size: 15.5px; }
 .policies { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; color: var(--dim); font-size: 14.5px; }
 .policies a { color: var(--muted); padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; transition: color .2s, border-color .2s; }

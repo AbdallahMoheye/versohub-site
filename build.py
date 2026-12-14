@@ -222,7 +222,7 @@ def product_card(p, lang, t):
     acts = []
     if p.get("play"):
         acts.append(f'<a class="gp" href="{p["play"]}" rel="noopener" target="_blank" '
-                    f'aria-label="{escape(c["name"])}: Google Play">{svg("download")}'
+                    f'aria-label="{t["gp_small"]} Google Play: {escape(c["name"])}">{svg("download")}'
                     f'<span><small>{t["gp_small"]}</small>Google Play</span></a>')
     if p.get("site"):
         acts.append(f'<a class="btn btn-ghost btn-sm" href="{p["site"]}" rel="noopener" target="_blank">'
@@ -519,7 +519,7 @@ def sirr_page(lang):
     url = SITE + home + "sirr/"
     other_path = T[t["other"]]["path"] + "sirr/"
     groups = "".join(
-        f'<div class="p-card reveal"><div class="ic">{svg(i)}</div><h3>{escape(h)}</h3>'
+        f'<div class="p-card reveal"><div class="ic">{svg(i)}</div><h2 class="pc-h">{escape(h)}</h2>'
         f'<ul class="p-list">{"".join(f"<li>{svg("check")}<span>{x}</span></li>" for x in items)}</ul></div>'
         for i, h, items in S["groups"])
     ld = json.dumps({"@context": "https://schema.org", "@type": "MobileApplication", "name": c["name"],
@@ -536,7 +536,7 @@ def sirr_page(lang):
         <p class="pp-tag">{escape(c["tag"])}</p>
         <p class="lead">{escape(S["lead"])}</p>
         <div class="hero-cta">
-          <a class="gp" href="{p["play"]}" rel="noopener" target="_blank" aria-label="{escape(c["name"])}: Google Play">{svg("download")}<span><small>{t["gp_small"]}</small>Google Play</span></a>
+          <a class="gp" href="{p["play"]}" rel="noopener" target="_blank" aria-label="{t["gp_small"]} Google Play: {escape(c["name"])}">{svg("download")}<span><small>{t["gp_small"]}</small>Google Play</span></a>
           <a class="btn btn-ghost btn-sm" href="{p["privacy"]}" rel="noopener" target="_blank">{escape(S["privacy"])}</a>
         </div>
       </div>
