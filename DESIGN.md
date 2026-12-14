@@ -6,6 +6,7 @@ description: "VersoHub's design language: a calm, dark product-studio look. A ne
 colors:
   canvas: "#070b0a"          # page background
   canvas-raised: "#0b1110"   # cards, panels
+  canvas-hover: "#0f1615"    # card hover: one step up the surface ladder
   surface: "rgba(255,255,255,0.035)"    # subtle fill on canvas
   surface-strong: "rgba(255,255,255,0.06)"  # hover fill
   hairline: "rgba(255,255,255,0.08)"    # default border
@@ -45,28 +46,30 @@ typography:
   kicker:    { size: "13px", weight: 600, transform: uppercase, letterSpacing: "0.12em", color: accent, note: "Arabic: 14px, no uppercase, no tracking" }
 
 rounded:
-  sm: 12px      # inputs, small buttons, icon wells
-  md: 20px      # small cards
-  lg: 28px      # product cards
-  xl: 32px      # feature panels (spotlight, contact)
+  sm: 10px      # inputs, small buttons, icon wells
+  md: 16px      # small cards, menus
+  lg: 20px      # product cards
+  xl: 24px      # feature panels (spotlight, contact)
+  button: 12px
   pill: 999px   # tags, language switch
   app-icon: "25% of the icon size (e.g. 16px on 64px)"
 
 spacing:
   unit: 4px
-  section: "96px vertical (72px on mobile)"
+  section: "96px vertical (64px on mobile)"
   card-padding: "30px (24px on mobile)"
   grid-gap: 20px
   container: "1160px max, 20px side margins"
 
 elevation:
-  card: "inset 0 1px 0 rgba(255,255,255,.04), 0 20px 50px -20px rgba(0,0,0,.7)"
-  card-hover: "inset 0 1px 0 rgba(255,255,255,.06), 0 30px 70px -24px rgba(0,0,0,.85), 0 0 0 1px rgba(<tint>,.14)"
+  card: "inset 0 1px 0 rgba(255,255,255,.04) (no drop shadow: depth comes from the surface ladder)"
+  card-hover: "background steps to canvas-hover, border to the tint at 35%, inset top highlight"
+  floating: "0 20px 40px -20px rgba(0,0,0,.8), only for the hero icon tiles"
   primary-button: "0 10px 30px -10px rgba(46,230,176,.6), inset 0 1px 0 rgba(255,255,255,.4)"
 
 motion:
   ease: "cubic-bezier(.2, .7, .2, 1)"
-  hover-lift: "translateY(-2px) buttons, -4px cards, 0.25–0.35s"
+  hover-lift: "translateY(-2px) buttons, -3px cards, 0.25–0.35s"
   reveal: "fade + 18px rise on scroll, 0.8s, once"
   ambient: "slow float (7s) on hero tiles, slow conic glow spin (24s)"
   reduced-motion: "all animation and transitions off when prefers-reduced-motion is set"
@@ -102,11 +105,11 @@ Arabic is the first language, not a translation. Every page must work right-to-l
 ## Components
 
 - **Nav**: sticky, transparent at the top, frosted (`blur 16px`, canvas at 72%) with a hairline once scrolled. Wordmark: mark + "Verso" + mint "Hub", always LTR. On mobile, links collapse into a dropdown panel behind a menu button.
-- **Buttons**: primary = mint gradient, dark text, 50px tall, 14px radius; ghost = surface fill + strong hairline. Both lift 2px on hover. Small variant 40px.
+- **Buttons**: primary = mint gradient, dark text, 48px tall, 12px radius; ghost = surface fill + strong hairline. Both lift 2px on hover. Small variant 40px.
 - **Store button**: white, dark text, "Get it on / Google Play" in two lines, download icon. Do not draw the Google Play logo.
-- **Product card**: 28px radius, tint glow in the top end corner, app icon 64px, name + category, optional status pill (e.g. "Coming soon"), one-line description, three check-mark points, actions at the bottom (store button, website, privacy link).
+- **Product card**: 20px radius, tint glow in the top end corner, app icon 64px, name + category, optional status pill (e.g. "Coming soon"), one-line description, three check-mark points, actions at the bottom (store button, website, privacy link).
 - **Pillars**: three equal cells separated by 1px hairlines inside one rounded frame.
-- **Feature panel (spotlight)**: 32px radius, two glows in opposite corners, copy on one side and a horizontal snap-scrolling strip of real screenshots on the other.
+- **Feature panel (spotlight)**: 24px radius, two glows in opposite corners, copy on one side and a horizontal snap-scrolling strip of real screenshots on the other.
 - **Info card**: surface fill, mint icon well (42px, 12px radius), title, muted text.
 - **Contact panel**: centred, mint-tinted glow from the top, big primary mailto button, a hairline-separated note underneath.
 - **Footer**: four columns (brand, products, privacy policies, company), collapsing to two and then one.
@@ -129,5 +132,6 @@ Arabic is the first language, not a translation. Every page must work right-to-l
 
 - Do let space and thin lines do the work; keep one accent colour.
 - Do test every page in both Arabic and English, desktop and 390px mobile.
+- Do build depth from the surface ladder (canvas → raised → hover) and hairlines, not from drop shadows.
 - Don't use stock illustrations, emoji as icons, heavy drop shadows, or solid colour blocks.
 - Don't hard-code left/right, and don't mix Arabic and Latin in one run without isolating the Latin part.
