@@ -15,7 +15,7 @@ Static site for VersoHub, served by GitHub Pages from `main` (custom domain in `
 - `content.py`: every word on the site and every product fact, in both languages. Only verified facts (store listings, app READMEs, privacy policies, curadex.app).
 - `build.py`: layout and components. Generates all pages plus `sitemap.xml`.
 - `assets/site.css`: the design system (see `DESIGN.md`). `assets/site.js`: small progressive enhancements; every page works without it.
-- `assets/img/`: app icons, Curadex screenshots, brand mark, `og.png`, `apple-touch-icon.png`, `logo-512.png`.
+- `assets/img/`: app icons, product screenshots, brand mark, `og.png` (site) and `og-<id>.png` (one per product), `apple-touch-icon.png`, `logo-512.png`.
 - `img/`: the previous site's icons, kept so existing links to them still work.
 - `tools/`: sources for the brand images (not indexed).
 

@@ -18,4 +18,26 @@
   <div class="ar" lang="ar">تكنولوجيا معمولة على مقاس حياتك.</div>
   <div class="url">versohub.net</div>
   <div class="icons"><img src="/assets/img/masroof-256.webp" alt=""><img src="/assets/img/sirr-256.webp" alt=""><img src="/assets/img/ishtirakati-256.webp" alt=""><img src="/assets/img/curadex-256.webp" alt=""></div>
-</div></body></html>
+</div>
+<script>
+// ?p=<id> renders a product card instead of the brand card (og-<id>.png).
+const P = {
+  masroof: ["Masroof El Beit", "مصروف البيت", "The household budget between husband and wife, settled in one place.", "#eaf6f1"],
+  sirr: ["Sirr", "سر", "Your passwords in one place, protected by encryption only you can open.", "#f1eefe"],
+  ishtirakati: ["Ishtirakati", "اشتراكاتي", "Every subscription, bill and savings circle, at a glance.", "#fff6e5"],
+  curadex: ["Curadex", "الملف الطبي للعيلة", "Your family’s medical file, in one place.", "#e8f5ef"],
+};
+const id = new URLSearchParams(location.search).get("p");
+if (P[id]) {
+  const [en, ar, line, soft] = P[id];
+  document.querySelector(".og").style.background = `radial-gradient(70% 80% at 85% 50%, ${soft} 0%, rgba(255,255,255,0) 70%), #fbfcfd`;
+  document.querySelector("h1").textContent = en;
+  document.querySelector("h1").style.cssText = "margin-top:56px;font-size:80px";
+  document.querySelector(".ar").textContent = ar;
+  const l = document.createElement("p"); l.textContent = line;
+  l.style.cssText = "margin-top:18px;font-size:30px;line-height:1.35;color:#344054;max-width:15em;font-weight:500";
+  document.querySelector(".ar").after(l);
+  document.querySelector(".icons").innerHTML = `<img src="/assets/img/${id}-256.webp" alt="" style="width:300px;height:300px;border-radius:68px">`;
+  document.querySelector(".icons").style.cssText = "grid-template-columns:300px;padding:28px;border-radius:72px";
+}
+</script></body></html>

@@ -9,6 +9,10 @@ const puppeteer = require('puppeteer-core');
   await pg.setViewport({width: 1200, height: 630});
   await pg.goto(base + '/tools/og.html', {waitUntil: 'networkidle0'});
   await pg.screenshot({path: 'assets/img/og.png'});
+  for (const id of ['masroof', 'sirr', 'ishtirakati', 'curadex']) {
+    await pg.goto(base + '/tools/og.html?p=' + id, {waitUntil: 'networkidle0'});
+    await pg.screenshot({path: 'assets/img/og-' + id + '.png'});
+  }
   for (const [size, file] of [[180, 'apple-touch-icon.png'], [512, 'logo-512.png']]) {
     await pg.setViewport({width: size, height: size});
     await pg.goto(base + '/tools/icon.html?' + size, {waitUntil: 'networkidle0'});

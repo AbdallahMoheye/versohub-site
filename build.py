@@ -213,7 +213,7 @@ def document(lang, page, title, desc, body, current=None, schema=(), image="/ass
 <meta property="og:image" content="{SITE}{image}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="VersoHub">
+<meta property="og:image:alt" content="{escape(title)}">
 <meta property="og:locale" content="{t["og_locale"]}">
 <meta property="og:locale:alternate" content="{T[t["other"]]["og_locale"]}">
 <meta name="twitter:card" content="summary_large_image">
@@ -307,12 +307,12 @@ def page_home(lang):
 </section>
 
 <section class="section section-alt" id="privacy" aria-labelledby="privacy-h">
-  <div class="wrap split">
-    <div>
+  <div class="wrap">
+    <div class="head-row">
       {section_head(t["priv_kicker"], t["priv_h"], t["priv_p"], h_id="privacy-h")}
       <a class="link-arrow reveal" href="{href(lang, "privacy/")}">{esc(t["priv_cta"])}{svg("arrow", "i flip")}</a>
     </div>
-    <div class="mini-grid">{priv}</div>
+    <div class="mini-grid mini-grid-4">{priv}</div>
   </div>
 </section>
 
@@ -406,12 +406,14 @@ def page_product(lang, p):
     notes = "".join(f"<li>{svg('info')}<span>{x}</span></li>" for x in c["notes"])
     shots = ""
     if p["shots"]:
-        figs = "".join(f'<li><img src="/assets/img/{p["id"]}-{lang}-{i}.webp" width="540" height="960" '
-                       f'alt="{escape(t["shot_alt"])} {i}" loading="lazy" decoding="async"></li>' for i in range(1, p["shots"] + 1))
+        stem = f'{p["id"]}-{lang}' if p.get("shots_by_lang") else f'{p["id"]}-shot'
+        alt = t["shot_alt_app"].format(name=c["name"])
+        figs = "".join(f'<li><img src="/assets/img/{stem}-{i}.webp" width="540" height="960" '
+                       f'alt="{escape(alt)} {i}" loading="lazy" decoding="async"></li>' for i in range(1, p["shots"] + 1))
         shots = f'''<section class="section section-alt" aria-labelledby="shots-h" style="--tint:{p["tint"]};--soft:{p["soft"]}">
   <div class="wrap">
     {section_head(c["name"], t["pp_shots"], h_id="shots-h")}
-    <ul class="shots shots-wide" tabindex="0" aria-label="{escape(t["shot_alt"])}">{figs}</ul>
+    <ul class="shots shots-wide shots-{p["shots"]}" tabindex="0" aria-label="{escape(t["pp_shots"])}: {escape(c["name"])}">{figs}</ul>
   </div>
 </section>'''
     access_p = t["pp_access_live"].format(name=c["name"]) if live else t["pp_soon_note"]
@@ -503,7 +505,8 @@ def page_product(lang, p):
         app["sameAs"] = [p["play"]]
     title = t["pp_title"].format(name=c["name"], cat=c["cat"])
     return document(lang, page, title, c["desc"], body, "products",
-                    (breadcrumbs(lang, t, [(t["nav"]["products"], "products/"), (c["name"], page)]), app))
+                    (breadcrumbs(lang, t, [(t["nav"]["products"], "products/"), (c["name"], page)]), app),
+                    image=f"/assets/img/og-{p['id']}.png")
 
 
 def page_about(lang):
