@@ -2,8 +2,82 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://versohub.net/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/"/></url>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/"/></url>
   <url><loc>https://versohub.net/en/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/"/></url>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/"/></url>
+  <url><loc>https://versohub.net/products/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/products/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/products/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/products/"/></url>
+  <url><loc>https://versohub.net/en/products/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/products/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/products/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/products/"/></url>
+  <url><loc>https://versohub.net/products/masroof/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/products/masroof/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/products/masroof/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/products/masroof/"/></url>
+  <url><loc>https://versohub.net/en/products/masroof/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/products/masroof/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/products/masroof/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/products/masroof/"/></url>
+  <url><loc>https://versohub.net/products/sirr/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/products/sirr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/products/sirr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/products/sirr/"/></url>
+  <url><loc>https://versohub.net/en/products/sirr/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/products/sirr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/products/sirr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/products/sirr/"/></url>
+  <url><loc>https://versohub.net/products/ishtirakati/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/products/ishtirakati/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/products/ishtirakati/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/products/ishtirakati/"/></url>
+  <url><loc>https://versohub.net/en/products/ishtirakati/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/products/ishtirakati/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/products/ishtirakati/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/products/ishtirakati/"/></url>
+  <url><loc>https://versohub.net/products/curadex/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/products/curadex/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/products/curadex/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/products/curadex/"/></url>
+  <url><loc>https://versohub.net/en/products/curadex/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/products/curadex/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/products/curadex/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/products/curadex/"/></url>
+  <url><loc>https://versohub.net/about/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/about/"/></url>
+  <url><loc>https://versohub.net/en/about/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/about/"/></url>
+  <url><loc>https://versohub.net/support/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/support/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/support/"/></url>
+  <url><loc>https://versohub.net/en/support/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/support/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/support/"/></url>
+  <url><loc>https://versohub.net/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/privacy/"/></url>
+  <url><loc>https://versohub.net/en/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/privacy/"/></url>
+  <url><loc>https://versohub.net/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/terms/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/terms/"/></url>
+  <url><loc>https://versohub.net/en/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/terms/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/terms/"/></url>
 </urlset>
