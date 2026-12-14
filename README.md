@@ -1,13 +1,30 @@
 # versohub.net
 
-Static site for VersoHub, served by GitHub Pages from `main` (custom domain in `CNAME`).
+Static site for VersoHub, served by GitHub Pages from `main` (custom domain in `CNAME`). Pushing to `main` publishes the site.
 
-- `/` Arabic (RTL), `/en/` English (LTR)
-- All copy and product facts live in `build.py`. After editing it, run:
+## Structure
 
-      python3 build.py
+| Path | Page |
+| --- | --- |
+| `/`, `/en/` | Home (Arabic RTL, English LTR) |
+| `/products/`, `/en/products/` | All products |
+| `/products/<id>/` | Product pages: `masroof`, `sirr`, `ishtirakati`, `curadex` |
+| `/about/`, `/support/`, `/privacy/`, `/terms/` | Company pages (each also under `/en/`) |
+| `/404.html` | Bilingual not-found page |
 
-  and commit the regenerated `index.html` and `en/index.html` together with `build.py`.
-- `assets/site.css` design system, `assets/site.js` small progressive enhancements (the page works without JS)
-- Fonts are self-hosted (IBM Plex Sans Arabic, Inter; licenses in `assets/fonts/`), so the site makes no third-party requests.
-- `img/` holds the previous site's icons, kept so any existing links to them still work.
+- `content.py`: every word on the site and every product fact, in both languages. Only verified facts (store listings, app READMEs, privacy policies, curadex.app).
+- `build.py`: layout and components. Generates all pages plus `sitemap.xml`.
+- `assets/site.css`: the design system (see `DESIGN.md`). `assets/site.js`: small progressive enhancements; every page works without it.
+- `assets/img/`: app icons, Curadex screenshots, brand mark, `og.png`, `apple-touch-icon.png`, `logo-512.png`.
+- `img/`: the previous site's icons, kept so existing links to them still work.
+- `tools/`: sources for the brand images (not indexed).
+
+## Editing
+
+    python3 build.py
+
+Commit the regenerated HTML together with `content.py`/`build.py`. No dependencies beyond Python 3.12+.
+
+To regenerate `og.png` and the icons after changing the brand: serve the repo root (`python3 -m http.server 8802`), install `puppeteer-core`, then `node tools/render.js http://localhost:8802`.
+
+Fonts are self-hosted (IBM Plex Sans Arabic, Inter; licences in `assets/fonts/`), and the site makes no third-party requests, sets no cookies and has no analytics. Keep it that way, or update the privacy page.
