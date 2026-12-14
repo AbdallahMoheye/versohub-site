@@ -1,100 +1,176 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="no-js">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VersoHub — تطبيقات بتسهّل حياتك اليومية</title>
-<meta name="description" content="VersoHub تطبيقات أندرويد عربية: مصروف البيت، سِرّ، اشتراكاتي، وCuradex.">
-<link rel="icon" href="img/masroof.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-  :root { --ink:#12312c; --muted:#5b726d; --bg:#f6f8f7; --card:#fff; --accent:#0f6e5f; --line:#e3ebe8; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:"IBM Plex Sans Arabic", system-ui, sans-serif; color:var(--ink); background:var(--bg); line-height:1.7; }
-  a { color:var(--accent); }
-  .wrap { max-width:980px; margin:0 auto; padding:0 20px; }
-  header { padding:28px 0; }
-  .brand { font-weight:700; font-size:22px; letter-spacing:.3px; direction:ltr; display:inline-block; }
-  .brand span { color:var(--accent); }
-  .hero { padding:40px 0 30px; }
-  .hero h1 { font-size:clamp(28px,5vw,44px); line-height:1.3; margin:0 0 12px; }
-  .hero p { font-size:18px; color:var(--muted); margin:0; max-width:620px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; padding:30px 0 50px; }
-  .app { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:22px; display:flex; flex-direction:column; gap:10px; }
-  .app img { width:64px; height:64px; border-radius:16px; }
-  .app h2 { margin:4px 0 0; font-size:19px; }
-  .app p { margin:0; color:var(--muted); font-size:15px; flex:1; }
-  .links { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:14px; }
-  .tag { font-size:12px; background:#eef5f3; color:var(--accent); border-radius:99px; padding:2px 10px; align-self:flex-start; }
-  .contact { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:26px; margin-bottom:40px; }
-  .contact h2 { margin:0 0 6px; font-size:20px; }
-  .en { direction:ltr; text-align:left; }
-  footer { color:var(--muted); font-size:13px; padding:20px 0 40px; border-top:1px solid var(--line); }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VersoHub: تكنولوجيا بتخلّي حياتك أبسط</title>
+<meta name="description" content="VersoHub استوديو مستقل بيعمل تطبيقات بتحل مشاكل حقيقية وبتحترم خصوصيتك: مصروف البيت، سر، اشتراكاتي، وCuradex.">
+<link rel="canonical" href="https://versohub.net/">
+<link rel="alternate" hreflang="ar" href="https://versohub.net/">
+<link rel="alternate" hreflang="en" href="https://versohub.net/en/">
+<link rel="alternate" hreflang="x-default" href="https://versohub.net/">
+<meta name="theme-color" content="#070b0a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VersoHub">
+<meta property="og:title" content="VersoHub: تكنولوجيا بتخلّي حياتك أبسط">
+<meta property="og:description" content="VersoHub استوديو مستقل بيعمل تطبيقات بتحل مشاكل حقيقية وبتحترم خصوصيتك: مصروف البيت، سر، اشتراكاتي، وCuradex.">
+<meta property="og:url" content="https://versohub.net/">
+<meta property="og:image" content="https://versohub.net/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"VersoHub","alternateName":"فيرسو هب","url":"https://versohub.net/","logo":"https://versohub.net/assets/img/mark.svg","email":"support@versohub.net","sameAs":["https://curadex.app"]}</script>
 </head>
 <body>
-<header class="wrap"><div class="brand">Verso<span>Hub</span></div></header>
+<a class="skip" href="#main">تخطي للمحتوى</a>
+<div class="aura" aria-hidden="true"></div><div class="grid-lines" aria-hidden="true"></div>
 
-<section class="wrap hero">
-  <h1>تطبيقات بسيطة بتسهّل حياتك اليومية</h1>
-  <p>بنعمل تطبيقات أندرويد بالعربي، بتحترم خصوصيتك: بياناتك بتاعتك، ومش بنبيعها لحد.</p>
-</section>
-
-<main class="wrap">
-  <div class="grid">
-    <article class="app">
-      <img src="img/masroof.png" alt="">
-      <h2>مصروف البيت</h2>
-      <p>مصروف البيت بين الزوج والزوجة: الطلبات والدفعات والسُلف وكشف «دفعت عنه» في مكان واحد.</p>
-      <div class="links">
-        <a href="https://play.google.com/store/apps/details?id=com.moheyapps.masroof">Google Play</a>
-        <a href="https://masroof-notify.abdallahmohey.workers.dev/privacy">سياسة الخصوصية</a>
-      </div>
-    </article>
-    <article class="app">
-      <img src="img/sirr.png" alt="">
-      <h2>سِرّ</h2>
-      <p>خزنة الباسوردات والكروت، متشفرة بالكامل على موبايلك، ومعاها نسخة احتياطية على Drive بتاعك.</p>
-      <div class="links">
-        <a href="https://play.google.com/store/apps/details?id=com.moheyapps.sirr">Google Play</a>
-        <a href="https://gist.github.com/AbdallahMoheye/eae216d3cbd990fd956d2783ea7c8fcb">سياسة الخصوصية</a>
-      </div>
-    </article>
-    <article class="app">
-      <img src="img/ishtirakati.png" alt="">
-      <h2>اشتراكاتي</h2>
-      <p>كل اشتراكاتك والجمعيات ومواعيد دفعها، مع تذكير قبل كل قسط.</p>
-      <div class="links">
-        <a href="https://play.google.com/store/apps/details?id=com.moheyapps.ishtirakati">Google Play</a>
-        <a href="https://curadex.app/ishtirakati/privacy.html">سياسة الخصوصية</a>
-      </div>
-    </article>
-    <article class="app">
-      <img src="img/curadex.png" alt="">
-      <span class="tag">قريباً</span>
-      <h2>Curadex: ملفك الطبي</h2>
-      <p>تحاليلك وأشعتك وأدويتك لكل أفراد العيلة، مع قراءة ذكية للنتايج.</p>
-      <div class="links">
-        <a href="https://curadex.app">curadex.app</a>
-        <a href="https://curadex.app/privacy.html">سياسة الخصوصية</a>
-      </div>
-    </article>
+<header class="nav" id="top">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/" aria-label="VersoHub"><img src="assets/img/mark.svg" width="30" height="30" alt=""><span>Verso<b>Hub</b></span></a>
+    <nav class="nav-links" id="nav-links" aria-label="القائمة"><a href="#products">التطبيقات</a><a href="#privacy">الخصوصية</a><a href="#about">عن VersoHub</a><a href="#contact">تواصل</a></nav>
+    <div class="nav-actions">
+      <a class="lang" href="/en/" hreflang="en" lang="en" aria-label="English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="label">English</span><span class="label-short" aria-hidden="true">EN</span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
   </div>
+</header>
 
-  <section class="contact">
-    <h2>تواصل معانا</h2>
-    <p>أي سؤال أو مشكلة أو اقتراح، ابعتلنا على <a href="mailto:support@versohub.net">support@versohub.net</a></p>
-    <p>لحذف حسابك وبياناتك من أي تطبيق: من جوه التطبيق ← الإعدادات ← حذف حسابي، أو ابعتلنا من نفس الإيميل المسجّل بيه وهنحذفها لك.</p>
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>استوديو منتجات رقمية مستقل</span>
+        <h1>تكنولوجيا <span class="grad">بتخلّي حياتك أبسط.</span></h1>
+        <p class="lead">بنعمل منتجات رقمية مدروسة بتحل مشاكل حقيقية وبتحترم خصوصيتك.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#products">شوف تطبيقاتنا<svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          <a class="btn btn-ghost" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>تواصل معانا</a>
+        </div>
+        <div class="hero-note"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>بالعربي أولاً</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>بياناتك مش للبيع</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>أندرويد على Google Play</span></div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="ring"></div><div class="ring r2"></div>
+        <div class="tile t1"><img src="assets/img/masroof-256.webp" width="256" height="256" alt=""></div>
+        <div class="tile t2"><img src="assets/img/sirr-256.webp" width="256" height="256" alt=""></div>
+        <div class="tile t3"><img src="assets/img/ishtirakati-256.webp" width="256" height="256" alt=""></div>
+        <div class="tile t4"><img src="assets/img/curadex-256.webp" width="256" height="256" alt=""></div>
+        <div class="core"><img src="assets/img/mark.svg" width="64" height="64" alt=""></div>
+      </div>
+    </div>
   </section>
 
-  <section class="contact en">
-    <h2>About VersoHub</h2>
-    <p>VersoHub makes simple, privacy-respecting Android apps in Arabic and English: Masroof El Beit (household budget), Sirr (password manager), Ishtirakati (subscriptions &amp; savings circles) and Curadex (family medical records).</p>
-    <p>Contact: <a href="mailto:support@versohub.net">support@versohub.net</a></p>
+  <div class="wrap reveal"><h2 class="kicker">طريقتنا</h2><div class="pillars"><div class="pillar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></div><h3>بسيط عن قصد</h3><p>كل تطبيق بيعمل حاجة واحدة كويس، من غير زحمة ولا خطوات ملهاش لازمة.</p></div><div class="pillar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h8M8 3v2M6 5c0 4 2.5 7 6 8M10 5c0 4-3 7-6 8"/><path d="m13 21 4-9 4 9M14.5 18h5"/></svg></div><h3>بالعربي أولاً</h3><p>مصممين للحياة اليومية عندنا: الجمعيات، مصروف البيت، وإنستاباي.</p></div><div class="pillar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>خصوصيتك الأساس</h3><p>بياناتك بتاعتك. مش بنبيعها لحد، وتقدر تحذفها في أي وقت.</p></div></div></div>
+
+  <section id="products">
+    <div class="wrap">
+      <div class="section-head reveal"><span class="kicker">التطبيقات</span><h2>أربع تطبيقات، كل واحد بيحل مشكلة</h2><p>من حساب البيت لحد ملفك الطبي، كل تطبيق معمول عشان يوفّر وقتك ويريّح دماغك.</p></div>
+      <div class="products">
+      <article class="product reveal" data-app="masroof" id="masroof">
+        <div class="p-top">
+          <img src="assets/img/masroof-256.webp" width="64" height="64" alt="" loading="lazy" decoding="async">
+          <div><h3>مصروف البيت</h3><div class="p-cat">ميزانية البيت</div></div>
+
+        </div>
+        <p class="p-desc">مصروف البيت بين الزوج والزوجة: الطلبات والدفعات والسُلف وكشف «دفعت عنه» في مكان واحد.</p>
+        <ul class="p-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>طلب الشهر بيتكرر كل شهر، وبيتبعت بضغطة واحدة</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>السداد كامل أو جزئي، بإنستاباي أو تحويل أو كاش، مع صورة التحويل</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>إشعار فوري عند كل طلب أو سداد أو تعديل</span></li></ul>
+        <div class="p-actions"><a class="gp" href="https://play.google.com/store/apps/details?id=com.moheyapps.masroof" rel="noopener" target="_blank" aria-label="مصروف البيت: Google Play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><small>نزّله من</small>Google Play</span></a><a class="text-link" href="https://masroof-notify.abdallahmohey.workers.dev/privacy" rel="noopener" target="_blank">سياسة الخصوصية</a></div>
+      </article>
+      <article class="product reveal" data-app="sirr" id="sirr">
+        <div class="p-top">
+          <img src="assets/img/sirr-256.webp" width="64" height="64" alt="" loading="lazy" decoding="async">
+          <div><h3>سر</h3><div class="p-cat">مدير الباسوردات</div></div>
+
+        </div>
+        <p class="p-desc">خزنة الباسوردات والكروت، متشفرة بالكامل على موبايلك، ومعاها نسخة احتياطية على Drive بتاعك.</p>
+        <ul class="p-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>تشفير <span class="ltr">AES-256-GCM</span> بمفتاح من <span class="ltr">Argon2id</span>، والباسورد الرئيسي مش بيتحفظ</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>ملء تلقائي في التطبيقات، وفتح بالبصمة</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>فحص أمان للباسوردات الضعيفة والمكررة والمسرّبة</span></li></ul>
+        <div class="p-actions"><a class="gp" href="https://play.google.com/store/apps/details?id=com.moheyapps.sirr" rel="noopener" target="_blank" aria-label="سر: Google Play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><small>نزّله من</small>Google Play</span></a><a class="text-link" href="https://gist.github.com/AbdallahMoheye/eae216d3cbd990fd956d2783ea7c8fcb" rel="noopener" target="_blank">سياسة الخصوصية</a></div>
+      </article>
+      <article class="product reveal" data-app="ishtirakati" id="ishtirakati">
+        <div class="p-top">
+          <img src="assets/img/ishtirakati-256.webp" width="64" height="64" alt="" loading="lazy" decoding="async">
+          <div><h3>اشتراكاتي</h3><div class="p-cat">الاشتراكات والجمعيات</div></div>
+
+        </div>
+        <p class="p-desc">كل اشتراكاتك والجمعيات ومواعيد دفعها، مع تذكير قبل كل قسط.</p>
+        <ul class="p-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>الاشتراكات والأقساط والفواتير، وبالدولار واليورو بسعرك ورسوم البنك</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>الجمعيات: دورك في القبض، وموقفك ليك ولا عليك</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>تذكيرات على الموبايل نفسه، وقفل بالبصمة</span></li></ul>
+        <div class="p-actions"><a class="gp" href="https://play.google.com/store/apps/details?id=com.moheyapps.ishtirakati" rel="noopener" target="_blank" aria-label="اشتراكاتي: Google Play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><small>نزّله من</small>Google Play</span></a><a class="text-link" href="https://curadex.app/ishtirakati/privacy.html" rel="noopener" target="_blank">سياسة الخصوصية</a></div>
+      </article>
+      <article class="product reveal" data-app="curadex" id="curadex">
+        <div class="p-top">
+          <img src="assets/img/curadex-256.webp" width="64" height="64" alt="" loading="lazy" decoding="async">
+          <div><h3>Curadex: ملفك الطبي</h3><div class="p-cat">الملف الطبي للعيلة</div></div>
+          <span class="pill">قريباً</span>
+        </div>
+        <p class="p-desc">تحاليلك وأشعتك وأدويتك لكل أفراد العيلة، مع قراءة ذكية للنتايج.</p>
+        <ul class="p-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>صوّر التحليل، والذكاء الاصطناعي يقارن القيم بالمعدلات الطبيعية</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>ملف لكل تخصص، وملف طبي لكل فرد في العيلة</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>شارك ملفك مع الطبيب: شاشة عرض، أو PDF، أو رابط تقدر توقفه</span></li></ul>
+        <div class="p-actions"><a class="btn btn-ghost btn-sm" href="https://curadex.app" rel="noopener" target="_blank"><span class="ltr">curadex.app</span><svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a><a class="text-link" href="https://curadex.app/privacy.html" rel="noopener" target="_blank">سياسة الخصوصية</a></div>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="spot-wrap" aria-labelledby="spot-h">
+    <div class="wrap">
+      <div class="spotlight reveal">
+        <div>
+          <span class="kicker">نظرة من جوه</span>
+          <h2 id="spot-h">Curadex: ملفك الطبي وملف عيلتك في مكان واحد</h2>
+          <p>احفظ التحاليل والأشعات والروشتات، ونظّمها حسب التخصص، واعرضها على طبيبك في ثواني.</p>
+          <ul class="p-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>قراءة التحاليل بالذكاء الاصطناعي بلغة سهلة</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>متابعة الضغط والسكر بنظرة واحدة</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>شاشة «العرض على الطبيب» بخط كبير وواضح</span></li></ul>
+          <div class="hero-cta"><a class="btn btn-ghost" href="https://curadex.app" rel="noopener" target="_blank">اعرف أكتر على curadex.app<svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div>
+        </div>
+        <section class="shots" tabindex="0" aria-label="صورة من تطبيق Curadex"><figure><img src="assets/img/curadex-ar-1.webp" width="540" height="960" alt="صورة من تطبيق Curadex (1)" loading="lazy" decoding="async"></figure><figure><img src="assets/img/curadex-ar-2.webp" width="540" height="960" alt="صورة من تطبيق Curadex (2)" loading="lazy" decoding="async"></figure><figure><img src="assets/img/curadex-ar-3.webp" width="540" height="960" alt="صورة من تطبيق Curadex (3)" loading="lazy" decoding="async"></figure><figure><img src="assets/img/curadex-ar-4.webp" width="540" height="960" alt="صورة من تطبيق Curadex (4)" loading="lazy" decoding="async"></figure><figure><img src="assets/img/curadex-ar-5.webp" width="540" height="960" alt="صورة من تطبيق Curadex (5)" loading="lazy" decoding="async"></figure></section>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap">
+      <div class="section-head reveal"><span class="kicker">الخصوصية</span><h2>خصوصيتك مش ميزة إضافية</h2><p>بنبني كل تطبيق على فكرة واحدة: بياناتك بتاعتك إنت.</p></div>
+      <div class="privacy-grid"><div class="p-card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg></div><h3>مش بنبيع بياناتك</h3><p>بياناتك بتفضل بتاعتك، ومش بنبيعها لأي حد.</p></div><div class="p-card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>التشفير على موبايلك</h3><p>سر بيشفّر كل حاجة على موبايلك قبل أي نسخة احتياطية، والباسورد الرئيسي مش بيتحفظ في أي مكان.</p></div><div class="p-card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18h2"/></svg></div><h3>على جهازك لما ينفع</h3><p>تذكيرات اشتراكاتي بتشتغل على الموبايل نفسه، من غير سيرفر.</p></div><div class="p-card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></div><h3>تحذف حسابك وقت ما تحب</h3><p>من جوه أي تطبيق: الإعدادات ← حذف حسابي، أو ابعتلنا وإحنا نحذفه.</p></div></div>
+      <div class="policies reveal"><span>سياسات الخصوصية:</span><a href="https://masroof-notify.abdallahmohey.workers.dev/privacy" rel="noopener" target="_blank">مصروف البيت</a><a href="https://gist.github.com/AbdallahMoheye/eae216d3cbd990fd956d2783ea7c8fcb" rel="noopener" target="_blank">سر</a><a href="https://curadex.app/ishtirakati/privacy.html" rel="noopener" target="_blank">اشتراكاتي</a><a href="https://curadex.app/privacy.html" rel="noopener" target="_blank">Curadex: ملفك الطبي</a></div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="divider"></div></div>
+
+  <section id="about">
+    <div class="wrap about">
+      <div class="reveal"><span class="kicker">عن VersoHub</span><p class="big">VersoHub استوديو صغير ومستقل بيعمل تطبيقات <em>للحياة اليومية</em>: البيت، والفلوس، والأمان، والصحة.</p></div>
+      <div class="body reveal"><p>بنبدأ من مشكلة حقيقية بنقابلها كل يوم، ونعمل لها أبسط حل ممكن. مفيش مميزات للاستعراض، ومفيش بيانات بتتجمع من غير سبب.</p><p>تطبيقاتنا متاحة على أندرويد، ومكتوبة بالعربي من الأول، ومعظمها بالإنجليزي كمان.</p><div class="facts"><div class="fact"><b>٤ تطبيقات</b><span>مصروف البيت، سر، اشتراكاتي، Curadex</span></div><div class="fact"><b>أندرويد</b><span>على Google Play</span></div><div class="fact"><b>عربي وإنجليزي</b><span>واجهات باللغتين</span></div></div></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact reveal">
+        <h2>تواصل معانا</h2>
+        <p>أي سؤال أو مشكلة أو اقتراح، ابعتلنا وهنرد عليك.</p>
+        <a class="btn btn-primary mail" href="mailto:support@versohub.net"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span class="ltr">support@versohub.net</span></a>
+        <p class="note">لحذف حسابك وبياناتك من أي تطبيق: من جوه التطبيق ← الإعدادات ← حذف حسابي، أو ابعتلنا من نفس الإيميل المسجّل بيه وهنحذفها لك.</p>
+      </div>
+    </div>
   </section>
 </main>
 
-<footer class="wrap">© 2026 VersoHub · فيرسو هب</footer>
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div><a class="brand" href="/"><img src="assets/img/mark.svg" width="30" height="30" alt=""><span>Verso<b>Hub</b></span></a><p>تكنولوجيا بتخلّي حياتك أبسط.</p></div>
+      <div><h2 class="f-h">التطبيقات</h2><ul><li><a href="#masroof">مصروف البيت</a></li><li><a href="#sirr">سر</a></li><li><a href="#ishtirakati">اشتراكاتي</a></li><li><a href="#curadex">Curadex: ملفك الطبي</a></li></ul></div>
+      <div><h2 class="f-h">الخصوصية</h2><ul><li><a href="https://masroof-notify.abdallahmohey.workers.dev/privacy" rel="noopener" target="_blank">مصروف البيت</a></li><li><a href="https://gist.github.com/AbdallahMoheye/eae216d3cbd990fd956d2783ea7c8fcb" rel="noopener" target="_blank">سر</a></li><li><a href="https://curadex.app/ishtirakati/privacy.html" rel="noopener" target="_blank">اشتراكاتي</a></li><li><a href="https://curadex.app/privacy.html" rel="noopener" target="_blank">Curadex: ملفك الطبي</a></li></ul></div>
+      <div><h2 class="f-h">VersoHub</h2><ul><li><a href="#about">عن VersoHub</a></li><li><a href="mailto:support@versohub.net" class="ltr">support@versohub.net</a></li><li><a href="/en/" hreflang="en" lang="en">English</a></li></ul></div>
+    </div>
+    <div class="f-bottom"><span>© 2026 VersoHub · فيرسو هب</span><span>تطبيقات بتحترم خصوصيتك.</span></div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
 </body>
 </html>
