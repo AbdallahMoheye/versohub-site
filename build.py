@@ -359,6 +359,24 @@ def page_header(kicker, h1, lead, extra=""):
 </section>'''
 
 
+def hero_shot(p, lang):
+    if not p["shots"]:
+        return app_icon(p, 220, "app-icon app-icon-xl", lazy=False)
+    stem = f'{p["id"]}-{lang}' if p.get("shots_by_lang") else f'{p["id"]}-shot'
+    sw, sh = p["shot_size"]
+    return (f'<img class="ph-shot" src="/assets/img/{stem}-1.webp" width="{sw}" height="{sh}" alt="" decoding="async" fetchpriority="low">'
+            + app_icon(p, 88, "app-icon ph-badge", lazy=False))
+
+
+def pr_visual(p, lang):
+    if not p["shots"]:
+        return app_icon(p, 112, "app-icon app-icon-lg")
+    stem = f'{p["id"]}-{lang}' if p.get("shots_by_lang") else f'{p["id"]}-shot'
+    sw, sh = p["shot_size"]
+    return (f'<img class="pr-shot" src="/assets/img/{stem}-1.webp" width="{sw}" height="{sh}" alt="" loading="lazy" decoding="async">'
+            + app_icon(p, 64, "app-icon pr-badge"))
+
+
 def page_products(lang):
     t = T[lang]
     rows = []
@@ -367,14 +385,14 @@ def page_products(lang):
         url = href(lang, f"products/{p['id']}/")
         action = play_button(p, lang, t) if p.get("play") else ext(p["site"], f'{esc(t["visit"])} <span class="ltr">curadex.app</span>{svg("out", "i")}', "btn btn-secondary")
         rows.append(f'''<article class="product-row reveal" style="--tint:{p["tint"]};--soft:{p["soft"]}" id="{p["id"]}">
-  <a class="pr-visual" href="{url}" tabindex="-1" aria-hidden="true">{app_icon(p, 112, "app-icon app-icon-lg")}</a>
+  <a class="pr-visual{" has-shot" if p["shots"] else ""}" href="{url}" tabindex="-1" aria-hidden="true">{pr_visual(p, lang)}</a>
   <div class="pr-body">
     <div class="pr-top"><span class="pc-cat">{esc(c["cat"])}</span>{status_chip(p, t)}</div>
     <h2><a href="{url}">{esc(c["name"])}</a></h2>
     <p class="pr-tagline">{esc(c["tagline"])}</p>
     <p class="pr-desc">{esc(c["desc"])}</p>
     {check_list(c["points"])}
-    <div class="actions"><a class="btn btn-primary" href="{url}">{esc(t["learn"])}{svg("arrow", "i flip")}</a>{action}</div>
+    <div class="actions"><a class="btn btn-primary" href="{url}">{esc(t["explore"].format(name=c["name"]))}{svg("arrow", "i flip")}</a>{action}</div>
   </div>
 </article>''')
     body = page_header(t["pi_kicker"], t["pi_h1"], t["pi_lead"]) + f'''
@@ -408,7 +426,8 @@ def page_product(lang, p):
     if p["shots"]:
         stem = f'{p["id"]}-{lang}' if p.get("shots_by_lang") else f'{p["id"]}-shot'
         alt = t["shot_alt_app"].format(name=c["name"])
-        figs = "".join(f'<li><img src="/assets/img/{stem}-{i}.webp" width="540" height="960" '
+        sw, sh = p["shot_size"]
+        figs = "".join(f'<li><img src="/assets/img/{stem}-{i}.webp" width="{sw}" height="{sh}" '
                        f'alt="{escape(alt)} {i}" loading="lazy" decoding="async"></li>' for i in range(1, p["shots"] + 1))
         shots = f'''<section class="section section-alt" aria-labelledby="shots-h" style="--tint:{p["tint"]};--soft:{p["soft"]}">
   <div class="wrap">
@@ -440,7 +459,7 @@ def page_product(lang, p):
       <div class="actions">{primary}{privacy}</div>
     </div>
     <div class="ph-visual" aria-hidden="true">
-      <div class="ph-stage">{app_icon(p, 220, "app-icon app-icon-xl", lazy=False)}</div>
+      <div class="ph-stage">{hero_shot(p, lang)}</div>
     </div>
   </div>
 </section>
