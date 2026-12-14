@@ -244,6 +244,32 @@ footer { border-top: 1px solid var(--border); padding: 56px 0 40px; margin-top: 
 .f-grid li a:hover { color: var(--text); }
 .f-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--dim); font-size: 13.5px; }
 
+/* ---------- Product page ---------- */
+.product-page { --tint: 139, 108, 255; }
+.eyebrow.back { color: var(--muted); padding: 6px 14px; gap: 8px; transition: color .2s, border-color .2s; }
+.eyebrow.back:hover { color: var(--text); border-color: var(--border-2); }
+.eyebrow.back svg { width: 16px; height: 16px; }
+.pp-id { display: flex; align-items: center; gap: 18px; margin-top: 26px; }
+.pp-id img { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 16px 36px -14px rgba(139,108,255,.6); }
+.pp-id h1 { font-size: clamp(40px, 5.6vw, 64px); margin: 0; }
+.pp-cat { color: var(--muted); font-size: 17px; margin-top: 2px; }
+.pp-tag { margin-top: 22px; font-size: clamp(20px, 2.2vw, 26px); font-weight: 600; background: linear-gradient(100deg, #f4f1ff 10%, #b6a4ff 60%, #8b6cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.product-page .lead { margin-top: 12px; }
+.product-page .hero-cta { align-items: center; }
+.vault { position: relative; aspect-ratio: 1; max-width: 380px; width: 100%; justify-self: center; display: grid; place-items: center; }
+.vault::before { content: ""; position: absolute; inset: 14%; border-radius: 50%; background: radial-gradient(circle, rgba(139,108,255,.45), transparent 65%); filter: blur(40px); }
+.vault-ring { position: absolute; inset: 8%; border-radius: 50%; border: 1px dashed rgba(139,108,255,.3); animation: spin 40s linear infinite; }
+.vault-ring.r2 { inset: 24%; border: 1px solid rgba(255,255,255,.07); animation: none; }
+.vault img { position: relative; width: 44%; height: auto; border-radius: 24%; box-shadow: 0 30px 60px -20px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.1); }
+.pp-features { padding-top: 24px; }
+.pp-features .p-card .ic { background: rgba(139,108,255,.12); color: #b6a4ff; }
+.pp-features .p-list { margin-top: 12px; }
+.pp-features .p-list li { font-size: 15px; }
+.plans { margin-top: 20px; padding: 28px; border-radius: var(--radius-lg); border: 1px solid rgba(139,108,255,.3); background: radial-gradient(100% 140% at 0% 0%, rgba(139,108,255,.12), transparent 60%), var(--bg-2); }
+.plans h2 { font-size: 22px; }
+.plans p { margin-top: 8px; color: var(--muted); }
+@media (max-width: 980px) { .vault { max-width: 260px; order: -1; } }
+
 /* ---------- Reveal on scroll ---------- */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
 .reveal.in { opacity: 1; transform: none; }

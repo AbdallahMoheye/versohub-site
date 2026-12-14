@@ -6,4 +6,10 @@
   <url><loc>https://versohub.net/en/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/"/></url>
+  <url><loc>https://versohub.net/sirr/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/sirr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/sirr/"/></url>
+  <url><loc>https://versohub.net/en/sirr/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/sirr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/sirr/"/></url>
 </urlset>
