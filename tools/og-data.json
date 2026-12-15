@@ -1,0 +1,74 @@
+{
+ "masroof": {
+  "tint": "#1f7a5c",
+  "soft": "#eaf6f1",
+  "live": true,
+  "shot": "/assets/img/masroof-shot-1.webp",
+  "ar": {
+   "name": "مصروف البيت",
+   "cat": "ميزانية البيت",
+   "tagline": "مصروف البيت بين الزوج والزوجة، متسوّي في مكان واحد.",
+   "foot": "على Google Play"
+  },
+  "en": {
+   "name": "Masroof",
+   "cat": "Household Budget Manager",
+   "tagline": "The household budget between husband and wife, settled in one place.",
+   "foot": "On Google Play"
+  }
+ },
+ "sirr": {
+  "tint": "#5b3fd6",
+  "soft": "#f1eefe",
+  "live": true,
+  "shot": "/assets/img/sirr-shot-1.webp",
+  "ar": {
+   "name": "سر",
+   "cat": "مدير باسوردات وخزنة آمنة",
+   "tagline": "كل باسورداتك في مكان واحد، متأمّنة بتشفير محدش يفتحه غيرك.",
+   "foot": "على Google Play"
+  },
+  "en": {
+   "name": "Sirr",
+   "cat": "Password Manager & Secure Vault",
+   "tagline": "Your passwords in one place, protected by encryption only you can open.",
+   "foot": "On Google Play"
+  }
+ },
+ "ishtirakati": {
+  "tint": "#0f766e",
+  "soft": "#fff6e5",
+  "live": true,
+  "shot": "/assets/img/ishtirakati-shot-1.webp",
+  "ar": {
+   "name": "اشتراكاتي",
+   "cat": "الاشتراكات والجمعيات",
+   "tagline": "كل اشتراكاتك والتزاماتك وجمعياتك، واللي عليك كل شهر، بنظرة واحدة.",
+   "foot": "على Google Play"
+  },
+  "en": {
+   "name": "Ishtirakati",
+   "cat": "Subscriptions & Savings Groups",
+   "tagline": "Every subscription, bill and savings group, and what you owe each month, at a glance.",
+   "foot": "On Google Play"
+  }
+ },
+ "curadex": {
+  "tint": "#11805f",
+  "soft": "#e8f5ef",
+  "live": false,
+  "shot": "/assets/img/curadex-{lang}-1.webp",
+  "ar": {
+   "name": "Curadex",
+   "cat": "الملف الطبي للعيلة",
+   "tagline": "ملفك الطبي وملف عيلتك، في مكان واحد.",
+   "foot": "قريباً"
+  },
+  "en": {
+   "name": "Curadex",
+   "cat": "Family Medical Records & Lab Results",
+   "tagline": "Your family’s medical file, in one place.",
+   "foot": "Coming soon"
+  }
+ }
+}

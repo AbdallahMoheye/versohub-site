@@ -33,6 +33,24 @@
     matchMedia('(min-width: 860px)').addEventListener('change', function (m) { if (m.matches) setOpen(false); });
   }
 
+  // Product pages on phones: a slim download bar once the page's own download buttons are off screen.
+  var bar = document.querySelector('[data-buybar]');
+  var ctas = document.querySelectorAll('[data-cta]');
+  if (bar && ctas.length && 'IntersectionObserver' in window) {
+    document.body.classList.add('has-buybar');
+    var visible = new Set();
+    var update = function () {
+      var past = ctas[0].getBoundingClientRect().bottom < 0;
+      bar.classList.toggle('show', past && visible.size === 0);
+    };
+    var ctaObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) visible.add(en.target); else visible.delete(en.target); });
+      update();
+    });
+    ctas.forEach(function (el) { ctaObserver.observe(el); });
+    window.addEventListener('scroll', update, { passive: true });
+  }
+
   // Gentle reveal on scroll; skipped when the user prefers reduced motion.
   var items = document.querySelectorAll('.reveal');
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {

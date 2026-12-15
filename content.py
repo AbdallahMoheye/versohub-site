@@ -242,6 +242,64 @@ PRODUCTS = [
     },
 ]
 
+
+# Screenshot captions (one per shot, in shot order), short trust chips for the product hero, and,
+# for English visitors, what the Arabic name means. Captions describe what each real screenshot
+# shows; trust chips repeat facts already verified above. Nothing new is claimed here.
+EXTRA = {
+    "masroof": {
+        "en": {"captions": ["Home: what is still owed across all months, with this month’s requests and advances",
+                            "The monthly request, item by item, with a button to settle it"],
+               "trust": ["Free to download", "No ads or tracking", "Arabic interface"],
+               "name_note": "Short for Masroof El Beit, Arabic for “the household allowance”."},
+        "ar": {"captions": ["الرئيسية: المتبقي عليك في كل الشهور، وطلبات الشهر والسلف",
+                            "طلب الشهر بند بند، ومعاه زرار السداد"],
+               "trust": ["مجاني للتحميل", "من غير إعلانات ولا تتبّع", "واجهة عربي"]},
+    },
+    "sirr": {
+        "en": {"captions": ["All your accounts in one place, encrypted on your phone and unlocked with your fingerprint",
+                            "Built-in 2FA codes: scan the QR code once, copy the code in a tap",
+                            "A security score that shows weak spots and how to fix them"],
+               "trust": ["Free for up to 30 accounts", "No servers, ads or tracking", "Arabic and English"],
+               "name_note": "Sirr is Arabic for “secret”."},
+        "ar": {"captions": ["كل حساباتك في مكان واحد، متشفّرة على موبايلك وبتفتح ببصمتك",
+                            "رموز التحقق مدمجة: امسح الـ QR مرة وانسخ الكود بلمسة",
+                            "تقييم أمان بيوريك نقاط الضعف وإزاي تصلّحها"],
+               "trust": ["مجاني لحد 30 حساب", "من غير سيرفرات ولا إعلانات ولا تتبّع", "عربي وإنجليزي"]},
+    },
+    "ishtirakati": {
+        "en": {"captions": ["All your commitments on one screen: due, paid and remaining",
+                            "Your savings group, step by step",
+                            "Know when your next payout is coming",
+                            "Savings groups the Egyptian way: full, half or quarter shares"],
+               "trust": ["Free plan included", "Your data stays on your phone", "Never moves money"],
+               "name_note": "Ishtirakati is Arabic for “my subscriptions”."},
+        "ar": {"captions": ["كل التزاماتك في شاشة واحدة: المستحق والمدفوع والباقي",
+                            "رحلتك في الجمعية خطوة بخطوة",
+                            "اعرف قبضك الجاي إمتى",
+                            "جمعيتك على الطريقة المصرية: اسم كامل أو نص أو ربع"],
+               "trust": ["فيه نسخة مجانية", "بياناتك على موبايلك", "مش بيحوّل أي فلوس"]},
+    },
+    "curadex": {
+        "en": {"captions": ["Your family’s medical files in one place",
+                            "A complete medical profile for everyone",
+                            "Read lab reports with AI in seconds",
+                            "See every value against its normal range",
+                            "Share with your doctor, your way"],
+               "trust": ["Arabic and English", "Backups go to your own Google Drive", "No ads, no selling of data"]},
+        "ar": {"captions": ["اقرأ تحاليلك بالذكاء الاصطناعي في ثواني",
+                            "كل قيمة مقارنة بمعدلها الطبيعي",
+                            "تابع الضغط والسكر بنظرة واحدة",
+                            "شارك ملفك مع طبيبك بطريقتك",
+                            "اعرض ملفك على الطبيب من موبايلك"],
+               "trust": ["عربي وإنجليزي", "النسخة الاحتياطية على Drive بتاعك", "من غير إعلانات ولا بيع بيانات"]},
+    },
+}
+for _p in PRODUCTS:
+    for _lang, _d in EXTRA[_p["id"]].items():
+        _p[_lang].update(_d)
+    assert len(_p["en"]["captions"]) == len(_p["ar"]["captions"]) == _p["shots"], _p["id"]
+
 # --- interface strings and page copy -------------------------------------------------------------
 T = {
     "en": {
@@ -297,7 +355,7 @@ T = {
         "pi_note": "All our apps are built for Android and available on Google Play, except Curadex, which is coming soon.",
         # product page
         "pp_problem": "The problem", "pp_features": "What it does", "pp_how": "How it works",
-        "pp_shots": "Inside the app", "pp_access": "Get started", "pp_good": "Good to know",
+        "pp_shots": "Inside the app", "pp_shots_ar_ui": "Screenshots from the Google Play listing, which shows the Arabic interface.", "pp_access": "Get started", "pp_good": "Good to know",
         "pp_support": "Support", "pp_support_p": "Questions or problems with {name}? Write to us at",
         "pp_delete": "Delete your account and data", "pp_more": "More from VersoHub",
         "pp_soon_note": "Coming soon to Google Play. Follow along at curadex.app.",

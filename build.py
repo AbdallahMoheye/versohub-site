@@ -168,8 +168,18 @@ def product_card(p, lang, t, heading="h3", anchor=True):
   </div>
   <p class="pc-tagline">{esc(c["tagline"])}</p>
   {check_list(c["points"])}
-  <span class="pc-more" aria-hidden="true">{esc(t["learn"])}{svg("arrow", "i flip")}</span>
+  <div class="pc-foot">
+    <span class="pc-more" aria-hidden="true">{esc(t["learn"])}{svg("arrow", "i flip")}</span>
+    {card_action(p, lang, t)}
+  </div>
 </article>'''
+
+
+def card_action(p, lang, t):
+    """The one action a card offers besides opening its page: Google Play, or the app's site."""
+    if p.get("play"):
+        return play_button(p, lang, t, "store-sm pc-act")
+    return ext(p["site"], f'<span class="ltr">curadex.app</span>{svg("out", "i")}', "btn btn-ghost btn-sm pc-act")
 
 
 def ld(obj):
@@ -252,8 +262,9 @@ def page_home(lang):
                          for i, h, x in t["principles"])
     cards = "".join(product_card(p, lang, t) for p in PRODUCTS)
     cur = next(p for p in PRODUCTS if p["id"] == "curadex")
-    shots = "".join(f'<li><img src="/assets/img/curadex-{lang}-{i}.webp" width="540" height="960" '
-                    f'alt="{escape(t["shot_alt"])} {i}" loading="lazy" decoding="async"></li>' for i in range(1, 6))
+    shots = "".join(f'<li><figure><img src="/assets/img/curadex-{lang}-{i}.webp" width="540" height="960" '
+                    f'alt="" loading="lazy" decoding="async"><figcaption>{esc(cap)}</figcaption></figure></li>'
+                    for i, cap in enumerate(cur[lang]["captions"], 1))
     priv = "".join(f'<div class="mini reveal"><span class="ic">{svg(i)}</span><div><h3>{esc(h)}</h3><p>{esc(x)}</p></div></div>'
                    for i, h, x in t["priv"])
     body = f'''<section class="hero">
@@ -425,14 +436,15 @@ def page_product(lang, p):
     shots = ""
     if p["shots"]:
         stem = f'{p["id"]}-{lang}' if p.get("shots_by_lang") else f'{p["id"]}-shot'
-        alt = t["shot_alt_app"].format(name=c["name"])
         sw, sh = p["shot_size"]
-        figs = "".join(f'<li><img src="/assets/img/{stem}-{i}.webp" width="{sw}" height="{sh}" '
-                       f'alt="{escape(alt)} {i}" loading="lazy" decoding="async"></li>' for i in range(1, p["shots"] + 1))
+        figs = "".join(f'<li><figure><img src="/assets/img/{stem}-{i}.webp" width="{sw}" height="{sh}" '
+                       f'alt="" loading="lazy" decoding="async"><figcaption>{esc(cap)}</figcaption></figure></li>'
+                       for i, cap in enumerate(c["captions"], 1))
         shots = f'''<section class="section section-alt" aria-labelledby="shots-h" style="--tint:{p["tint"]};--soft:{p["soft"]}">
   <div class="wrap">
     {section_head(c["name"], t["pp_shots"], h_id="shots-h")}
     <ul class="shots shots-wide shots-{p["shots"]}" tabindex="0" aria-label="{escape(t["pp_shots"])}: {escape(c["name"])}">{figs}</ul>
+    {f'<p class="fine shots-note">{esc(t["pp_shots_ar_ui"])}</p>' if lang == "en" and not p.get("shots_by_lang") else ""}
   </div>
 </section>'''
     access_p = t["pp_access_live"].format(name=c["name"]) if live else t["pp_soon_note"]
@@ -452,17 +464,21 @@ def page_product(lang, p):
   <div class="wrap ph-grid">
     <div class="ph-copy">
       <nav class="crumbs" aria-label="{"مسار الصفحة" if lang == "ar" else "Breadcrumb"}"><a href="{href(lang, "products/")}">{esc(t["nav"]["products"])}</a><span aria-hidden="true">/</span><span aria-current="page">{esc(c["name"])}</span></nav>
-      <div class="ph-id">{app_icon(p, 72, "app-icon app-icon-md", lazy=False)}<div><span class="pc-cat">{esc(c["cat"])}</span>{pill}</div></div>
-      <h1>{esc(c["name"])}</h1>
+      <div class="ph-id">{app_icon(p, 72, "app-icon app-icon-md", lazy=False)}<div>{pill}</div></div>
+      <h1><span class="h1-name">{esc(c["name"])}</span><span class="h1-cat">{esc(c["cat"])}</span></h1>
+      {f'<p class="name-note">{esc(c["name_note"])}</p>' if c.get("name_note") else ""}
       <p class="lead">{esc(c["tagline"])}</p>
       <p class="ph-desc">{esc(c["desc"])}</p>
-      <div class="actions">{primary}{privacy}</div>
+      <div class="actions" data-cta>{primary}{privacy}</div>
+      <ul class="trust">{"".join(f"<li>{svg('check')}{esc(x)}</li>" for x in c["trust"])}</ul>
     </div>
     <div class="ph-visual" aria-hidden="true">
       <div class="ph-stage">{hero_shot(p, lang)}</div>
     </div>
   </div>
 </section>
+
+{shots}
 
 <section class="section" aria-labelledby="problem-h">
   <div class="wrap"><div class="problem reveal" style="--tint:{p["tint"]}">
@@ -478,8 +494,6 @@ def page_product(lang, p):
   </div>
 </section>
 
-{shots}
-
 <section class="section" aria-labelledby="how-h" style="--tint:{p["tint"]};--soft:{p["soft"]}">
   <div class="wrap split">
     <div>{section_head(c["name"], t["pp_how"], h_id="how-h")}</div>
@@ -493,7 +507,7 @@ def page_product(lang, p):
       <div class="access-main">
         <h2 id="good-h">{esc(t["pp_access"])}</h2>
         <p>{esc(access_p)}</p>
-        <div class="actions">{primary}</div>
+        <div class="actions" data-cta>{primary}</div>
       </div>
       <div class="access-side">
         <h3>{esc(t["pp_good"])}</h3>
@@ -507,6 +521,10 @@ def page_product(lang, p):
     </div>
   </div>
 </section>
+
+<div class="buybar" data-buybar style="--tint:{p["tint"]};--soft:{p["soft"]}">
+  <div class="buybar-in">{app_icon(p, 40, "app-icon app-icon-sm")}<div class="buybar-t"><b>{esc(c["name"])}</b><span>{esc(c["cat"])}</span></div>{card_action(p, lang, t)}</div>
+</div>
 
 <section class="section section-alt" aria-labelledby="more-h">
   <div class="wrap">
@@ -525,7 +543,7 @@ def page_product(lang, p):
     title = t["pp_title"].format(name=c["name"], cat=c["cat"])
     return document(lang, page, title, c["desc"], body, "products",
                     (breadcrumbs(lang, t, [(t["nav"]["products"], "products/"), (c["name"], page)]), app),
-                    image=f"/assets/img/og-{p['id']}.png")
+                    image=f"/assets/img/og-{p['id']}-{lang}.png")
 
 
 def page_about(lang):
@@ -712,6 +730,13 @@ def main():
         n += 10
     write("404.html", page_404())
     write("sitemap.xml", sitemap())
+    # Data for tools/og.html, so the share images use the same names and lines as the pages.
+    og = {p["id"]: {"tint": p["tint"], "soft": p["soft"], "live": p["status"] == "live",
+                    "shot": f'/assets/img/{p["id"]}-{{lang}}-1.webp' if p.get("shots_by_lang") else f'/assets/img/{p["id"]}-shot-1.webp',
+                    **{lang: {"name": p[lang]["name"], "cat": p[lang]["cat"], "tagline": p[lang]["tagline"],
+                              "foot": T[lang]["on_play"] if p["status"] == "live" else T[lang]["soon"]} for lang in LANGS}}
+          for p in PRODUCTS}
+    write("tools/og-data.json", json.dumps(og, ensure_ascii=False, indent=1))
     print(f"built {n + 1} pages and sitemap.xml")
 
 
