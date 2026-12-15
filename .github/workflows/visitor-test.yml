@@ -1,0 +1,46 @@
+name: Visitor test (temporary)
+on:
+  push:
+    branches: ['ci/site-visitor-test']
+permissions:
+  contents: write
+defaults:
+  run:
+    shell: bash
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - name: Tools
+        run: |
+          mkdir -p /tmp/out /tmp/nm
+          cd /tmp/nm
+          npm init -y > /dev/null
+          npm i puppeteer-core html-validate lighthouse > /dev/null
+      - name: Visit
+        run: |
+          export CHROME_PATH=$(which google-chrome) NODE_PATH=/tmp/nm/node_modules
+          node tools/ci/serve.js "$GITHUB_WORKSPACE" > /dev/null 2>&1 &
+          sleep 1
+          node tools/ci/visitor.js || true
+          for u in "" masroof/ en/sirr/ products/; do
+            for f in mobile desktop; do
+              flag=""
+              if [ "$f" = desktop ]; then flag="--preset=desktop"; fi
+              j="/tmp/lh-$(echo "$u" | tr / -)$f.json"
+              /tmp/nm/node_modules/.bin/lighthouse "http://localhost:8802/$u" --quiet --output=json --output-path="$j" $flag --chrome-flags="--headless=new --no-sandbox" 2> /dev/null || true
+              node -e 'const c=require(process.argv[2]).categories;console.log(process.argv[1],Object.values(c).map(x=>x.id+" "+Math.round(x.score*100)).join(", "))' "/$u $f" "$j" | tee -a /tmp/out/lighthouse.txt || true
+            done
+          done
+          /tmp/nm/node_modules/.bin/html-validate --preset standard $(git ls-files '*.html' | grep -v tools/) > /tmp/out/html.txt 2>&1
+          echo "exit $?" >> /tmp/out/html.txt
+      - name: Keep the results on a side branch
+        if: always()
+        run: |
+          cd /tmp/out
+          git init -q -b main
+          git add .
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm Results
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/preview/site-visitor
