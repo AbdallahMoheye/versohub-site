@@ -13,6 +13,7 @@ from html import escape
 from pathlib import Path
 
 from content import EMAIL, PRODUCTS, SITE, T, YEAR
+from legal import LEGAL
 
 ROOT = Path(__file__).parent
 LANGS = ("ar", "en")
@@ -475,7 +476,7 @@ def page_product(lang, p):
         primary = notify_button(p, lang, t)
     if not live and p.get("site"):
         primary += notify_button(p, lang, t, "btn btn-secondary")
-    privacy = ext(p["privacy"], esc(t["privacy_policy"]), "btn btn-ghost")
+    privacy = f'<a class="btn btn-ghost" href="{href(lang, p["privacy"])}">{esc(t["privacy_policy"])}</a>'
     features = "".join(f'<div class="feature reveal"><span class="ic">{svg(i)}</span><h3>{esc(h)}</h3><p>{x}</p></div>'
                        for i, h, x in c["features"])
     steps = "".join(f'<li class="step reveal"><span class="step-n" aria-hidden="true">{n}</span><div><h3>{esc(h)}</h3><p>{esc(x)}</p></div></li>'
@@ -503,7 +504,7 @@ def page_product(lang, p):
 </div>''' if bar_action else ""
     extra_links = [privacy]
     if p.get("terms"):
-        extra_links.append(ext(p["terms"], esc(t["terms"]), "btn btn-ghost"))
+        extra_links.append(f'<a class="btn btn-ghost" href="{href(lang, p["terms"])}">{esc(t["terms"])}</a>')
     if p.get("site") and live:
         extra_links.append(ext(p["site"], '<span class="ltr">curadex.app</span>', "btn btn-ghost"))
     delete = ""
@@ -571,7 +572,7 @@ def page_product(lang, p):
       <div class="access-side">
         <h3>{esc(t["pp_support"])}</h3>
         <p>{esc(t["pp_support_p"].format(name=c["name"]))} {mailto(p["support"])}</p>
-        <ul class="plain">{delete}<li>{ext(p["privacy"], esc(t["privacy_policy"]) + svg("out", "i"), "link-arrow")}</li></ul>
+        <ul class="plain">{delete}<li><a class="link-arrow" href="{href(lang, p["privacy"])}">{esc(t["privacy_policy"])}{svg("arrow", "i flip")}</a></li></ul>
       </div>
     </div>
   </div>
@@ -645,7 +646,7 @@ def page_support(lang):
                   else f'<a href="#delete">{esc(t["su_delete_in_app"])}</a>')
         rows.append(f'''<tr><th scope="row"><a class="app-cell" href="{href(lang, p["id"] + "/")}">{app_icon(p, 32)}<span>{esc(c["name"])}</span></a></th>
 <td data-label="{escape(t["su_col_contact"])}">{mailto(p["support"])}</td>
-<td data-label="{escape(t["su_col_privacy"])}">{ext(p["privacy"], esc(t["privacy_policy"]))}</td>
+<td data-label="{escape(t["su_col_privacy"])}"><a href="{href(lang, p["privacy"])}">{esc(t["privacy_policy"])}</a></td>
 <td data-label="{escape(t["su_col_delete"])}">{delete}</td></tr>''')
     deletes = "".join(f'<div class="mini reveal"><span class="ic">{svg("trash")}</span><div><h3>{esc(n)}</h3><p>{esc(x)}</p></div></div>'
                       for n, x in t["su_delete"])
@@ -694,8 +695,8 @@ def policy_list(lang, t, key):
     for p in PRODUCTS:
         url = p.get(key)
         if url:
-            out.append(f'<li><a class="policy" href="{url}" rel="noopener" target="_blank">{app_icon(p, 40)}'
-                       f'<span><b>{esc(p[lang]["name"])}</b><small>{esc(p[lang]["cat"])} · {esc(t["privacy_policy"] if key == "privacy" else t["terms"])}</small></span>{svg("out", "i")}</a></li>')
+            out.append(f'<li><a class="policy" href="{href(lang, url)}">{app_icon(p, 40)}'
+                       f'<span><b>{esc(p[lang]["name"])}</b><small>{esc(p[lang]["cat"])} · {esc(t["privacy_policy"] if key == "privacy" else t["terms"])}</small></span>{svg("arrow", "i flip")}</a></li>')
     return '<ul class="policy-list">' + "".join(out) + "</ul>"
 
 
@@ -730,6 +731,31 @@ def page_terms(lang):
                     (breadcrumbs(lang, t, [(t["f_terms"], "terms/")]),))
 
 
+def page_legal(lang, kind, pid):
+    """One app legal document (privacy policy or terms) hosted on this site.
+    Text lives in legal.py, moved verbatim from the app's previous page."""
+    t = T[lang]
+    doc = LEGAL[kind][pid]
+    c = doc[lang]
+    page = f"{kind}/{pid}/"
+    parent = t["f_privacy"] if kind == "privacy" else t["f_terms"]
+    original_note = ("النسخة السابقة من هذه الصفحة ما زالت متاحة مؤقتاً على الرابط القديم."
+                     if lang == "ar" else
+                     "The previous copy of this page is still available for the time being at its old link.")
+    body = page_header(parent, c["title"], c["updated"]) + f"""
+<section class="section section-tight">
+  <div class="wrap legal">
+    <div class="legal-block legal-doc reveal">{c["body"]}
+      <p class="fine">{esc(original_note)} {ext(doc["original"], '<span class="ltr">' + esc(doc["original"]) + '</span>')}</p>
+    </div>
+    <p><a class="link-arrow" href="{href(lang, kind + "/")}">{esc(parent)}{svg("arrow", "i flip")}</a></p>
+  </div>
+</section>"""
+    desc = c["title"] + " — VersoHub. " + c["updated"]
+    return document(lang, page, c["title"] + " | VersoHub", desc, body, None,
+                    (breadcrumbs(lang, t, [(parent, kind + "/"), (c["title"], page)]),))
+
+
 def page_404():
     # One bilingual page: GitHub Pages serves /404.html for every missing path.
     t, te = T["ar"], T["en"]
@@ -746,7 +772,8 @@ def page_404():
 
 # --- sitemap & output ----------------------------------------------------------------------------
 def all_pages():
-    pages = ["", "products/"] + [f"{p['id']}/" for p in PRODUCTS] + ["about/", "support/", "privacy/", "terms/"]
+    pages = (["", "products/"] + [f"{p['id']}/" for p in PRODUCTS] + ["about/", "support/", "privacy/", "terms/"]
+             + [f"{kind}/{pid}/" for kind in ("privacy", "terms") for pid in LEGAL[kind]])
     return pages
 
 
@@ -781,6 +808,10 @@ def main():
         write(base + "support/index.html", page_support(lang))
         write(base + "privacy/index.html", page_privacy(lang))
         write(base + "terms/index.html", page_terms(lang))
+        for kind in ("privacy", "terms"):
+            for pid in LEGAL[kind]:
+                write(base + f"{kind}/{pid}/index.html", page_legal(lang, kind, pid))
+                n += 1
         n += 10
     write("404.html", page_404())
     write("sitemap.xml", sitemap())
