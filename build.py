@@ -116,6 +116,7 @@ def header(lang, t, current, other_url):
     {brand(lang, t)}
     <nav class="nav" id="site-nav" aria-label="{escape(t["menu"])}">
       <div class="nav-links">{links}</div>
+      <div class="nav-apps">{"".join(f'<a href="{href(lang, p["id"] + "/")}">{app_icon(p, 36)}<span><b>{esc(p[lang]["name"])}</b><small>{esc(p[lang]["cat"])}</small></span></a>' for p in PRODUCTS)}</div>
       <a class="lang" href="{other_url}" hreflang="{t["other"]}" lang="{t["other"]}">{svg("globe")}<span>{t["other_label"]}</span></a>
       <a class="btn btn-primary btn-sm nav-cta" href="{href(lang, "products/")}">{esc(t["get_apps"])}</a>
     </nav>
@@ -136,7 +137,7 @@ def footer(lang, t, other_url):
     return f'''<footer class="site-footer">
   <div class="wrap">
     <div class="f-grid">
-      <div class="f-brand">{brand(lang, t)}<p>{esc(t["brand_line"])}</p></div>
+      <div class="f-brand">{brand(lang, t)}<p>{esc(t["brand_line"])}</p><div class="f-apps">{"".join(f'<a href="{href(lang, p["id"] + "/")}" title="{escape(p[lang]["name"])}">{app_icon(p, 36)}<span class="sr">{esc(p[lang]["name"])}</span></a>' for p in PRODUCTS)}</div></div>
       <nav aria-label="{escape(t["f_products"])}"><h2 class="f-h">{esc(t["f_products"])}</h2><ul>{prods}</ul></nav>
       <nav aria-label="{escape(t["f_company"])}"><h2 class="f-h">{esc(t["f_company"])}</h2><ul>{company}</ul></nav>
       <nav aria-label="{escape(t["f_legal"])}"><h2 class="f-h">{esc(t["f_legal"])}</h2><ul>{legal}</ul></nav>
@@ -175,6 +176,18 @@ def product_card(p, lang, t, heading="h3", anchor=True):
     {card_action(p, lang, t)}
   </div>
 </article>'''
+
+
+def more_card(p, lang, t):
+    """A compact link to another product: its identity, its line, and a real screen peeking up."""
+    c = p[lang]
+    soon = status_chip(p, t) if p["status"] == "soon" else ""
+    return f'''<a class="more-card reveal" href="{href(lang, p["id"] + "/")}" style="--tint:{p["tint"]};--soft:{p["soft"]};--glow:{p["glow"]}">
+  <span class="more-head">{app_icon(p, 48)}<span><b>{esc(c["name"])}</b><small>{esc(c["cat"])}</small></span></span>
+  <span class="more-line">{esc(c["tagline"])}</span>
+  <span class="more-foot"><span class="pc-more">{esc(t["learn"])}{svg("arrow", "i flip")}</span>{soon}</span>
+  <span class="more-peek" aria-hidden="true">{device(p, lang, 1, tag="span")}</span>
+</a>'''
 
 
 def card_action(p, lang, t):
@@ -376,14 +389,14 @@ def page_header(kicker, h1, lead, extra=""):
 </section>'''
 
 
-def device(p, lang, n=1, cls="", lazy=True, priority=False):
+def device(p, lang, n=1, cls="", lazy=True, priority=False, tag="div"):
     """A real app screen (cropped from its store graphic) in a drawn phone frame. Decorative:
     the screens are shown with captions in each product's gallery."""
     stem = f'{p["id"]}-{lang}-{n}' if p.get("screen_by_lang") else f'{p["id"]}-{n}'
     w, h = p["screen"]
     load = ' loading="lazy"' if lazy else (' fetchpriority="high"' if priority else "")
-    return (f'<div class="device {cls}"><img src="/assets/img/screens/{stem}.webp" width="{w}" height="{h}" '
-            f'alt=""{load} decoding="async"></div>')
+    return (f'<{tag} class="device {cls}"><img src="/assets/img/screens/{stem}.webp" width="{w}" height="{h}" '
+            f'alt=""{load} decoding="async"></{tag}>')
 
 
 def duo(p, lang, lazy=True, priority=False):
@@ -463,7 +476,7 @@ def page_product(lang, p):
         figs = "".join(f'<li><figure><img src="/assets/img/{stem}-{i}.webp" width="{sw}" height="{sh}" '
                        f'alt="" loading="lazy" decoding="async"><figcaption>{esc(cap)}</figcaption></figure></li>'
                        for i, cap in enumerate(c["captions"], 1))
-        shots = f'''<section class="section section-alt" aria-labelledby="shots-h" style="--tint:{p["tint"]};--soft:{p["soft"]}">
+        shots = f'''<section class="section gallery-dark" aria-labelledby="shots-h" style="--tint:{p["tint"]};--soft:{p["soft"]};--glow:{p["glow"]};--deep:{p["deep"]}">
   <div class="wrap">
     {section_head(c["name"], t["pp_shots"], h_id="shots-h")}
     <ul class="shots shots-wide shots-{p["shots"]}" tabindex="0" aria-label="{escape(t["pp_shots"])}: {escape(c["name"])}">{figs}</ul>
@@ -486,7 +499,7 @@ def page_product(lang, p):
         delete = f'<li>{ext(p["delete"], esc(t["pp_delete"]) + svg("out", "i"), "link-arrow")}</li>'
     else:
         delete = f'<li><a class="link-arrow" href="{href(lang, "support/")}#delete">{esc(t["pp_delete"])}{svg("arrow", "i flip")}</a></li>'
-    others = "".join(product_card(o, lang, t, anchor=False) for o in PRODUCTS if o["id"] != p["id"])
+    others = "".join(more_card(o, lang, t) for o in PRODUCTS if o["id"] != p["id"])
 
     body = f'''<section class="product-hero" style="--tint:{p["tint"]};--soft:{p["soft"]};--glow:{p["glow"]}">
   <div class="wrap ph-grid">
@@ -525,7 +538,7 @@ def page_product(lang, p):
 
 <section class="section" aria-labelledby="how-h" style="--tint:{p["tint"]};--soft:{p["soft"]}">
   <div class="wrap split">
-    <div>{section_head(c["name"], t["pp_how"], h_id="how-h")}</div>
+    <div>{section_head(c["name"], t["pp_how"], h_id="how-h")}<div class="how-visual" aria-hidden="true" style="--glow:{p["glow"]}">{device(p, lang, p["hero"][1])}</div></div>
     <ol class="steps">{steps}</ol>
   </div>
 </section>
@@ -556,7 +569,7 @@ def page_product(lang, p):
 <section class="section section-alt" aria-labelledby="more-h">
   <div class="wrap">
     <div class="section-head reveal"><h2 id="more-h">{esc(t["pp_more"])}</h2></div>
-    <div class="product-grid product-grid-3">{others}</div>
+    <div class="more-grid">{others}</div>
   </div>
 </section>'''
     app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": c["name"],
