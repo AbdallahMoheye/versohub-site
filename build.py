@@ -8,6 +8,7 @@ Copy and product facts live in content.py; this file only holds layout. The outp
 HTML that GitHub Pages serves as-is: commit it together with the sources.
 """
 import json
+from urllib.parse import quote
 from html import escape
 from pathlib import Path
 
@@ -104,6 +105,14 @@ def play_button(p, lang, t, cls=""):
     return (f'<a class="store {cls}" href="{p["play"]}" rel="noopener" target="_blank" '
             f'aria-label="{escape(t["gp_small"])} Google Play: {escape(name)}">{svg("download")}'
             f'<span><small>{esc(t["gp_small"])}</small><b>Google Play</b></span></a>')
+
+
+def notify_button(p, lang, t, cls="btn btn-primary"):
+    """Launch notification without a backend or any third party: a mailto to support with a
+    ready subject, so interested visitors can ask to be emailed when the app launches."""
+    subject = quote(t["notify_subject"].format(name=p["en"]["name"]))
+    return (f'<a class="{cls}" href="mailto:{EMAIL}?subject={subject}">'
+            f'{svg("mail")}{esc(t["notify"])}</a>')
 
 
 def header(lang, t, current, other_url):
@@ -423,9 +432,10 @@ def page_products(lang):
         if p["status"] == "live":
             action = play_button(p, lang, t)
         elif p.get("site"):
-            action = ext(p["site"], f'{esc(t["visit"])} <span class="ltr">curadex.app</span>{svg("out", "i")}', "btn btn-secondary")
+            action = (ext(p["site"], f'{esc(t["visit"])} <span class="ltr">curadex.app</span>{svg("out", "i")}', "btn btn-secondary")
+                      + notify_button(p, lang, t, "btn btn-ghost"))
         else:
-            action = ""
+            action = notify_button(p, lang, t, "btn btn-secondary")
         rows.append(f'''<article class="product-row reveal" style="--tint:{p["tint"]};--soft:{p["soft"]}" id="{p["id"]}">
   <a class="pr-visual{" has-shot" if p["shots"] else ""}" href="{url}" tabindex="-1" aria-hidden="true">{pr_visual(p, lang)}</a>
   <div class="pr-body">
@@ -462,7 +472,9 @@ def page_product(lang, p):
     elif p.get("site"):
         primary = ext(p["site"], f'{esc(t["visit"])} <span class="ltr">curadex.app</span>{svg("out", "i")}', "btn btn-primary")
     else:
-        primary = ""  # nothing to open yet: the chip and the note say it is coming soon
+        primary = notify_button(p, lang, t)
+    if not live and p.get("site"):
+        primary += notify_button(p, lang, t, "btn btn-secondary")
     privacy = ext(p["privacy"], esc(t["privacy_policy"]), "btn btn-ghost")
     features = "".join(f'<div class="feature reveal"><span class="ic">{svg(i)}</span><h3>{esc(h)}</h3><p>{x}</p></div>'
                        for i, h, x in c["features"])
@@ -549,6 +561,7 @@ def page_product(lang, p):
       <div class="access-main">
         <h2 id="good-h">{esc(access_h)}</h2>
         <p>{esc(access_p)}</p>
+        {"" if live else f'<p>{esc(t["notify_note"].format(name=c["name"]))}</p>'}
         {f'<div class="actions" data-cta>{primary}</div>' if primary else ""}
       </div>
       <div class="access-side">
@@ -682,7 +695,7 @@ def policy_list(lang, t, key):
         url = p.get(key)
         if url:
             out.append(f'<li><a class="policy" href="{url}" rel="noopener" target="_blank">{app_icon(p, 40)}'
-                       f'<span><b>{esc(p[lang]["name"])}</b><small>{esc(t["privacy_policy"] if key == "privacy" else t["terms"])}</small></span>{svg("out", "i")}</a></li>')
+                       f'<span><b>{esc(p[lang]["name"])}</b><small>{esc(p[lang]["cat"])} · {esc(t["privacy_policy"] if key == "privacy" else t["terms"])}</small></span>{svg("out", "i")}</a></li>')
     return '<ul class="policy-list">' + "".join(out) + "</ul>"
 
 
@@ -692,7 +705,7 @@ def page_privacy(lang):
 <section class="section section-tight">
   <div class="wrap legal">
     <div class="legal-block reveal"><h2>{esc(t["pv_site_h"])}</h2>{check_list([esc(x) for x in t["pv_site"]])}</div>
-    <div class="legal-block reveal"><h2>{esc(t["pv_apps_h"])}</h2><p>{esc(t["pv_apps_p"])}</p>{policy_list(lang, t, "privacy")}
+    <div class="legal-block reveal"><h2>{esc(t["pv_apps_h"])}</h2><p>{esc(t["pv_apps_p"])}</p><p>{esc(t["pv_external"])}</p>{policy_list(lang, t, "privacy")}
       <p><a class="link-arrow" href="{href(lang, "support/")}#delete">{esc(t["su_delete_h"])}{svg("arrow", "i flip")}</a></p></div>
     <p class="fine">{esc(t["pv_updated"])}</p>
   </div>
@@ -706,10 +719,11 @@ def page_terms(lang):
     body = page_header(t["tm_kicker"], t["tm_h1"], t["tm_lead"]) + f'''
 <section class="section section-tight">
   <div class="wrap legal">
-    <div class="legal-block reveal"><h2>{esc(t["tm_apps_h"])}</h2>{policy_list(lang, t, "terms")}{policy_list(lang, t, "privacy")}
+    <div class="legal-block reveal"><h2>{esc(t["tm_apps_h"])}</h2><p>{esc(t["tm_external"])}</p>{policy_list(lang, t, "terms")}{policy_list(lang, t, "privacy")}
       <p>{esc(t["tm_play"])} {ext("https://play.google.com/about/play-terms/", esc(t["tm_play_link"]))}</p></div>
     <div class="legal-block reveal"><h2>{esc(t["tm_site_h"])}</h2>{"".join(f"<p>{esc(x)}</p>" for x in t["tm_site"])}
       <p>{esc(t["tm_contact"])} {mailto(EMAIL)}</p></div>
+    <p class="fine">{esc(t["tm_updated"])}</p>
   </div>
 </section>'''
     return document(lang, "terms/", t["tm_title"], t["tm_desc"], body, None,
