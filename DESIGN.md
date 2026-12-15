@@ -71,3 +71,12 @@ Header (sticky, translucent white, hairline once scrolled) · Brand (mark + "Ver
 ## Accessibility & performance
 
 Skip link, visible 2px focus ring, `aria-current` in nav, `aria-expanded` and Escape-to-close on the menu, alt text on content images (`alt=""` on decorative icons beside a visible name), contrast AA. No third-party requests; fonts preloaded per language; images WebP with width/height; below-the-fold images lazy.
+
+
+## Brand B: ecosystem in depth (December 2026)
+
+- **Devices.** `.device` draws a phone around a real app screen. Screens live in `assets/img/screens/` and are cropped from the apps' own Google Play graphics (Masroof's are full screenshots); Curadex's come from curadex.app. Never draw or mock a screen.
+- **Per-app personality.** Each app has `tint` (text accents), `soft` (wash), `glow` (the light behind its phones) and `deep` in `content.LOOK`.
+- **Home.** Hero headline with the last word in the four-app gradient, a stage of four phones with glass tags, a numbered band linking to each product, then one chapter per product.
+- **Product pages.** Two layered screens (`duo`) in the hero, visible on phones too, plus "who it is for".
+- **Motion.** Phones rise on load (transform only, so LCP is not delayed); all motion stops under `prefers-reduced-motion`.

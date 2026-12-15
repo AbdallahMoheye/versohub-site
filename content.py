@@ -303,7 +303,7 @@ for _p in PRODUCTS:
 # --- interface strings and page copy -------------------------------------------------------------
 
 # Brand B ("ecosystem in depth"): each app's own visual personality, its real screens cropped
-# out of the store graphics (assets/img/screens/, see tools/README in DESIGN.md), and who it is for.
+# out of the store graphics (assets/img/screens/, see DESIGN.md), and who it is for.
 LOOK = {
     "masroof":     {"glow": "#2f8f68", "deep": "#16302a", "screen": (600, 1301), "hero": (1, 2)},
     "sirr":        {"glow": "#6d4cf0", "deep": "#1a1340", "screen": (600, 1112), "hero": (1, 2)},
