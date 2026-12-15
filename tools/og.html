@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Source of assets/img/og.png (1200x630). Render: node tools/render.js (see README). -->
+<!-- Source of assets/img/og.jpg (1200x630). Render: node tools/render.js (see README). -->
 <html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/site.css">
 <style>
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
@@ -20,8 +20,8 @@
   <div class="icons"><img src="/assets/img/masroof-256.webp" alt=""><img src="/assets/img/sirr-256.webp" alt=""><img src="/assets/img/ishtirakati-256.webp" alt=""><img src="/assets/img/curadex-256.webp" alt=""></div>
 </div>
 <script>
-// ?p=<id>&l=<ar|en> renders a product share image (assets/img/og-<id>-<lang>.png) from
-// tools/og-data.json, which build.py writes from content.py. Without ?p it is the brand card (og.png).
+// ?p=<id>&l=<ar|en> renders a product share image (assets/img/og-<id>-<lang>.jpg) from
+// tools/og-data.json, which build.py writes from content.py. Without ?p it is the brand card (og.jpg).
 (async () => {
   const q = new URLSearchParams(location.search), id = q.get("p"), lang = q.get("l") || "en";
   if (!id) { document.body.dataset.ready = "1"; return; }

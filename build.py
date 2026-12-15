@@ -8,6 +8,7 @@ Copy and product facts live in content.py; this file only holds layout. The outp
 HTML that GitHub Pages serves as-is: commit it together with the sources.
 """
 import json
+import re
 from urllib.parse import quote
 from html import escape
 from pathlib import Path
@@ -221,7 +222,7 @@ def breadcrumbs(lang, t, trail):
                                 for i, (n, pg) in enumerate(items)]}
 
 
-def document(lang, page, title, desc, body, current=None, schema=(), image="/assets/img/og.png", noindex=False):
+def document(lang, page, title, desc, body, current=None, schema=(), image="/assets/img/og.jpg", noindex=False):
     """Wraps a page body in the full HTML document. page is the language-neutral path ('' for home)."""
     t = T[lang]
     url = SITE + href(lang, page)
@@ -248,6 +249,7 @@ def document(lang, page, title, desc, body, current=None, schema=(), image="/ass
 <meta property="og:description" content="{escape(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}{image}">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{escape(title)}">
@@ -257,6 +259,7 @@ def document(lang, page, title, desc, body, current=None, schema=(), image="/ass
 <meta name="twitter:title" content="{escape(title)}">
 <meta name="twitter:description" content="{escape(desc)}">
 <meta name="twitter:image" content="{SITE}{image}">
+<meta name="twitter:image:alt" content="{escape(title)}">
 <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 {"".join(f'<link rel="preload" href="/assets/fonts/{f}" as="font" type="font/woff2" crossorigin>' for f in FONT_PRELOAD[lang])}
@@ -349,9 +352,12 @@ def page_home(lang):
 {contact_band(lang, t)}'''
     org = {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org", "name": "VersoHub",
            "alternateName": "فيرسو هب", "url": SITE + "/", "logo": SITE + "/assets/img/logo-512.png", "email": EMAIL,
+           "description": t["home_desc"], "slogan": t["tagline"],
+           "contactPoint": {"@type": "ContactPoint", "email": EMAIL, "contactType": "customer support",
+                            "availableLanguage": ["ar", "en"]},
            "sameAs": ["https://curadex.app"]}
-    site = {"@context": "https://schema.org", "@type": "WebSite", "name": "VersoHub", "url": SITE + "/",
-            "inLanguage": ["ar", "en"], "publisher": {"@id": SITE + "/#org"}}
+    site = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "name": "VersoHub",
+            "url": SITE + "/", "inLanguage": ["ar", "en"], "publisher": {"@id": SITE + "/#org"}}
     return document(lang, "", t["home_title"], t["home_desc"], body, "home", (org, site))
 
 
@@ -455,7 +461,8 @@ def page_products(lang):
   </div>
 </section>
 {contact_band(lang, t)}'''
-    items = {"@context": "https://schema.org", "@type": "ItemList",
+    items = {"@context": "https://schema.org", "@type": "ItemList", "name": t["pi_title"],
+             "numberOfItems": len(PRODUCTS), "itemListOrder": "https://schema.org/ItemListOrderAscending",
              "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": p[lang]["name"],
                                   "url": SITE + href(lang, f"{p['id']}/")} for i, p in enumerate(PRODUCTS)]}
     return document(lang, "products/", t["pi_title"], t["pi_desc"], body, "products",
@@ -586,18 +593,27 @@ def page_product(lang, p):
     <div class="more-grid">{others}</div>
   </div>
 </section>'''
-    app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": c["name"],
+    # Every app states a free plan in its copy (Masroof: free at launch), so a zero-price
+    # offer is factual; paid tiers exist for some apps and no paid price is claimed here.
+    app = {"@context": "https://schema.org", "@type": "MobileApplication", "name": c["name"],
            "alternateName": p["en" if lang == "ar" else "ar"]["name"], "description": c["desc"],
            "applicationCategory": p["category"], "operatingSystem": "Android",
+           "inLanguage": ["ar", "en"], "isAccessibleForFree": True,
+           "featureList": [re.sub(r"<[^>]+>", "", x) for x in c["points"]],
            "url": SITE + href(lang, page), "image": SITE + f"/assets/img/{p['id']}-256.webp",
+           "screenshot": SITE + f"/assets/img/og-{p['id']}-{lang}.jpg",
+           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP",
+                      "availability": "https://schema.org/InStock" if live else "https://schema.org/PreOrder"},
            "publisher": {"@type": "Organization", "name": "VersoHub", "url": SITE + "/"}}
+    if p.get("site"):
+        app["sameAs"] = [p["site"]]
     if live:
         app["installUrl"] = p["play"]
-        app["sameAs"] = [p["play"]]
+        app["sameAs"] = app.get("sameAs", []) + [p["play"]]
     title = t["pp_title"].format(name=c["name"], cat=c["cat"])
     return document(lang, page, title, c["desc"], body, "products",
                     (breadcrumbs(lang, t, [(t["nav"]["products"], "products/"), (c["name"], page)]), app),
-                    image=f"/assets/img/og-{p['id']}-{lang}.png")
+                    image=f"/assets/img/og-{p['id']}-{lang}.jpg")
 
 
 def page_about(lang):
@@ -633,8 +649,11 @@ def page_about(lang):
   </div>
 </section>
 {contact_band(lang, t)}'''
+    about = {"@context": "https://schema.org", "@type": "AboutPage", "name": t["ab_title"],
+             "description": t["ab_desc"], "url": SITE + href(lang, "about/"), "inLanguage": lang,
+             "about": {"@type": "Organization", "name": "VersoHub", "url": SITE + "/"}}
     return document(lang, "about/", t["ab_title"], t["ab_desc"], body, "about",
-                    (breadcrumbs(lang, t, [(t["nav"]["about"], "about/")]),))
+                    (breadcrumbs(lang, t, [(t["nav"]["about"], "about/")]), about))
 
 
 def page_support(lang):
@@ -752,8 +771,12 @@ def page_legal(lang, kind, pid):
   </div>
 </section>"""
     desc = c["title"] + " — VersoHub. " + c["updated"]
+    webpage = {"@context": "https://schema.org", "@type": "WebPage", "name": c["title"],
+               "description": desc, "url": SITE + href(lang, page), "inLanguage": lang,
+               "isPartOf": {"@type": "WebSite", "name": "VersoHub", "url": SITE + "/"},
+               "publisher": {"@type": "Organization", "name": "VersoHub", "url": SITE + "/"}}
     return document(lang, page, c["title"] + " | VersoHub", desc, body, None,
-                    (breadcrumbs(lang, t, [(parent, kind + "/"), (c["title"], page)]),))
+                    (breadcrumbs(lang, t, [(parent, kind + "/"), (c["title"], page)]), webpage))
 
 
 def page_404():
