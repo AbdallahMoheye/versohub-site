@@ -1,0 +1,16 @@
+pages: 100 loads (20 pages on 5 screen sizes)
+navigation: 92 real taps and clicks (menu, language, footer, product cards, home tiles)
+language switch: checked on 20 pages
+  external 200 https://curadex.app/
+  external 200 https://masroof-notify.abdallahmohey.workers.dev/privacy
+  external 200 https://masroof-notify.abdallahmohey.workers.dev/delete-account
+  external 200 https://gist.github.com/AbdallahMoheye/eae216d3cbd990fd956d2783ea7c8fcb
+  external 200 https://curadex.app/ishtirakati/privacy.html
+  external 200 https://curadex.app/ishtirakati/delete-account.html
+  external 200 https://curadex.app/privacy.html
+  external 200 https://curadex.app/delete-account.html
+  external 200 https://curadex.app/terms.html
+  external 200 https://play.google.com/about/play-terms/
+links: 42 internal, 10 external, 2 email
+without JavaScript: 20 pages
+FAILURES: 0

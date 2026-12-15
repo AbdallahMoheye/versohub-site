@@ -1,0 +1,8 @@
+/ mobile performance 100, accessibility 100, best-practices 100, seo 100, agentic-browsing 100
+/ desktop performance 99, accessibility 100, best-practices 100, seo 100, agentic-browsing 99
+/masroof/ mobile performance 100, accessibility 100, best-practices 100, seo 100, agentic-browsing 100
+/masroof/ desktop performance 100, accessibility 100, best-practices 100, seo 100, agentic-browsing 100
+/en/sirr/ mobile performance 100, accessibility 100, best-practices 100, seo 100, agentic-browsing 100
+/en/sirr/ desktop performance 100, accessibility 100, best-practices 100, seo 100, agentic-browsing 100
+/products/ mobile performance 98, accessibility 100, best-practices 100, seo 100, agentic-browsing 100
+/products/ desktop performance 100, accessibility 100, best-practices 100, seo 100, agentic-browsing 100
