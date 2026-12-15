@@ -80,4 +80,44 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/terms/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/terms/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/terms/"/></url>
+  <url><loc>https://versohub.net/privacy/masroof/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/privacy/masroof/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/privacy/masroof/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/privacy/masroof/"/></url>
+  <url><loc>https://versohub.net/en/privacy/masroof/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/privacy/masroof/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/privacy/masroof/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/privacy/masroof/"/></url>
+  <url><loc>https://versohub.net/privacy/sirr/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/privacy/sirr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/privacy/sirr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/privacy/sirr/"/></url>
+  <url><loc>https://versohub.net/en/privacy/sirr/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/privacy/sirr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/privacy/sirr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/privacy/sirr/"/></url>
+  <url><loc>https://versohub.net/privacy/ishtirakati/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/privacy/ishtirakati/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/privacy/ishtirakati/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/privacy/ishtirakati/"/></url>
+  <url><loc>https://versohub.net/en/privacy/ishtirakati/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/privacy/ishtirakati/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/privacy/ishtirakati/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/privacy/ishtirakati/"/></url>
+  <url><loc>https://versohub.net/privacy/curadex/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/privacy/curadex/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/privacy/curadex/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/privacy/curadex/"/></url>
+  <url><loc>https://versohub.net/en/privacy/curadex/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/privacy/curadex/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/privacy/curadex/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/privacy/curadex/"/></url>
+  <url><loc>https://versohub.net/terms/curadex/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/terms/curadex/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/terms/curadex/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/terms/curadex/"/></url>
+  <url><loc>https://versohub.net/en/terms/curadex/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/terms/curadex/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/terms/curadex/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/terms/curadex/"/></url>
 </urlset>

@@ -746,3 +746,15 @@ ul, ol { padding: 0; list-style: none; }
   .nav-apps b { font-size: var(--fs-sm); font-weight: 650; color: var(--ink); }
   .nav-apps small { font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
+
+/* legal documents hosted on this site (legal.py) */
+.legal-doc h2 { margin-top: var(--s6); }
+.legal-doc h2:first-child { margin-top: 0; }
+.legal-doc h3 { margin-top: var(--s5); margin-bottom: var(--s3); }
+.legal-doc p { color: var(--ink-2); }
+.legal-doc p + p, .legal-doc ul + p, .legal-doc p + ul, .legal-doc .table-wrap { margin-top: var(--s4); }
+.legal-doc ul { display: grid; gap: var(--s2); padding-inline-start: 1.25em; color: var(--ink-2); }
+.legal-doc a { color: var(--accent); font-weight: 500; overflow-wrap: anywhere; }
+.legal-doc a:hover { text-decoration: underline; }
+.legal-doc .fine { margin-top: var(--s6); }
+.legal-table td { vertical-align: top; }
