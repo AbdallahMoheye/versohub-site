@@ -16,7 +16,7 @@
   --bg-sunk: #f2f4f7;
   --ink: #0b1220;
   --ink-2: #344054;
-  --muted: #667085;
+  --muted: #5b6675;
   --line: #eaecf0;
   --line-2: #d0d5dd;
   --accent: #2563eb;
@@ -758,3 +758,38 @@ ul, ol { padding: 0; list-style: none; }
 .legal-doc a:hover { text-decoration: underline; }
 .legal-doc .fine { margin-top: var(--s6); }
 .legal-table td { vertical-align: top; }
+
+/* ---------- polish: readability, contrast, focus (identity unchanged) ---------- */
+/* Arabic reads a touch larger with more air; Latin keeps its sizes. */
+html:lang(ar) body { font-size: 1.0625rem; }
+@media (min-width: 600px) { html:lang(ar) body { font-size: 1.125rem; } }
+:lang(ar) :is(.feature p, .step p, .mini p, .principle p, .checks li, .notes li) { line-height: 1.85; }
+:lang(ar) .section-head h2, :lang(ar) .page-hero h1 { line-height: 1.35; }
+:lang(ar) .kicker { font-weight: 700; }
+/* Lead copy carries the message: one step darker than muted. */
+.lead, .section-head p, .pr-desc, .ph-desc { color: var(--ink-2); }
+/* Clearer keyboard focus everywhere, including on tinted cards. */
+:focus-visible { outline-width: 3px; outline-offset: 2px; }
+.btn:focus-visible, .store:focus-visible, .lang:focus-visible, .menu-btn:focus-visible { outline-offset: 3px; }
+.eco-tile:focus-visible, .more-card:focus-within, .policy:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+/* Consistent gentle lift on interactive cards and secondary actions. */
+.btn-secondary:hover, .btn-ghost:hover { transform: translateY(-1px); }
+.btn-secondary:active, .btn-ghost:active { transform: translateY(0) scale(.99); }
+.mini, .policy, .eco-tile { transition: transform var(--t) var(--ease), box-shadow var(--t) var(--ease), border-color var(--t) var(--ease), background-color var(--t) var(--ease); }
+.mini:hover { transform: translateY(-3px); box-shadow: var(--sh-md); border-color: var(--line-2); }
+.policy:hover { border-color: var(--line-2); box-shadow: var(--sh-sm); }
+.policy .i { transition: transform var(--t-fast) var(--ease); }
+.policy:hover .i { transform: translateX(3px); }
+[dir="rtl"] .policy:hover .i { transform: scaleX(-1) translateX(3px); }
+[dir="rtl"] .policy .i { transform: scaleX(-1); }
+/* Current nav item is unmistakable without new colour. */
+.nav-links a[aria-current="page"] { background: var(--bg-sunk); box-shadow: inset 0 0 0 1px var(--line); }
+/* Footer links get a comfortable touch target. */
+.site-footer li a { display: inline-block; padding-block: 3px; }
+.site-footer li a:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* Legal reading measure and table rhythm. */
+.legal-doc { font-size: 1.0625rem; }
+.legal-doc :is(p, li) { max-width: 72ch; }
+:lang(ar) .legal-doc { line-height: 1.9; }
+.legal-table th, .legal-table td { line-height: 1.55; }
+::selection { background: #c7d7fe; color: var(--ink); }
