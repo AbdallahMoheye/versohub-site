@@ -10,15 +10,17 @@ EMAIL = "support@versohub.net"
 YEAR = 2026
 
 # --- products -----------------------------------------------------------------------------------
-# id      : URL slug (/products/<id>/) and the image prefix in assets/img/
+# id      : URL slug (/<id>/) and the image prefix in assets/img/
 # tint    : the app's own colour (from its icon), used for its accents on light backgrounds
 # soft    : a very light wash of that colour, for tinted panels
-# status  : "live" (on Google Play) or "soon"
+# status  : "live" (public on Google Play) or "soon" (not public yet: closed or internal testing).
+#           Google Play buttons show only for "live", because a testing-only store page is a 404
+#           for everyone else. When an app goes to Production: set "live" and run build.py and tools/render.js.
 PRODUCTS = [
     {
         "id": "masroof",
         "tint": "#1f7a5c", "soft": "#eaf6f1",
-        "status": "live",
+        "status": "soon",
         "play": "https://play.google.com/store/apps/details?id=com.moheyapps.masroof",
         "privacy": "https://masroof-notify.abdallahmohey.workers.dev/privacy",
         "delete": "https://masroof-notify.abdallahmohey.workers.dev/delete-account",
@@ -71,7 +73,7 @@ PRODUCTS = [
     {
         "id": "sirr",
         "tint": "#5b3fd6", "soft": "#f1eefe",
-        "status": "live",
+        "status": "soon",
         "play": "https://play.google.com/store/apps/details?id=com.moheyapps.sirr",
         "privacy": "https://gist.github.com/AbdallahMoheye/eae216d3cbd990fd956d2783ea7c8fcb",
         "delete": None,
@@ -128,7 +130,7 @@ PRODUCTS = [
     {
         "id": "ishtirakati",
         "tint": "#0f766e", "soft": "#fff6e5",
-        "status": "live",
+        "status": "soon",
         "play": "https://play.google.com/store/apps/details?id=com.moheyapps.ishtirakati",
         "privacy": "https://curadex.app/ishtirakati/privacy.html",
         "delete": "https://curadex.app/ishtirakati/delete-account.html",
@@ -194,7 +196,7 @@ PRODUCTS = [
         "category": "HealthApplication",
         "shots": 5, "shots_by_lang": True, "shot_size": (540, 960),
         "en": {
-            "name": "Curadex", "cat": "Family Medical Records & Lab Results", "pill": "Coming soon",
+            "name": "Curadex", "cat": "Family Medical Records & Lab Results",
             "tagline": "Your family’s medical file, in one place.",
             "desc": "Lab results, scans and prescriptions for every family member, with AI reading of lab reports and a clear way to share them with your doctor.",
             "problem": "Lab results, scans and prescriptions end up scattered across paper folders, photo galleries and chats, for every member of the family. At the doctor’s, the one result you need is rarely at hand.",
@@ -217,7 +219,7 @@ PRODUCTS = [
                       "Curadex is not a medical device and does not diagnose, treat, cure or prevent any condition. Always consult your doctor."],
         },
         "ar": {
-            "name": "Curadex", "cat": "الملف الطبي للعيلة", "pill": "قريباً",
+            "name": "Curadex", "cat": "الملف الطبي للعيلة",
             "tagline": "ملفك الطبي وملف عيلتك، في مكان واحد.",
             "desc": "تحاليل وأشعات وروشتات كل أفراد العيلة، مع قراءة التحاليل بالذكاء الاصطناعي وطريقة واضحة تشاركها مع طبيبك.",
             "problem": "التحاليل والأشعات والروشتات بتتوه بين ملفات ورق وصور على الموبايل ورسايل، ولكل فرد في العيلة. وعند الدكتور، النتيجة اللي محتاجها نادراً ما بتبقى معاك.",
@@ -342,8 +344,8 @@ T = {
         "hero_eyebrow": "Digital products for everyday life",
         "hero_h1": "Technology designed around your life.",
         "hero_lead": "VersoHub designs and builds focused apps for everyday life: the household budget, your passwords, your subscriptions and your family’s health.",
-        "cta_explore": "Explore our products", "cta_discover": "Discover VersoHub", "get_apps": "Get the apps", "made_for": "Made for", "port_n": "Product", "studio": "An independent product studio",
-        "hero_meta": ["Arabic first", "Android, on Google Play", "Privacy first"],
+        "cta_explore": "Explore our products", "cta_discover": "Discover VersoHub", "get_apps": "See the apps", "made_for": "Made for", "port_n": "Product", "studio": "An independent product studio",
+        "hero_meta": ["Arabic first", "Made for Android", "Privacy first"],
         "eco_label": "The VersoHub ecosystem",
         "principles_kicker": "How we build",
         "principles_h": "Fewer features. Better products.",
@@ -376,13 +378,15 @@ T = {
         "pi_desc": "Every VersoHub product: Masroof for the household budget, Sirr for passwords, Ishtirakati for subscriptions and savings groups, and Curadex for family health records.",
         "pi_kicker": "Products", "pi_h1": "Everyday problems, solved one at a time.",
         "pi_lead": "Each VersoHub product focuses on a single part of daily life and does it well. Together they share one standard of care, clarity and privacy.",
-        "pi_note": "All our apps are built for Android and available on Google Play, except Curadex, which is coming soon.",
+        "pi_note": "All our apps are built for Android and are coming soon to Google Play.",
         # product page
         "pp_problem": "The problem", "pp_features": "What it does", "pp_how": "How it works",
-        "pp_shots": "Inside the app", "pp_shots_ar_ui": "Screenshots from the Google Play listing, which shows the Arabic interface.", "pp_access": "Get started", "pp_good": "Good to know",
+        "pp_shots": "Inside the app", "pp_shots_ar_ui": "Screenshots of the app’s Arabic interface.", "pp_access": "Get started", "pp_access_soon": "Availability", "pp_good": "Good to know",
         "pp_support": "Support", "pp_support_p": "Questions or problems with {name}? Write to us at",
         "pp_delete": "Delete your account and data", "pp_more": "More from VersoHub",
-        "pp_soon_note": "Coming soon to Google Play. Follow along at curadex.app.",
+        "soon_play": "Coming soon to Google Play",
+        "pp_soon_note": "{name} is coming soon to Google Play for Android.",
+        "pp_soon_note_site": "Coming soon to Google Play. Follow along at curadex.app.",
         "pp_access_live": "{name} is free to download on Google Play for Android.",
         "pp_title": "{name}: {cat} | VersoHub",
         "step": "Step",
@@ -473,8 +477,8 @@ T = {
         "hero_eyebrow": "منتجات رقمية للحياة اليومية",
         "hero_h1": "تكنولوجيا معمولة على مقاس حياتك.",
         "hero_lead": "VersoHub بتصمم وتبني تطبيقات مركّزة للحياة اليومية: ميزانية البيت، وباسورداتك، واشتراكاتك، وصحة عيلتك.",
-        "cta_explore": "اكتشف منتجاتنا", "cta_discover": "اعرف VersoHub", "get_apps": "نزّل التطبيقات", "made_for": "لمين؟", "port_n": "تطبيق", "studio": "استوديو منتجات مستقل",
-        "hero_meta": ["بالعربي أولاً", "أندرويد على Google Play", "الخصوصية أولاً"],
+        "cta_explore": "اكتشف منتجاتنا", "cta_discover": "اعرف VersoHub", "get_apps": "شوف التطبيقات", "made_for": "لمين؟", "port_n": "تطبيق", "studio": "استوديو منتجات مستقل",
+        "hero_meta": ["بالعربي أولاً", "معمول لأندرويد", "الخصوصية أولاً"],
         "eco_label": "منظومة VersoHub",
         "principles_kicker": "إزاي بنشتغل",
         "principles_h": "مميزات أقل، ومنتجات أحسن.",
@@ -506,12 +510,14 @@ T = {
         "pi_desc": "كل منتجات VersoHub: مصروف البيت لميزانية البيت، وسر للباسوردات، واشتراكاتي للاشتراكات والجمعيات، وCuradex للملف الطبي للعيلة.",
         "pi_kicker": "المنتجات", "pi_h1": "مشاكل يومية، بنحلها واحدة واحدة.",
         "pi_lead": "كل منتج من VersoHub بيركّز على جزء واحد من حياتك اليومية ويعمله صح. وكلهم ماشيين على نفس المستوى من الاهتمام والوضوح والخصوصية.",
-        "pi_note": "كل تطبيقاتنا معمولة لأندرويد ومتاحة على Google Play، ما عدا Curadex، جاي قريب.",
+        "pi_note": "كل تطبيقاتنا معمولة لأندرويد، وجاية قريب على Google Play.",
         "pp_problem": "المشكلة", "pp_features": "بيعمل إيه", "pp_how": "بيشتغل إزاي",
-        "pp_shots": "من جوه التطبيق", "pp_access": "ابدأ دلوقتي", "pp_good": "حلو تعرف",
+        "pp_shots": "من جوه التطبيق", "pp_access": "ابدأ دلوقتي", "pp_access_soon": "هينزل فين", "pp_good": "حلو تعرف",
         "pp_support": "الدعم", "pp_support_p": "عندك سؤال أو مشكلة في {name}؟ ابعتلنا على",
         "pp_delete": "احذف حسابك وبياناتك", "pp_more": "منتجات تانية من VersoHub",
-        "pp_soon_note": "جاي قريب على Google Play. تابع على curadex.app.",
+        "soon_play": "قريباً على Google Play",
+        "pp_soon_note": "{name} جاي قريب على Google Play لأندرويد.",
+        "pp_soon_note_site": "جاي قريب على Google Play. تابع على curadex.app.",
         "pp_access_live": "{name} مجاني للتحميل على Google Play لأندرويد.",
         "pp_title": "{name}: {cat} | VersoHub",
         "step": "خطوة",

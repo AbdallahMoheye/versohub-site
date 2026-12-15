@@ -8,7 +8,7 @@ Static site for VersoHub, served by GitHub Pages from `main` (custom domain in `
 | --- | --- |
 | `/`, `/en/` | Home (Arabic RTL, English LTR) |
 | `/products/`, `/en/products/` | All products |
-| `/products/<id>/` | Product pages: `masroof`, `sirr`, `ishtirakati`, `curadex` |
+| `/<id>/`, `/en/<id>/` | Product pages: `masroof`, `sirr`, `ishtirakati`, `curadex` |
 | `/about/`, `/support/`, `/privacy/`, `/terms/` | Company pages (each also under `/en/`) |
 | `/404.html` | Bilingual not-found page |
 

@@ -178,9 +178,11 @@ def product_card(p, lang, t, heading="h3", anchor=True):
 
 
 def card_action(p, lang, t):
-    """The one action a card offers besides opening its page: Google Play, or the app's site."""
-    if p.get("play"):
+    """The one action a card offers besides opening its page: Google Play once the app is public, or the app's site."""
+    if p["status"] == "live":
         return play_button(p, lang, t, "store-sm pc-act")
+    if not p.get("site"):
+        return ""
     return ext(p["site"], f'<span class="ltr">curadex.app</span>{svg("out", "i")}', "btn btn-ghost btn-sm pc-act")
 
 
@@ -405,7 +407,12 @@ def page_products(lang):
     for p in PRODUCTS:
         c = p[lang]
         url = href(lang, f"{p['id']}/")
-        action = play_button(p, lang, t) if p.get("play") else ext(p["site"], f'{esc(t["visit"])} <span class="ltr">curadex.app</span>{svg("out", "i")}', "btn btn-secondary")
+        if p["status"] == "live":
+            action = play_button(p, lang, t)
+        elif p.get("site"):
+            action = ext(p["site"], f'{esc(t["visit"])} <span class="ltr">curadex.app</span>{svg("out", "i")}', "btn btn-secondary")
+        else:
+            action = ""
         rows.append(f'''<article class="product-row reveal" style="--tint:{p["tint"]};--soft:{p["soft"]}" id="{p["id"]}">
   <a class="pr-visual{" has-shot" if p["shots"] else ""}" href="{url}" tabindex="-1" aria-hidden="true">{pr_visual(p, lang)}</a>
   <div class="pr-body">
@@ -436,8 +443,13 @@ def page_product(lang, p):
     c = p[lang]
     page = f"{p['id']}/"
     live = p["status"] == "live"
-    pill = f'<span class="chip chip-soon">{esc(c["pill"])}</span>' if c.get("pill") else ""
-    primary = play_button(p, lang, t) if live else ext(p["site"], f'{esc(t["visit"])} <span class="ltr">curadex.app</span>{svg("out", "i")}', "btn btn-primary")
+    pill = "" if live else f'<span class="chip chip-soon">{esc(t["soon_play"])}</span>'
+    if live:
+        primary = play_button(p, lang, t)
+    elif p.get("site"):
+        primary = ext(p["site"], f'{esc(t["visit"])} <span class="ltr">curadex.app</span>{svg("out", "i")}', "btn btn-primary")
+    else:
+        primary = ""  # nothing to open yet: the chip and the note say it is coming soon
     privacy = ext(p["privacy"], esc(t["privacy_policy"]), "btn btn-ghost")
     features = "".join(f'<div class="feature reveal"><span class="ic">{svg(i)}</span><h3>{esc(h)}</h3><p>{x}</p></div>'
                        for i, h, x in c["features"])
@@ -458,7 +470,12 @@ def page_product(lang, p):
     {f'<p class="fine shots-note">{esc(t["pp_shots_ar_ui"])}</p>' if lang == "en" and not p.get("shots_by_lang") else ""}
   </div>
 </section>'''
-    access_p = t["pp_access_live"].format(name=c["name"]) if live else t["pp_soon_note"]
+    access_h = t["pp_access"] if live else t["pp_access_soon"]
+    access_p = t["pp_access_live" if live else "pp_soon_note_site" if p.get("site") else "pp_soon_note"].format(name=c["name"])
+    bar_action = card_action(p, lang, t)
+    buybar = f'''<div class="buybar" data-buybar style="--tint:{p["tint"]};--soft:{p["soft"]}">
+  <div class="buybar-in">{app_icon(p, 40, "app-icon app-icon-sm")}<div class="buybar-t"><b>{esc(c["name"])}</b><span>{esc(c["cat"])}</span></div>{bar_action}</div>
+</div>''' if bar_action else ""
     extra_links = [privacy]
     if p.get("terms"):
         extra_links.append(ext(p["terms"], esc(t["terms"]), "btn btn-ghost"))
@@ -517,9 +534,9 @@ def page_product(lang, p):
   <div class="wrap">
     <div class="access reveal">
       <div class="access-main">
-        <h2 id="good-h">{esc(t["pp_access"])}</h2>
+        <h2 id="good-h">{esc(access_h)}</h2>
         <p>{esc(access_p)}</p>
-        <div class="actions" data-cta>{primary}</div>
+        {f'<div class="actions" data-cta>{primary}</div>' if primary else ""}
       </div>
       <div class="access-side">
         <h3>{esc(t["pp_good"])}</h3>
@@ -534,9 +551,7 @@ def page_product(lang, p):
   </div>
 </section>
 
-<div class="buybar" data-buybar style="--tint:{p["tint"]};--soft:{p["soft"]}">
-  <div class="buybar-in">{app_icon(p, 40, "app-icon app-icon-sm")}<div class="buybar-t"><b>{esc(c["name"])}</b><span>{esc(c["cat"])}</span></div>{card_action(p, lang, t)}</div>
-</div>
+{buybar}
 
 <section class="section section-alt" aria-labelledby="more-h">
   <div class="wrap">

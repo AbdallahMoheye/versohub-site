@@ -582,7 +582,7 @@ ul, ol { padding: 0; list-style: none; }
 .tag-1 { inset-inline-start: max(2%, calc(50% - 700px)); top: 34%; }
 .tag-2 { inset-inline-start: calc(50% - 380px); top: 6%; }
 .tag-3 { inset-inline-start: calc(50% + 230px); top: 10%; }
-.tag-4 { inset-inline-end: max(2%, calc(50% - 700px)); top: 36%; }
+.tag-4 { inset-inline-end: max(2%, calc(50% - 700px)); top: 44%; }
 .js .slot, .js .tag { animation: rise 1s var(--ease) both; }
 .js .slot-2, .js .tag-2 { animation-delay: .08s; } .js .slot-3, .js .tag-3 { animation-delay: .16s; } .js .slot-4, .js .tag-4 { animation-delay: .24s; }
 .js .tag { animation-name: fade-up; animation-delay: .4s; }
