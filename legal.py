@@ -44,14 +44,16 @@ LEGAL = {
                 "body": """
 <p>سر تطبيق أندرويد لإدارة كلمات المرور، ومعه إضافة لمتصفح كروم. صُمّم بحيث لا يستطيع أحد غيرك قراءة كلمات مرورك، ولا نحن.</p>
 <p><b>ما يبقى على هاتفك:</b> تُحفظ حساباتك وكلمات مرورك وملاحظاتك على جهازك فقط. وهي مشفّرة بخوارزمية AES-256-GCM، بمفتاح مشتق من كلمة مرورك الرئيسية بخوارزمية Argon2id. لا نستلم كلمة مرورك الرئيسية ولا حساباتك ولا المفتاح، وليست لدينا خوادم تحفظ بياناتك.</p>
-<p><b>النسخ الاحتياطي على Google Drive (اختياري):</b> إذا سجّلت الدخول بحساب Google، يرفع سر خزنتك مشفّرة إلى مجلد مخفي خاص بالتطبيق في حساب Drive الخاص بك. لا يرى سر إلا الملفات التي أنشأها هو، ولا يمكن قراءة هذه الملفات دون كلمة مرورك الرئيسية. ويُستخدم بريدك على Google فقط لعرض الحساب المتصل.</p>
+<p><b>النسخ الاحتياطي على Google Drive (اختياري):</b> إذا سجّلت الدخول بحساب Google، يرفع سر خزنتك مشفّرة إلى مجلد مخفي خاص بالتطبيق في حساب Drive الخاص بك. لا يرى سر إلا الملفات التي أنشأها هو، ولا يمكن قراءة هذه الملفات دون كلمة مرورك الرئيسية. ويُستخدم بريدك على Google فقط لعرض الحساب المتصل والتعرّف على حساب المطوّر نفسه.</p>
 <p><b>إضافة كروم:</b> تنزّل الإضافة الملف المشفّر نفسه من حسابك على Drive، وتفكّ تشفيره داخل متصفحك بعد إدخال كلمة مرورك الرئيسية. ويبقى المفتاح في ذاكرة الجلسة إلى أن تُقفل الإضافة.</p>
 <p><b>فحص التسريب:</b> يرسل سر أول 5 أحرف فقط من بصمة SHA-1 لكل كلمة مرور إلى خدمة Have I Been Pwned، وتتم المقارنة على هاتفك. لا تغادر كلمات مرورك جهازك أبدًا.</p>
-<p><b>أيقونات المواقع (اختيارية):</b> تُطلب الأيقونات باسم نطاق الموقع فقط، من خدمتي الأيقونات لدى Google وDuckDuckGo.</p>
+<p><b>أيقونات المواقع (اختيارية، ويمكن إيقافها):</b> تُطلب الأيقونات باسم نطاق الموقع فقط، من خدمتي الأيقونات لدى Google وDuckDuckGo. وتُحفظ الأيقونات المنزّلة على هاتفك باسم مشفّر (بصمة) لا باسم النطاق نفسه.</p>
 <p><b>الملء التلقائي:</b> عند تفعيله، يُطلع أندرويد سر على اسم التطبيق أو الموقع الذي تسجّل الدخول إليه، ليقترح الحساب المناسب. لا يحفظ سر هذه المعلومة ولا يرسلها.</p>
-<p><b>المشتريات:</b> تتم الاشتراكات عبر Google Play، ولا نستلم بيانات الدفع.</p>
+<p><b>المشتريات:</b> تتم الاشتراكات عبر Google Play، ولا نستلم بيانات الدفع. نعرف من Google Play فقط ما إذا كان اشتراكك مفعّلًا.</p>
 <p><b>بلا تتبّع:</b> لا إعلانات، ولا أدوات تحليل، ولا تتبّع، ولا بيع أو مشاركة لأي بيانات شخصية.</p>
-<p><b>حذف بياناتك:</b> يحذف خيار «مسح كل شيء» في الإعدادات الخزنة من هاتفك، وكذلك حذف التطبيق. ويمكنك حذف النسخة الاحتياطية من Google Drive ← الإعدادات ← إدارة التطبيقات ← سر ← حذف بيانات التطبيق المخفية.</p>
+<p><b>حذف بياناتك:</b> يحذف خيار «مسح كل شيء» في الإعدادات الخزنة من هاتفك، ويحذف أيضًا ملفات النسخ الاحتياطي الخاصة بسر من Google Drive إن كنت مسجّلًا الدخول. وإن تعذّر الوصول إلى Drive يخبرك التطبيق أن نسخ Drive قد تكون باقية؛ ويمكنك حذفها بنفسك من Google Drive ← الإعدادات ← إدارة التطبيقات ← سر ← حذف بيانات التطبيق المخفية. وحذف التطبيق يزيل الخزنة من هاتفك. أما ملفات النسخ الاحتياطي التي صدّرتها بنفسك فحذفها إليك.</p>
+<p><b>الأطفال:</b> سر غير موجّه للأطفال دون 13 عامًا.</p>
+<p><b>التغييرات:</b> إذا تغيّرت هذه السياسة، سنحدّث هذه الصفحة وتاريخ سريانها.</p>
 <p><b>التواصل:</b> <a href="mailto:support@versohub.net">support@versohub.net</a></p>
 """,
             },
@@ -64,11 +66,11 @@ LEGAL = {
 <p><b>Google Drive backup (optional).</b> If you sign in with Google, Sirr uploads your vault, already encrypted, to a hidden app folder in your own Google Drive (the "appDataFolder" scope). Sirr can see only the files it created there. The files cannot be read without your master password. Sirr uses your Google email address only to show which account is connected and to recognise the developer's own account.</p>
 <p><b>Chrome extension.</b> The extension downloads the same encrypted file from your Google Drive and decrypts it in your browser after you enter your master password. While it is unlocked, the key is kept in the browser's session memory, and it is cleared when the extension locks.</p>
 <p><b>Leak check.</b> When you check for leaked passwords, Sirr sends only the first 5 characters of a SHA-1 hash of each password to the Have I Been Pwned service (api.pwnedpasswords.com). The comparison happens on your phone. Your passwords never leave the device.</p>
-<p><b>Website icons (optional, can be turned off).</b> To show icons, Sirr requests them using only the website's domain name, from Google's and DuckDuckGo's icon services.</p>
+<p><b>Website icons (optional, can be turned off).</b> To show icons, Sirr requests them using only the website's domain name, from Google's and DuckDuckGo's icon services. Downloaded icons are cached on your phone under a hashed name, not the domain itself.</p>
 <p><b>Autofill.</b> When you allow it, Android's autofill service shows Sirr the names of the app or website you are signing into, so it can suggest the right account. Sirr does not store or send this information.</p>
 <p><b>Purchases.</b> Subscriptions are processed by Google Play. We do not receive your payment details. We only learn from Google Play whether your subscription is active.</p>
 <p><b>No tracking.</b> Sirr contains no ads, no analytics and no third-party tracking. It does not sell or share personal data.</p>
-<p><b>Deleting your data.</b> "Erase everything" in Settings deletes the vault from your phone. Uninstalling the app also removes it. You can delete the Drive backup from Google Drive → Settings → Manage apps → Sirr → Delete hidden app data.</p>
+<p><b>Deleting your data.</b> "Erase everything" in Settings deletes the vault from your phone and, when you are signed in, also deletes Sirr's backup files from your Google Drive. If Drive cannot be reached, the app tells you the Drive copies may remain; you can delete them yourself from Google Drive → Settings → Manage apps → Sirr → Delete hidden app data. Uninstalling the app removes the vault from your phone. Backup files you exported yourself are yours to delete.</p>
 <p><b>Children.</b> Sirr is not directed at children under 13.</p>
 <p><b>Changes.</b> If this policy changes, we will update this page and its effective date.</p>
 """,
