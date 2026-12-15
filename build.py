@@ -101,7 +101,7 @@ def status_chip(p, t):
 def play_button(p, lang, t, cls=""):
     name = p[lang]["name"]
     return (f'<a class="store {cls}" href="{p["play"]}" rel="noopener" target="_blank" '
-            f'aria-label="{escape(name)}: {escape(t["gp_small"])} Google Play">{svg("download")}'
+            f'aria-label="{escape(t["gp_small"])} Google Play: {escape(name)}">{svg("download")}'
             f'<span><small>{esc(t["gp_small"])}</small><b>Google Play</b></span></a>')
 
 
@@ -123,7 +123,7 @@ def header(lang, t, current, other_url):
 
 
 def footer(lang, t, other_url):
-    prods = "".join(f'<li><a href="{href(lang, "products/" + p["id"] + "/")}">{esc(p[lang]["name"])}</a></li>'
+    prods = "".join(f'<li><a href="{href(lang, p["id"] + "/")}">{esc(p[lang]["name"])}</a></li>'
                     for p in PRODUCTS)
     company = (f'<li><a href="{href(lang, "about/")}">{esc(t["nav"]["about"])}</a></li>'
                f'<li><a href="{href(lang, "support/")}">{esc(t["nav"]["support"])}</a></li>'
@@ -158,7 +158,7 @@ def check_list(items, cls="checks"):
 
 def product_card(p, lang, t, heading="h3", anchor=True):
     c = p[lang]
-    url = href(lang, f"products/{p['id']}/")
+    url = href(lang, f"{p['id']}/")
     aid = f' id="{p["id"]}"' if anchor else ""
     return f'''<article class="product-card reveal" style="--tint:{p["tint"]};--soft:{p["soft"]}"{aid}>
   <div class="pc-head">
@@ -244,7 +244,7 @@ def document(lang, page, title, desc, body, current=None, schema=(), image="/ass
 def page_home(lang):
     t = T[lang]
     eco = "".join(
-        f'''<a class="eco-tile" href="{href(lang, "products/" + p["id"] + "/")}" style="--tint:{p["tint"]};--soft:{p["soft"]}">
+        f'''<a class="eco-tile" href="{href(lang, p["id"] + "/")}" style="--tint:{p["tint"]};--soft:{p["soft"]}">
           {app_icon(p, 52, lazy=False)}<span class="eco-name">{esc(p[lang]["name"])}</span><span class="eco-cat">{esc(p[lang]["cat"])}</span>
           {status_chip(p, t) if p["status"] == "soon" else ""}</a>''' for p in PRODUCTS)
     meta = "".join(f"<li>{svg('check')}{esc(x)}</li>" for x in t["hero_meta"])
@@ -299,7 +299,7 @@ def page_home(lang):
         <h2 id="spot-h">{esc(t["spot_h"])}</h2>
         <p>{esc(t["spot_p"])}</p>
         {check_list(cur[lang]["points"])}
-        <div class="actions"><a class="btn btn-secondary" href="{href(lang, "products/curadex/")}">{esc(t["spot_cta"])}{svg("arrow", "i flip")}</a></div>
+        <div class="actions"><a class="btn btn-secondary" href="{href(lang, "curadex/")}">{esc(t["spot_cta"])}{svg("arrow", "i flip")}</a></div>
       </div>
       <ul class="shots" tabindex="0" aria-label="{escape(t["shot_alt"])}">{shots}</ul>
     </div>
@@ -382,7 +382,7 @@ def page_products(lang):
     rows = []
     for p in PRODUCTS:
         c = p[lang]
-        url = href(lang, f"products/{p['id']}/")
+        url = href(lang, f"{p['id']}/")
         action = play_button(p, lang, t) if p.get("play") else ext(p["site"], f'{esc(t["visit"])} <span class="ltr">curadex.app</span>{svg("out", "i")}', "btn btn-secondary")
         rows.append(f'''<article class="product-row reveal" style="--tint:{p["tint"]};--soft:{p["soft"]}" id="{p["id"]}">
   <a class="pr-visual{" has-shot" if p["shots"] else ""}" href="{url}" tabindex="-1" aria-hidden="true">{pr_visual(p, lang)}</a>
@@ -404,7 +404,7 @@ def page_products(lang):
 {contact_band(lang, t)}'''
     items = {"@context": "https://schema.org", "@type": "ItemList",
              "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": p[lang]["name"],
-                                  "url": SITE + href(lang, f"products/{p['id']}/")} for i, p in enumerate(PRODUCTS)]}
+                                  "url": SITE + href(lang, f"{p['id']}/")} for i, p in enumerate(PRODUCTS)]}
     return document(lang, "products/", t["pi_title"], t["pi_desc"], body, "products",
                     (breadcrumbs(lang, t, [(t["nav"]["products"], "products/")]), items))
 
@@ -412,7 +412,7 @@ def page_products(lang):
 def page_product(lang, p):
     t = T[lang]
     c = p[lang]
-    page = f"products/{p['id']}/"
+    page = f"{p['id']}/"
     live = p["status"] == "live"
     pill = f'<span class="chip chip-soon">{esc(c["pill"])}</span>' if c.get("pill") else ""
     primary = play_button(p, lang, t) if live else ext(p["site"], f'{esc(t["visit"])} <span class="ltr">curadex.app</span>{svg("out", "i")}', "btn btn-primary")
@@ -536,7 +536,7 @@ def page_about(lang):
                        for i, h, x in t["ab_approach"])
     quality = "".join(f"<p>{esc(x)}</p>" for x in t["ab_quality"])
     vision = "".join(f"<p>{esc(x)}</p>" for x in t["ab_vision"])
-    prods = "".join(f'''<a class="eco-tile" href="{href(lang, "products/" + p["id"] + "/")}" style="--tint:{p["tint"]};--soft:{p["soft"]}">
+    prods = "".join(f'''<a class="eco-tile" href="{href(lang, p["id"] + "/")}" style="--tint:{p["tint"]};--soft:{p["soft"]}">
           {app_icon(p, 52)}<span class="eco-name">{esc(p[lang]["name"])}</span><span class="eco-cat">{esc(p[lang]["cat"])}</span></a>''' for p in PRODUCTS)
     body = page_header(t["ab_kicker"], t["ab_h1"], t["ab_lead"]) + f'''
 <section class="section section-tight">
@@ -572,7 +572,7 @@ def page_support(lang):
         c = p[lang]
         delete = (ext(p["delete"], esc(t["su_delete_link"])) if p.get("delete")
                   else f'<a href="#delete">{esc(t["su_delete_in_app"])}</a>')
-        rows.append(f'''<tr><th scope="row"><a class="app-cell" href="{href(lang, "products/" + p["id"] + "/")}">{app_icon(p, 32)}<span>{esc(c["name"])}</span></a></th>
+        rows.append(f'''<tr><th scope="row"><a class="app-cell" href="{href(lang, p["id"] + "/")}">{app_icon(p, 32)}<span>{esc(c["name"])}</span></a></th>
 <td data-label="{escape(t["su_col_contact"])}">{mailto(p["support"])}</td>
 <td data-label="{escape(t["su_col_privacy"])}">{ext(p["privacy"], esc(t["privacy_policy"]))}</td>
 <td data-label="{escape(t["su_col_delete"])}">{delete}</td></tr>''')
@@ -674,7 +674,7 @@ def page_404():
 
 # --- sitemap & output ----------------------------------------------------------------------------
 def all_pages():
-    pages = ["", "products/"] + [f"products/{p['id']}/" for p in PRODUCTS] + ["about/", "support/", "privacy/", "terms/"]
+    pages = ["", "products/"] + [f"{p['id']}/" for p in PRODUCTS] + ["about/", "support/", "privacy/", "terms/"]
     return pages
 
 
@@ -704,7 +704,7 @@ def main():
         write(base + "index.html", page_home(lang))
         write(base + "products/index.html", page_products(lang))
         for p in PRODUCTS:
-            write(base + f"products/{p['id']}/index.html", page_product(lang, p))
+            write(base + f"{p['id']}/index.html", page_product(lang, p))
         write(base + "about/index.html", page_about(lang))
         write(base + "support/index.html", page_support(lang))
         write(base + "privacy/index.html", page_privacy(lang))
