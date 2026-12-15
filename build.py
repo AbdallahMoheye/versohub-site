@@ -15,7 +15,8 @@ from content import EMAIL, PRODUCTS, SITE, T, YEAR
 
 ROOT = Path(__file__).parent
 LANGS = ("ar", "en")
-FONT_PRELOAD = {"ar": "ibm-plex-sans-arabic-arabic-600-normal.woff2", "en": "inter-latin-wght-normal.woff2"}
+FONT_PRELOAD = {"ar": ["ibm-plex-sans-arabic-arabic-700-normal.woff2", "ibm-plex-sans-arabic-arabic-400-normal.woff2"],
+                "en": ["inter-latin-wght-normal.woff2"]}
 
 # --- icons (24px stroke icons, drawn for this site) ----------------------------------------------
 I = {
@@ -116,6 +117,7 @@ def header(lang, t, current, other_url):
     <nav class="nav" id="site-nav" aria-label="{escape(t["menu"])}">
       <div class="nav-links">{links}</div>
       <a class="lang" href="{other_url}" hreflang="{t["other"]}" lang="{t["other"]}">{svg("globe")}<span>{t["other_label"]}</span></a>
+      <a class="btn btn-primary btn-sm nav-cta" href="{href(lang, "products/")}">{esc(t["get_apps"])}</a>
     </nav>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="{escape(t["menu"])}" data-open-label="{escape(t["menu"])}" data-close-label="{escape(t["close"])}">{svg("menu", "i i-open")}{svg("close", "i i-close")}</button>
   </div>
@@ -232,7 +234,7 @@ def document(lang, page, title, desc, body, current=None, schema=(), image="/ass
 <meta name="twitter:image" content="{SITE}{image}">
 <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/{FONT_PRELOAD[lang]}" as="font" type="font/woff2" crossorigin>
+{"".join(f'<link rel="preload" href="/assets/fonts/{f}" as="font" type="font/woff2" crossorigin>' for f in FONT_PRELOAD[lang])}
 <link rel="stylesheet" href="/assets/site.css">
 <script>document.documentElement.className = "js";</script>
 <script src="/assets/site.js" defer></script>
@@ -253,71 +255,53 @@ def document(lang, page, title, desc, body, current=None, schema=(), image="/ass
 # --- pages -------------------------------------------------------------------------------------------
 def page_home(lang):
     t = T[lang]
-    eco = "".join(
-        f'''<a class="eco-tile" href="{href(lang, p["id"] + "/")}" style="--tint:{p["tint"]};--soft:{p["soft"]}">
-          {app_icon(p, 52, lazy=False)}<span class="eco-name">{esc(p[lang]["name"])}</span><span class="eco-cat">{esc(p[lang]["cat"])}</span>
-          {status_chip(p, t) if p["status"] == "soon" else ""}</a>''' for p in PRODUCTS)
-    meta = "".join(f"<li>{svg('check')}{esc(x)}</li>" for x in t["hero_meta"])
+    order = [PRODUCTS[i] for i in (2, 1, 0, 3)]  # stage order, outside in: Ishtirakati, Sirr | Masroof, Curadex
+    stage = "".join(
+        f'<div class="slot slot-{i}" style="--glow:{p["glow"]}"><span class="slot-glow"></span>{device(p, lang, 1, lazy=i in (1, 4), priority=i in (2, 3))}</div>'
+        f'<div class="tag tag-{i}">{app_icon(p, 40, lazy=False)}<span><b>{esc(p[lang]["name"])}</b><small>{esc(p[lang]["cat"])}</small></span>'
+        f'{status_chip(p, t) if p["status"] == "soon" else ""}</div>'
+        for i, p in enumerate(order, 1))
+    band = "".join(
+        f'<a class="band-cell" href="{href(lang, p["id"] + "/")}" style="--glow:{p["glow"]}"><span class="band-n ltr">0{n}</span>'
+        f'<span class="band-name">{esc(p[lang]["name"])}</span><span class="band-cat">{esc(p[lang]["cat"])}</span></a>'
+        for n, p in enumerate(PRODUCTS, 1))
+    chips = "".join(app_icon(p, 24, lazy=False) for p in PRODUCTS)
+    words = t["hero_h1"].rsplit(" ", 1)
+    h1 = f'{esc(words[0])} <em>{esc(words[1])}</em>'
+    chapters = "".join(chapter(p, lang, t, n) for n, p in enumerate(PRODUCTS, 1))
     principles = "".join(f'<div class="principle reveal"><span class="ic">{svg(i)}</span><h3>{esc(h)}</h3><p>{esc(x)}</p></div>'
                          for i, h, x in t["principles"])
-    cards = "".join(product_card(p, lang, t) for p in PRODUCTS)
-    cur = next(p for p in PRODUCTS if p["id"] == "curadex")
-    shots = "".join(f'<li><figure><img src="/assets/img/curadex-{lang}-{i}.webp" width="540" height="960" '
-                    f'alt="" loading="lazy" decoding="async"><figcaption>{esc(cap)}</figcaption></figure></li>'
-                    for i, cap in enumerate(cur[lang]["captions"], 1))
     priv = "".join(f'<div class="mini reveal"><span class="ic">{svg(i)}</span><div><h3>{esc(h)}</h3><p>{esc(x)}</p></div></div>'
                    for i, h, x in t["priv"])
-    body = f'''<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <span class="eyebrow">{esc(t["hero_eyebrow"])}</span>
-      <h1>{esc(t["hero_h1"])}</h1>
-      <p class="lead">{esc(t["hero_lead"])}</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="{href(lang, "products/")}">{esc(t["cta_explore"])}{svg("arrow", "i flip")}</a>
-        <a class="btn btn-secondary" href="{href(lang, "about/")}">{esc(t["cta_discover"])}</a>
-      </div>
-      <ul class="hero-meta">{meta}</ul>
-    </div>
-    <div class="eco" role="group" aria-label="{escape(t["eco_label"])}">
-      <div class="eco-frame">
-        <div class="eco-bar"><img src="/assets/img/mark.svg" width="20" height="20" alt=""><span dir="ltr">VersoHub</span></div>
-        <div class="eco-grid">{eco}</div>
-      </div>
+    body = f'''<section class="hero-b">
+  <div class="wrap hero-copy">
+    <span class="studio-chip"><span class="studio-icons" aria-hidden="true">{chips}</span>{esc(t["studio"])}</span>
+    <h1>{h1}</h1>
+    <p class="lead">{esc(t["hero_lead"])}</p>
+    <div class="actions">
+      <a class="btn btn-primary btn-lg" href="{href(lang, "products/")}">{esc(t["cta_explore"])}{svg("arrow", "i flip")}</a>
+      <a class="btn btn-secondary btn-lg" href="{href(lang, "about/")}">{esc(t["cta_discover"])}</a>
     </div>
   </div>
+  <div class="stage" aria-hidden="true">{stage}</div>
+</section>
+<nav class="band" aria-label="{escape(t["eco_label"])}"><div class="wrap band-grid">{band}</div></nav>
+
+<section class="section" id="products" aria-labelledby="products-h">
+  <div class="wrap">
+    {section_head(t["products_kicker"], t["products_h"], t["products_p"], h_id="products-h")}
+  </div>
+  <div class="chapters">{chapters}</div>
 </section>
 
-<section class="section" aria-labelledby="principles-h">
+<section class="section section-alt" aria-labelledby="principles-h">
   <div class="wrap">
     {section_head(t["principles_kicker"], t["principles_h"], h_id="principles-h")}
     <div class="principles">{principles}</div>
   </div>
 </section>
 
-<section class="section section-alt" id="products" aria-labelledby="products-h">
-  <div class="wrap">
-    {section_head(t["products_kicker"], t["products_h"], t["products_p"], h_id="products-h")}
-    <div class="product-grid">{cards}</div>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="spot-h">
-  <div class="wrap">
-    <div class="spotlight reveal" style="--tint:{cur["tint"]};--soft:{cur["soft"]}">
-      <div class="spot-copy">
-        <span class="kicker">{esc(t["spot_kicker"])}</span>
-        <h2 id="spot-h">{esc(t["spot_h"])}</h2>
-        <p>{esc(t["spot_p"])}</p>
-        {check_list(cur[lang]["points"])}
-        <div class="actions"><a class="btn btn-secondary" href="{href(lang, "curadex/")}">{esc(t["spot_cta"])}{svg("arrow", "i flip")}</a></div>
-      </div>
-      <ul class="shots" tabindex="0" aria-label="{escape(t["shot_alt"])}">{shots}</ul>
-    </div>
-  </div>
-</section>
-
-<section class="section section-alt" id="privacy" aria-labelledby="privacy-h">
+<section class="section" id="privacy" aria-labelledby="privacy-h">
   <div class="wrap">
     <div class="head-row">
       {section_head(t["priv_kicker"], t["priv_h"], t["priv_p"], h_id="privacy-h")}
@@ -327,7 +311,7 @@ def page_home(lang):
   </div>
 </section>
 
-<section class="section" id="about" aria-labelledby="about-h">
+<section class="section section-alt" id="about" aria-labelledby="about-h">
   <div class="wrap">
     <div class="statement reveal">
       <span class="kicker" id="about-h">{esc(t["about_kicker"])}</span>
@@ -344,6 +328,26 @@ def page_home(lang):
     site = {"@context": "https://schema.org", "@type": "WebSite", "name": "VersoHub", "url": SITE + "/",
             "inLanguage": ["ar", "en"], "publisher": {"@id": SITE + "/#org"}}
     return document(lang, "", t["home_title"], t["home_desc"], body, "home", (org, site))
+
+
+def chapter(p, lang, t, n):
+    """One product as a chapter of the home page: its own colour, two real screens, the facts, the way in."""
+    c = p[lang]
+    url = href(lang, f"{p['id']}/")
+    soon = status_chip(p, t) if p["status"] == "soon" else ""
+    return f'''<article class="chapter reveal" style="--tint:{p["tint"]};--soft:{p["soft"]};--glow:{p["glow"]};--deep:{p["deep"]}">
+  <div class="wrap chapter-grid">
+    <div class="chapter-copy">
+      <div class="chapter-id">{app_icon(p, 56)}<span class="chapter-n"><span class="ltr">0{n}</span> · {esc(c["cat"])}</span>{soon}</div>
+      <h3><a href="{url}">{esc(c["name"])}</a></h3>
+      <p class="chapter-tag">{esc(c["tagline"])}</p>
+      <p class="chapter-for"><b>{esc(t["made_for"])}</b> {esc(c["for"])}</p>
+      {check_list(c["points"])}
+      <div class="actions">{card_action(p, lang, t)}<a class="btn btn-secondary" href="{url}">{esc(t["explore"].format(name=c["name"]))}{svg("arrow", "i flip")}</a></div>
+    </div>
+    <div class="chapter-visual">{duo(p, lang)}</div>
+  </div>
+</article>'''
 
 
 def contact_band(lang, t, id_="contact"):
@@ -370,22 +374,29 @@ def page_header(kicker, h1, lead, extra=""):
 </section>'''
 
 
+def device(p, lang, n=1, cls="", lazy=True, priority=False):
+    """A real app screen (cropped from its store graphic) in a drawn phone frame. Decorative:
+    the screens are shown with captions in each product's gallery."""
+    stem = f'{p["id"]}-{lang}-{n}' if p.get("screen_by_lang") else f'{p["id"]}-{n}'
+    w, h = p["screen"]
+    load = ' loading="lazy"' if lazy else (' fetchpriority="high"' if priority else "")
+    return (f'<div class="device {cls}"><img src="/assets/img/screens/{stem}.webp" width="{w}" height="{h}" '
+            f'alt=""{load} decoding="async"></div>')
+
+
+def duo(p, lang, lazy=True, priority=False):
+    """Two screens of one app, layered, over a glow in the app's colour."""
+    a, b = p["hero"]
+    return (f'<div class="duo" style="--glow:{p["glow"]}" aria-hidden="true"><span class="duo-glow"></span>'
+            f'{device(p, lang, b, "duo-back", lazy)}{device(p, lang, a, "duo-front", lazy, priority)}</div>')
+
+
 def hero_shot(p, lang):
-    if not p["shots"]:
-        return app_icon(p, 220, "app-icon app-icon-xl", lazy=False)
-    stem = f'{p["id"]}-{lang}' if p.get("shots_by_lang") else f'{p["id"]}-shot'
-    sw, sh = p["shot_size"]
-    return (f'<img class="ph-shot" src="/assets/img/{stem}-1.webp" width="{sw}" height="{sh}" alt="" decoding="async" fetchpriority="low">'
-            + app_icon(p, 88, "app-icon ph-badge", lazy=False))
+    return duo(p, lang, lazy=False, priority=True)
 
 
 def pr_visual(p, lang):
-    if not p["shots"]:
-        return app_icon(p, 112, "app-icon app-icon-lg")
-    stem = f'{p["id"]}-{lang}' if p.get("shots_by_lang") else f'{p["id"]}-shot'
-    sw, sh = p["shot_size"]
-    return (f'<img class="pr-shot" src="/assets/img/{stem}-1.webp" width="{sw}" height="{sh}" alt="" loading="lazy" decoding="async">'
-            + app_icon(p, 64, "app-icon pr-badge"))
+    return duo(p, lang)
 
 
 def page_products(lang):
@@ -460,7 +471,7 @@ def page_product(lang, p):
         delete = f'<li><a class="link-arrow" href="{href(lang, "support/")}#delete">{esc(t["pp_delete"])}{svg("arrow", "i flip")}</a></li>'
     others = "".join(product_card(o, lang, t, anchor=False) for o in PRODUCTS if o["id"] != p["id"])
 
-    body = f'''<section class="product-hero" style="--tint:{p["tint"]};--soft:{p["soft"]}">
+    body = f'''<section class="product-hero" style="--tint:{p["tint"]};--soft:{p["soft"]};--glow:{p["glow"]}">
   <div class="wrap ph-grid">
     <div class="ph-copy">
       <nav class="crumbs" aria-label="{"مسار الصفحة" if lang == "ar" else "Breadcrumb"}"><a href="{href(lang, "products/")}">{esc(t["nav"]["products"])}</a><span aria-hidden="true">/</span><span aria-current="page">{esc(c["name"])}</span></nav>
@@ -469,6 +480,7 @@ def page_product(lang, p):
       {f'<p class="name-note">{esc(c["name_note"])}</p>' if c.get("name_note") else ""}
       <p class="lead">{esc(c["tagline"])}</p>
       <p class="ph-desc">{esc(c["desc"])}</p>
+      <p class="chapter-for ph-for"><b>{esc(t["made_for"])}</b> {esc(c["for"])}</p>
       <div class="actions" data-cta>{primary}{privacy}</div>
       <ul class="trust">{"".join(f"<li>{svg('check')}{esc(x)}</li>" for x in c["trust"])}</ul>
     </div>

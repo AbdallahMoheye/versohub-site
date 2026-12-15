@@ -301,6 +301,30 @@ for _p in PRODUCTS:
     assert len(_p["en"]["captions"]) == len(_p["ar"]["captions"]) == _p["shots"], _p["id"]
 
 # --- interface strings and page copy -------------------------------------------------------------
+
+# Brand B ("ecosystem in depth"): each app's own visual personality, its real screens cropped
+# out of the store graphics (assets/img/screens/, see tools/README in DESIGN.md), and who it is for.
+LOOK = {
+    "masroof":     {"glow": "#2f8f68", "deep": "#16302a", "screen": (600, 1301), "hero": (1, 2)},
+    "sirr":        {"glow": "#6d4cf0", "deep": "#1a1340", "screen": (600, 1112), "hero": (1, 2)},
+    "ishtirakati": {"glow": "#e7a51e", "deep": "#0f4d42", "screen": (600, 1090), "hero": (1, 4)},
+    "curadex":     {"glow": "#1aa3a8", "deep": "#10233b", "screen": (338, 730), "hero": (1, 2), "screen_by_lang": True},
+}
+FOR = {
+    "masroof": {"en": "Couples who share the household budget and want one clear record of requests and payments.",
+                "ar": "للزوج والزوجة اللي بيقسموا مصروف البيت وعايزين حساب واحد واضح للطلبات والسداد."},
+    "sirr": {"en": "Anyone with more passwords, cards and 2FA codes than they can safely remember.",
+             "ar": "لأي حد عنده باسوردات وكروت وأكواد تحقق أكتر من إنه يفتكرها بأمان."},
+    "ishtirakati": {"en": "Anyone juggling subscriptions, instalments and a savings group (gam‘eya) every month.",
+                    "ar": "لأي حد بيتابع اشتراكات وأقساط وجمعية كل شهر."},
+    "curadex": {"en": "Families who keep lab results, scans and medicines for more than one person.",
+                "ar": "للعيلة اللي بتحتفظ بتحاليل وأشعات وأدوية لأكتر من شخص."},
+}
+for _p in PRODUCTS:
+    _p.update(LOOK[_p["id"]])
+    for _lang in ("en", "ar"):
+        _p[_lang]["for"] = FOR[_p["id"]][_lang]
+
 T = {
     "en": {
         "dir": "ltr", "og_locale": "en_US", "other": "ar", "other_label": "العربية", "other_short": "ع",
@@ -317,8 +341,8 @@ T = {
         "home_desc": "VersoHub builds thoughtful digital products that make everyday life simpler: Masroof, Sirr, Ishtirakati and Curadex.",
         "hero_eyebrow": "Digital products for everyday life",
         "hero_h1": "Technology designed around your life.",
-        "hero_lead": "We build thoughtful digital products that make everyday experiences simpler, smarter and more connected.",
-        "cta_explore": "Explore our products", "cta_discover": "Discover VersoHub",
+        "hero_lead": "VersoHub designs and builds focused apps for everyday life: the household budget, your passwords, your subscriptions and your family’s health.",
+        "cta_explore": "Explore our products", "cta_discover": "Discover VersoHub", "get_apps": "Get the apps", "made_for": "Made for", "port_n": "Product", "studio": "An independent product studio",
         "hero_meta": ["Arabic first", "Android, on Google Play", "Privacy first"],
         "eco_label": "The VersoHub ecosystem",
         "principles_kicker": "How we build",
@@ -448,8 +472,8 @@ T = {
         "home_desc": "VersoHub بتعمل منتجات رقمية مدروسة بتخلّي الحياة اليومية أبسط: مصروف البيت، سر، اشتراكاتي، وCuradex.",
         "hero_eyebrow": "منتجات رقمية للحياة اليومية",
         "hero_h1": "تكنولوجيا معمولة على مقاس حياتك.",
-        "hero_lead": "بنعمل منتجات رقمية مدروسة بتخلّي تفاصيل يومك أبسط وأذكى ومترابطة أكتر.",
-        "cta_explore": "اكتشف منتجاتنا", "cta_discover": "اعرف VersoHub",
+        "hero_lead": "VersoHub بتصمم وتبني تطبيقات مركّزة للحياة اليومية: ميزانية البيت، وباسورداتك، واشتراكاتك، وصحة عيلتك.",
+        "cta_explore": "اكتشف منتجاتنا", "cta_discover": "اعرف VersoHub", "get_apps": "نزّل التطبيقات", "made_for": "لمين؟", "port_n": "تطبيق", "studio": "استوديو منتجات مستقل",
         "hero_meta": ["بالعربي أولاً", "أندرويد على Google Play", "الخصوصية أولاً"],
         "eco_label": "منظومة VersoHub",
         "principles_kicker": "إزاي بنشتغل",
