@@ -469,6 +469,13 @@ def page_products(lang):
                     (breadcrumbs(lang, t, [(t["nav"]["products"], "products/")]), items))
 
 
+def delete_link(p, lang, label, cls=""):
+    """An app's account-deletion page: on this site (a relative path) or on the app's own site."""
+    if p["delete"].startswith("http"):
+        return ext(p["delete"], label + (svg("out", "i") if cls else ""), cls)
+    return f'<a{f" class={chr(34)}{cls}{chr(34)}" if cls else ""} href="{href(lang, p["delete"])}">{label}{svg("arrow", "i flip") if cls else ""}</a>'
+
+
 def page_product(lang, p):
     t = T[lang]
     c = p[lang]
@@ -517,7 +524,7 @@ def page_product(lang, p):
         extra_links.append(ext(p["site"], '<span class="ltr">curadex.app</span>', "btn btn-ghost"))
     delete = ""
     if p.get("delete"):
-        delete = f'<li>{ext(p["delete"], esc(t["pp_delete"]) + svg("out", "i"), "link-arrow")}</li>'
+        delete = f'<li>{delete_link(p, lang, esc(t["pp_delete"]), "link-arrow")}</li>'
     elif not p.get("privacy"):
         pass
     else:
@@ -666,12 +673,12 @@ def page_support(lang):
     rows = []
     for p in PRODUCTS:
         c = p[lang]
-        delete = (ext(p["delete"], esc(t["su_delete_link"])) if p.get("delete")
+        delete = (delete_link(p, lang, esc(t["su_delete_link"])) if p.get("delete")
                   else f'<a href="#delete">{esc(t["su_delete_in_app"])}</a>')
         rows.append(f'''<tr><th scope="row"><a class="app-cell" href="{href(lang, p["id"] + "/")}">{app_icon(p, 32)}<span>{esc(c["name"])}</span></a></th>
 <td data-label="{escape(t["su_col_contact"])}">{mailto(p["support"])}</td>
-<td data-label="{escape(t["su_col_privacy"])}">{f'<a href="{href(lang, p["privacy"])}">{esc(t["privacy_policy"])}</a>' if p.get("privacy") else esc(t["su_at_launch"])}</td>
-<td data-label="{escape(t["su_col_delete"])}">{delete if p.get("privacy") else esc(t["su_at_launch"])}</td></tr>''')
+<td data-label="{escape(t["su_col_privacy"])}"><a href="{href(lang, p["privacy"])}">{esc(t["privacy_policy"])}</a></td>
+<td data-label="{escape(t["su_col_delete"])}">{delete}</td></tr>''')
     deletes = "".join(f'<div class="mini reveal"><span class="ic">{svg("trash")}</span><div><h3>{esc(n)}</h3><p>{esc(x)}</p></div></div>'
                       for n, x in t["su_delete"])
     body = page_header(t["su_kicker"], t["su_h1"], t["su_lead"]) + f'''
