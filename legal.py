@@ -263,7 +263,7 @@ LEGAL = {
 <li><b>الحساب:</b> البريد الإلكتروني، والاسم الذي يكتبه ولي الأمر. كلمة المرور تديرها خدمة Firebase Authentication من Google، ولا نستطيع الاطلاع عليها.</li>
 <li><b>ملف الابن:</b> الاسم والصف والمدرسة والمواد وجدول الحصص، وصورة شخصية إن أضفتها.</li>
 <li><b>الدروس:</b> أسماء المدرسين وأرقام هواتفهم، والمواعيد والأماكن والأسعار، وطلبات التعديل ومن وافق عليها ومتى.</li>
-<li><b>بيانات خاصة اختيارية:</b> هاتف الطالب وبريده، وصورة مستند هوية إن أضافها ولي الأمر. لا تظهر هذه البيانات إلا لأولياء الأمر في الأسرة.</li>
+<li><b>بيانات خاصة اختيارية:</b> هاتف الطالب وبريده. لا تظهر هذه البيانات إلا لأولياء الأمر في الأسرة.</li>
 <li><b>الدعوات:</b> بريد الشخص المدعو، واسم من دعاه وبريده.</li>
 </ul>
 <h2>كيف نستخدمها</h2>
@@ -296,7 +296,7 @@ LEGAL = {
 <li><b>Account:</b> email address, and the name a parent enters. Passwords are handled by Google’s Firebase Authentication; we cannot see them.</li>
 <li><b>Child profile:</b> name, grade, school, subjects and timetable, and a profile photo if you add one.</li>
 <li><b>Lessons:</b> tutors’ names and phone numbers, times, places and prices, and change requests with who decided on them and when.</li>
-<li><b>Optional private details:</b> the student’s phone and email, and a photo of an identity document if a parent adds one. Only the parents in the family can see these.</li>
+<li><b>Optional private details:</b> the student’s phone and email. Only the parents in the family can see these.</li>
 <li><b>Invitations:</b> the invited person’s email, and the name and email of the parent who invited them.</li>
 </ul>
 <h2>How we use it</h2>
