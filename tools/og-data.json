@@ -70,5 +70,23 @@
    "tagline": "Your family’s medical file, in one place.",
    "foot": "Coming soon"
   }
+ },
+ "darsi": {
+  "tint": "#5b43c4",
+  "soft": "#f0edfc",
+  "live": false,
+  "shot": "/assets/img/darsi-shot-1.webp",
+  "ar": {
+   "name": "درسي ومدرستي",
+   "cat": "منظّم الدراسة للأسرة",
+   "tagline": "جدول المدرسة والدروس والمدرسين، لكل أولادك في مكان واحد.",
+   "foot": "قريباً"
+  },
+  "en": {
+   "name": "Darsi & Madrasti",
+   "cat": "Family School & Tutoring Planner",
+   "tagline": "Your children’s school timetable, lessons and tutors, in one place.",
+   "foot": "Coming soon"
+  }
  }
 }

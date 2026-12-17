@@ -9,7 +9,7 @@ const puppeteer = require('puppeteer-core');
   await pg.setViewport({width: 1200, height: 630});
   await pg.goto(base + '/tools/og.html', {waitUntil: 'networkidle0'});
   await pg.screenshot({path: 'assets/img/og.jpg', type: 'jpeg', quality: 88});
-  for (const id of ['masroof', 'sirr', 'ishtirakati', 'curadex']) for (const l of ['ar', 'en']) {
+  for (const id of ['masroof', 'sirr', 'ishtirakati', 'curadex', 'darsi']) for (const l of ['ar', 'en']) {
     await pg.goto(base + '/tools/og.html?p=' + id + '&l=' + l, {waitUntil: 'networkidle0'});
     await pg.waitForSelector('body[data-ready]');
     await pg.screenshot({path: 'assets/img/og-' + id + '-' + l + '.jpg', type: 'jpeg', quality: 88});
