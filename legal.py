@@ -252,6 +252,119 @@ LEGAL = {
 """,
             },
         },
+        "darsi": {
+            "ar": {
+                "title": "درسي ومدرستي — سياسة الخصوصية",
+                "updated": "آخر تحديث: ديسمبر 2026 · المطوّر: VersoHub",
+                "body": """
+<p>توضّح هذه السياسة كيف يتعامل تطبيق <b>درسي ومدرستي</b> من <b>VersoHub</b> مع بياناتك وبيانات أبنائك. التطبيق ينظّم جدول المدرسة والدروس الخصوصية داخل الأسرة الواحدة.</p>
+<h2>البيانات التي نحفظها</h2>
+<ul>
+<li><b>الحساب:</b> البريد الإلكتروني، والاسم الذي يكتبه ولي الأمر. كلمة المرور تديرها خدمة Firebase Authentication من Google، ولا نستطيع الاطلاع عليها.</li>
+<li><b>ملف الابن:</b> الاسم والصف والمدرسة والمواد وجدول الحصص، وصورة شخصية إن أضفتها.</li>
+<li><b>الدروس:</b> أسماء المدرسين وأرقام هواتفهم، والمواعيد والأماكن والأسعار، وطلبات التعديل ومن وافق عليها ومتى.</li>
+<li><b>بيانات خاصة اختيارية:</b> هاتف الطالب وبريده، وصورة مستند هوية إن أضافها ولي الأمر. لا تظهر هذه البيانات إلا لأولياء الأمر في الأسرة.</li>
+<li><b>الدعوات:</b> بريد الشخص المدعو، واسم من دعاه وبريده.</li>
+</ul>
+<h2>كيف نستخدمها</h2>
+<p>لتشغيل التطبيق ومزامنة الجدول بين أجهزة الأسرة فقط. لا إعلانات، ولا أدوات تحليل أو تتبّع، ولا نبيع بياناتك.</p>
+<h2>من يراها</h2>
+<ul>
+<li><b>أولياء الأمر</b> (واحد أو اثنان) يرون بيانات أسرتهم كلها.</li>
+<li><b>الطالب</b> يرى ملفه وجدوله ودروسه وأسعارها ومدرسي الأسرة، ولا يرى ملفات إخوته ولا البيانات الخاصة.</li>
+<li>لا تستطيع أي أسرة أخرى الوصول إلى بياناتكم.</li>
+</ul>
+<h2>حسابات الأطفال</h2>
+<p>قد يكون الطالب طفلًا دون 13 عامًا. لا يرتبط حساب الطالب بأي ملف إلا بدعوة من ولي أمره على بريد يحدّده هو. ويستطيع ولي الأمر في أي وقت إلغاء الربط، أو تعديل بيانات الملف، أو طلب حذف حساب ابنه. لا يوجد في التطبيق محادثات ولا محتوى عام ولا تواصل مع غرباء.</p>
+<h2>أين تُحفظ</h2>
+<p>على خدمة Google Firebase (Authentication وCloud Firestore)، وقاعدة البيانات في أوروبا. تنتقل البيانات مشفّرة، وقد تعالج Google بيانات تقنية مثل عنوان IP لتشغيل الخدمة وحمايتها. يحتفظ الهاتف بنسخة من جدولك لعرضها، وتُمسح عند تسجيل الخروج.</p>
+<h2>أذونات الهاتف</h2>
+<p>البصمة اختيارية لفتح التطبيق، ويتحقق منها الهاتف نفسه ولا تصل إلينا. والصور تختارها بنفسك، ولا يطلب التطبيق الوصول إلى موقعك أو جهات اتصالك.</p>
+<h2>مدة الحفظ والحذف</h2>
+<p>نحفظ البيانات ما دام حسابك موجودًا. ما تزيله من الشاشات يختفي من التطبيق، وقد يبقى محفوظًا حتى حذف الأسرة أو حتى تطلب منا حذفه. لحذف حسابك أو أسرتك كلها: من داخل التطبيق «حسابي» ← «احذف حسابي»، أو من <a href="/delete/darsi/">صفحة طلب الحذف</a>.</p>
+<h2>التغييرات والتواصل</h2>
+<p>إذا تغيّرت هذه السياسة سنحدّث هذه الصفحة وتاريخها. لأي سؤال: <a href="mailto:support@versohub.net">support@versohub.net</a></p>
+""",
+            },
+            "en": {
+                "title": "Darsi & Madrasti — Privacy Policy",
+                "updated": "Last updated: December 2026 · Developer: VersoHub",
+                "body": """
+<p>This policy explains how <b>Darsi &amp; Madrasti</b> (درسي ومدرستي) by <b>VersoHub</b> handles your data and your children’s data. The app organises the school timetable and private lessons within one family.</p>
+<h2>What we store</h2>
+<ul>
+<li><b>Account:</b> email address, and the name a parent enters. Passwords are handled by Google’s Firebase Authentication; we cannot see them.</li>
+<li><b>Child profile:</b> name, grade, school, subjects and timetable, and a profile photo if you add one.</li>
+<li><b>Lessons:</b> tutors’ names and phone numbers, times, places and prices, and change requests with who decided on them and when.</li>
+<li><b>Optional private details:</b> the student’s phone and email, and a photo of an identity document if a parent adds one. Only the parents in the family can see these.</li>
+<li><b>Invitations:</b> the invited person’s email, and the name and email of the parent who invited them.</li>
+</ul>
+<h2>How we use it</h2>
+<p>Only to run the app and sync the timetable between the family’s devices. No ads, no analytics or tracking, and we do not sell your data.</p>
+<h2>Who can see it</h2>
+<ul>
+<li><b>Parents</b> (one or two) see all of their family’s data.</li>
+<li><b>A student</b> sees their own profile, timetable, lessons and prices, and the family’s tutors. They do not see siblings’ profiles or the private details.</li>
+<li>No other family can access your data.</li>
+</ul>
+<h2>Children’s accounts</h2>
+<p>A student may be a child under 13. A student account is linked to a profile only through an invitation that a parent sends to an email address the parent chooses. A parent can unlink the account, edit the profile, or ask us to delete their child’s account at any time. The app has no chat, no public content and no contact with strangers.</p>
+<h2>Where it is stored</h2>
+<p>On Google Firebase (Authentication and Cloud Firestore), with the database in Europe. Data is encrypted in transit, and Google may process technical data such as IP addresses to run and protect the service. The phone keeps a copy of your timetable for display, and it is erased when you sign out.</p>
+<h2>Phone permissions</h2>
+<p>Fingerprint unlock is optional; the phone itself checks it and it never reaches us. You choose any photos yourself, and the app does not ask for your location or contacts.</p>
+<h2>Retention and deletion</h2>
+<p>We keep data for as long as your account exists. Items you remove disappear from the app and may stay stored until the family is deleted or you ask us to delete them. To delete your account or your whole family: in the app, My account (حسابي) → Delete my account (احذف حسابي), or use the <a href="/en/delete/darsi/">deletion request page</a>.</p>
+<h2>Changes and contact</h2>
+<p>If this policy changes we will update this page and its date. Questions: <a href="mailto:support@versohub.net">support@versohub.net</a></p>
+""",
+            },
+        },
+    },
+    # Account deletion request pages (Google Play needs a web link that works without the app).
+    "delete": {
+        "darsi": {
+            "ar": {
+                "title": "درسي ومدرستي — حذف الحساب والبيانات",
+                "updated": "آخر تحديث: ديسمبر 2026 · المطوّر: VersoHub",
+                "body": """
+<p>تستطيع حذف حسابك في تطبيق <b>درسي ومدرستي</b> من VersoHub بطريقتين.</p>
+<h2>1. من داخل التطبيق (فوري)</h2>
+<ol><li>افتح «حسابي».</li><li>اضغط «احذف حسابي»، أو «احذف حسابي والأسرة» إن كنت المسؤول الأساسي.</li><li>اكتب كلمة المرور وكلمة «حذف» للتأكيد.</li></ol>
+<h2>2. من دون التطبيق</h2>
+<p>أرسل إلينا من <b>البريد نفسه الذي سجّلت به</b>، وسنحذف الحساب خلال 30 يومًا. قد نطلب منك تأكيد أن الطلب منك. ويستطيع ولي الأمر أن يطلب حذف حساب ابنه المرتبط بأسرته.</p>
+<p><a class="btn btn-primary" href="mailto:support@versohub.net?subject=%D8%B7%D9%84%D8%A8%20%D8%AD%D8%B0%D9%81%20%D8%AD%D8%B3%D8%A7%D8%A8%20%D8%AF%D8%B1%D8%B3%D9%8A%20%D9%88%D9%85%D8%AF%D8%B1%D8%B3%D8%AA%D9%8A&amp;body=%D8%A3%D8%B1%D8%AC%D9%88%20%D8%AD%D8%B0%D9%81%20%D8%AD%D8%B3%D8%A7%D8%A8%D9%8A%20%D9%88%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%D9%8A%20%D9%85%D9%86%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%AF%D8%B1%D8%B3%D9%8A%20%D9%88%D9%85%D8%AF%D8%B1%D8%B3%D8%AA%D9%8A.%20%D8%A7%D9%84%D8%A8%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D9%85%D8%B3%D8%AC%D9%91%D9%84%3A%20">اطلب حذف حسابك بالبريد</a></p>
+<h2>ما الذي يُحذف</h2>
+<ul>
+<li><b>المسؤول الأساسي:</b> حسابه والأسرة كلها: ملفات الأبناء والجداول والدروس والمدرسون والأسعار والطلبات والصور.</li>
+<li><b>ولي الأمر الثاني:</b> حسابه وعضويته. وتبقى بيانات الأسرة لدى المسؤول الأساسي.</li>
+<li><b>الطالب:</b> حسابه وربطه بملفه. ويبقى ملفه وجدوله لدى ولي أمره، ويستطيع ولي الأمر طلب حذفهما.</li>
+</ul>
+<p>لحذف جزء من البيانات دون حذف الحساب، مثل ملف ابن أو صورة، راسلنا على العنوان نفسه. الحذف نهائي ولا يمكن التراجع عنه، ولا نحتفظ بنسخة احتياطية من البيانات المحذوفة.</p>
+<p>التواصل: <a href="mailto:support@versohub.net">support@versohub.net</a></p>
+""",
+            },
+            "en": {
+                "title": "Darsi & Madrasti — Delete your account and data",
+                "updated": "Last updated: December 2026 · Developer: VersoHub",
+                "body": """
+<p>You can delete your <b>Darsi &amp; Madrasti</b> (درسي ومدرستي) account, by VersoHub, in two ways.</p>
+<h2>1. In the app (immediate)</h2>
+<ol><li>Open My account (حسابي).</li><li>Tap Delete my account (احذف حسابي), or Delete my account and family (احذف حسابي والأسرة) if you are the primary parent.</li><li>Enter your password and the word «حذف» to confirm.</li></ol>
+<h2>2. Without the app</h2>
+<p>Email us from <b>the address you signed up with</b> and we will delete the account within 30 days. We may ask you to confirm the request is yours. A parent can ask us to delete the account of a child linked to their family.</p>
+<p><a class="btn btn-primary" href="mailto:support@versohub.net?subject=Delete%20my%20Darsi%20%26%20Madrasti%20account&amp;body=Please%20delete%20my%20Darsi%20%26%20Madrasti%20account%20and%20data.%20Registered%20email%3A%20">Request deletion by email</a></p>
+<h2>What is deleted</h2>
+<ul>
+<li><b>Primary parent:</b> the account and the whole family: children’s profiles, timetables, lessons, tutors, prices, requests and photos.</li>
+<li><b>Second parent:</b> the account and membership. The family’s data stays with the primary parent.</li>
+<li><b>Student:</b> the account and its link to the profile. The profile and timetable stay with the parent, who can ask us to delete them.</li>
+</ul>
+<p>To delete part of your data without deleting the account, such as a child’s profile or a photo, email the same address. Deletion is permanent, and we keep no backup copy of deleted data.</p>
+<p>Contact: <a href="mailto:support@versohub.net">support@versohub.net</a></p>
+""",
+            },
+        },
     },
     "terms": {
         "curadex": {
