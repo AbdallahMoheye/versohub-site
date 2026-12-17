@@ -645,7 +645,8 @@ ul, ol { padding: 0; list-style: none; }
   .tag-2 { inset-inline-start: calc(50% - 400px); } .tag-3 { inset-inline-start: calc(50% + 240px); }
 }
 @media (max-width: 959px) {
-  .slot-1, .slot-4, .tag-1, .tag-4, .tag-5 { display: none; }
+  .slot-1, .slot-4, .tag-1, .tag-4 { display: none; }
+  .tag-5 { inset-inline-start: auto; left: 50%; top: auto; bottom: 14%; transform: translateX(-50%); }
   .slot-2 { width: 180px; transform: translateX(calc(-50% - 105px)) rotate(-7deg); bottom: -200px; }
   .slot-3 { width: 180px; transform: translateX(calc(-50% + 105px)) rotate(7deg); bottom: -200px; z-index: 1; }
   .slot-5 { width: 200px; bottom: -160px; }
