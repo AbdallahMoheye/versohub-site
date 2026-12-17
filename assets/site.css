@@ -580,10 +580,10 @@ ul, ol { padding: 0; list-style: none; }
 .tag b { font-size: 14.5px; font-weight: 650; color: var(--ink); }
 .tag small { font-size: 12.5px; color: var(--muted); }
 .tag .chip { height: 22px; font-size: 11px; }
-.tag-1 { inset-inline-start: max(2%, calc(50% - 700px)); top: 34%; }
+.tag-1 { inset-inline-start: max(2%, calc(50% - 700px)); top: 32%; }
 .tag-2 { inset-inline-start: calc(50% - 470px); top: 12%; }
-.tag-3 { inset-inline-start: calc(50% + 300px); top: 18%; }
-.tag-4 { inset-inline-end: max(2%, calc(50% - 700px)); top: 50%; }
+.tag-3 { inset-inline-start: calc(50% + 300px); top: 14%; }
+.tag-4 { inset-inline-end: max(2%, calc(50% - 700px)); top: 32%; }
 .tag-5 { inset-inline-start: calc(50% - 60px); top: 4%; }
 .js .slot, .js .tag { animation: rise 1s var(--ease) both; }
 .js .slot-2, .js .tag-2 { animation-delay: .08s; } .js .slot-3, .js .tag-3 { animation-delay: .16s; } .js .slot-4, .js .tag-4 { animation-delay: .24s; } .js .slot-5, .js .tag-5 { animation-delay: .04s; }
