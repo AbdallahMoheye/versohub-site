@@ -793,3 +793,8 @@ html:lang(ar) body { font-size: 1.0625rem; }
 :lang(ar) .legal-doc { line-height: 1.9; }
 .legal-table th, .legal-table td { line-height: 1.55; }
 ::selection { background: #c7d7fe; color: var(--ink); }
+/* Steps and buttons inside legal documents. */
+.legal-doc ol { display: grid; gap: var(--s2); list-style: decimal; padding-inline-start: 1.4em; color: var(--ink-2); }
+.legal-doc h2 + ol, .legal-doc p + h2 { margin-top: var(--s4); }
+.legal-doc p + h2, .legal-doc ol + h2 { margin-top: var(--s6); }
+.legal-block > p a.btn-primary { color: #fff; }

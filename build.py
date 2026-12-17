@@ -757,17 +757,20 @@ def page_legal(lang, kind, pid):
     doc = LEGAL[kind][pid]
     c = doc[lang]
     page = f"{kind}/{pid}/"
-    parent = t["f_privacy"] if kind == "privacy" else t["f_terms"]
+    parent = {"privacy": t["f_privacy"], "terms": t["f_terms"], "delete": t["su_delete_h"]}[kind]
+    parent_page = "support/" if kind == "delete" else kind + "/"
     original_note = ("النسخة السابقة من هذه الصفحة ما زالت متاحة مؤقتاً على الرابط القديم."
                      if lang == "ar" else
                      "The previous copy of this page is still available for the time being at its old link.")
+    original = (f'<p class="fine">{esc(original_note)} {ext(doc["original"], '<span class="ltr">' + esc(doc["original"]) + '</span>')}</p>'
+                if "original" in doc else "")
     body = page_header(parent, c["title"], c["updated"]) + f"""
 <section class="section section-tight">
   <div class="wrap legal">
     <div class="legal-block legal-doc reveal">{c["body"]}
-      <p class="fine">{esc(original_note)} {ext(doc["original"], '<span class="ltr">' + esc(doc["original"]) + '</span>')}</p>
+      {original}
     </div>
-    <p><a class="link-arrow" href="{href(lang, kind + "/")}">{esc(parent)}{svg("arrow", "i flip")}</a></p>
+    <p><a class="link-arrow" href="{href(lang, parent_page)}">{esc(parent)}{svg("arrow", "i flip")}</a></p>
   </div>
 </section>"""
     desc = c["title"] + " — VersoHub. " + c["updated"]
@@ -776,7 +779,7 @@ def page_legal(lang, kind, pid):
                "isPartOf": {"@type": "WebSite", "name": "VersoHub", "url": SITE + "/"},
                "publisher": {"@type": "Organization", "name": "VersoHub", "url": SITE + "/"}}
     return document(lang, page, c["title"] + " | VersoHub", desc, body, None,
-                    (breadcrumbs(lang, t, [(parent, kind + "/"), (c["title"], page)]), webpage))
+                    (breadcrumbs(lang, t, [(parent, parent_page), (c["title"], page)]), webpage))
 
 
 def page_404():
@@ -796,7 +799,7 @@ def page_404():
 # --- sitemap & output ----------------------------------------------------------------------------
 def all_pages():
     pages = (["", "products/"] + [f"{p['id']}/" for p in PRODUCTS] + ["about/", "support/", "privacy/", "terms/"]
-             + [f"{kind}/{pid}/" for kind in ("privacy", "terms") for pid in LEGAL[kind]])
+             + [f"{kind}/{pid}/" for kind in LEGAL for pid in LEGAL[kind]])
     return pages
 
 
@@ -831,7 +834,7 @@ def main():
         write(base + "support/index.html", page_support(lang))
         write(base + "privacy/index.html", page_privacy(lang))
         write(base + "terms/index.html", page_terms(lang))
-        for kind in ("privacy", "terms"):
+        for kind in LEGAL:
             for pid in LEGAL[kind]:
                 write(base + f"{kind}/{pid}/index.html", page_legal(lang, kind, pid))
                 n += 1
