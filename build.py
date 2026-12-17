@@ -283,9 +283,9 @@ def document(lang, page, title, desc, body, current=None, schema=(), image="/ass
 # --- pages -------------------------------------------------------------------------------------------
 def page_home(lang):
     t = T[lang]
-    order = [PRODUCTS[i] for i in (2, 1, 0, 3)]  # stage order, outside in: Ishtirakati, Sirr | Masroof, Curadex
+    order = [PRODUCTS[i] for i in (2, 1, 0, 3, 4)]  # stage slots: Ishtirakati, Sirr | Masroof, Curadex, and Darsi in the centre
     stage = "".join(
-        f'<div class="slot slot-{i}" style="--glow:{p["glow"]}"><span class="slot-glow"></span>{device(p, lang, 1, lazy=i in (1, 4), priority=i in (2, 3))}</div>'
+        f'<div class="slot slot-{i}" style="--glow:{p["glow"]}"><span class="slot-glow"></span>{device(p, lang, 1, lazy=i in (1, 4), priority=i in (2, 3, 5))}</div>'
         f'<div class="tag tag-{i}">{app_icon(p, 40, lazy=False)}<span><b>{esc(p[lang]["name"])}</b><small>{esc(p[lang]["cat"])}</small></span>'
         f'{status_chip(p, t) if p["status"] == "soon" else ""}</div>'
         for i, p in enumerate(order, 1))
@@ -469,6 +469,13 @@ def page_products(lang):
                     (breadcrumbs(lang, t, [(t["nav"]["products"], "products/")]), items))
 
 
+def delete_link(p, lang, label, cls=""):
+    """An app's account-deletion page: on this site (a relative path) or on the app's own site."""
+    if p["delete"].startswith("http"):
+        return ext(p["delete"], label + (svg("out", "i") if cls else ""), cls)
+    return f'<a{f" class={chr(34)}{cls}{chr(34)}" if cls else ""} href="{href(lang, p["delete"])}">{label}{svg("arrow", "i flip") if cls else ""}</a>'
+
+
 def page_product(lang, p):
     t = T[lang]
     c = p[lang]
@@ -483,7 +490,8 @@ def page_product(lang, p):
         primary = notify_button(p, lang, t)
     if not live and p.get("site"):
         primary += notify_button(p, lang, t, "btn btn-secondary")
-    privacy = f'<a class="btn btn-ghost" href="{href(lang, p["privacy"])}">{esc(t["privacy_policy"])}</a>'
+    # An app without a published policy yet (not launched) shows no policy link rather than a made-up one.
+    privacy = f'<a class="btn btn-ghost" href="{href(lang, p["privacy"])}">{esc(t["privacy_policy"])}</a>' if p.get("privacy") else ""
     features = "".join(f'<div class="feature reveal"><span class="ic">{svg(i)}</span><h3>{esc(h)}</h3><p>{x}</p></div>'
                        for i, h, x in c["features"])
     steps = "".join(f'<li class="step reveal"><span class="step-n" aria-hidden="true">{n}</span><div><h3>{esc(h)}</h3><p>{esc(x)}</p></div></li>'
@@ -509,14 +517,16 @@ def page_product(lang, p):
     buybar = f'''<div class="buybar" data-buybar style="--tint:{p["tint"]};--soft:{p["soft"]}">
   <div class="buybar-in">{app_icon(p, 40, "app-icon app-icon-sm")}<div class="buybar-t"><b>{esc(c["name"])}</b><span>{esc(c["cat"])}</span></div>{bar_action}</div>
 </div>''' if bar_action else ""
-    extra_links = [privacy]
+    extra_links = [privacy] if privacy else []
     if p.get("terms"):
         extra_links.append(f'<a class="btn btn-ghost" href="{href(lang, p["terms"])}">{esc(t["terms"])}</a>')
     if p.get("site") and live:
         extra_links.append(ext(p["site"], '<span class="ltr">curadex.app</span>', "btn btn-ghost"))
     delete = ""
     if p.get("delete"):
-        delete = f'<li>{ext(p["delete"], esc(t["pp_delete"]) + svg("out", "i"), "link-arrow")}</li>'
+        delete = f'<li>{delete_link(p, lang, esc(t["pp_delete"]), "link-arrow")}</li>'
+    elif not p.get("privacy"):
+        pass
     else:
         delete = f'<li><a class="link-arrow" href="{href(lang, "support/")}#delete">{esc(t["pp_delete"])}{svg("arrow", "i flip")}</a></li>'
     others = "".join(more_card(o, lang, t) for o in PRODUCTS if o["id"] != p["id"])
@@ -579,7 +589,7 @@ def page_product(lang, p):
       <div class="access-side">
         <h3>{esc(t["pp_support"])}</h3>
         <p>{esc(t["pp_support_p"].format(name=c["name"]))} {mailto(p["support"])}</p>
-        <ul class="plain">{delete}<li><a class="link-arrow" href="{href(lang, p["privacy"])}">{esc(t["privacy_policy"])}{svg("arrow", "i flip")}</a></li></ul>
+        {f'<ul class="plain">{delete}<li><a class="link-arrow" href="{href(lang, p["privacy"])}">{esc(t["privacy_policy"])}{svg("arrow", "i flip")}</a></li></ul>' if p.get("privacy") else ""}
       </div>
     </div>
   </div>
@@ -598,13 +608,15 @@ def page_product(lang, p):
     app = {"@context": "https://schema.org", "@type": "MobileApplication", "name": c["name"],
            "alternateName": p["en" if lang == "ar" else "ar"]["name"], "description": c["desc"],
            "applicationCategory": p["category"], "operatingSystem": "Android",
-           "inLanguage": ["ar", "en"], "isAccessibleForFree": True,
+           "inLanguage": p.get("langs", ["ar", "en"]),
            "featureList": [re.sub(r"<[^>]+>", "", x) for x in c["points"]],
            "url": SITE + href(lang, page), "image": SITE + f"/assets/img/{p['id']}-256.webp",
            "screenshot": SITE + f"/assets/img/og-{p['id']}-{lang}.jpg",
-           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP",
-                      "availability": "https://schema.org/InStock" if live else "https://schema.org/PreOrder"},
            "publisher": {"@type": "Organization", "name": "VersoHub", "url": SITE + "/"}}
+    if p.get("free", True):  # apps with no stated pricing yet make no price claim
+        app["isAccessibleForFree"] = True
+        app["offers"] = {"@type": "Offer", "price": "0", "priceCurrency": "EGP",
+                         "availability": "https://schema.org/InStock" if live else "https://schema.org/PreOrder"}
     if p.get("site"):
         app["sameAs"] = [p["site"]]
     if live:
@@ -661,7 +673,7 @@ def page_support(lang):
     rows = []
     for p in PRODUCTS:
         c = p[lang]
-        delete = (ext(p["delete"], esc(t["su_delete_link"])) if p.get("delete")
+        delete = (delete_link(p, lang, esc(t["su_delete_link"])) if p.get("delete")
                   else f'<a href="#delete">{esc(t["su_delete_in_app"])}</a>')
         rows.append(f'''<tr><th scope="row"><a class="app-cell" href="{href(lang, p["id"] + "/")}">{app_icon(p, 32)}<span>{esc(c["name"])}</span></a></th>
 <td data-label="{escape(t["su_col_contact"])}">{mailto(p["support"])}</td>

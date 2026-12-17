@@ -8,11 +8,11 @@ Static site for VersoHub, served by GitHub Pages from `main` (custom domain in `
 | --- | --- |
 | `/`, `/en/` | Home (Arabic RTL, English LTR) |
 | `/products/`, `/en/products/` | All products |
-| `/<id>/`, `/en/<id>/` | Product pages: `masroof`, `sirr`, `ishtirakati`, `curadex` |
+| `/<id>/`, `/en/<id>/` | Product pages: `masroof`, `sirr`, `ishtirakati`, `curadex`, `darsi` |
 | `/about/`, `/support/`, `/privacy/`, `/terms/` | Company pages (each also under `/en/`) |
 | `/404.html` | Bilingual not-found page |
 
-- `content.py`: every word on the site and every product fact, in both languages. Only verified facts (store listings, app READMEs, privacy policies, curadex.app).
+- `content.py`: every word on the site and every product fact, in both languages. Only verified facts (store listings, app READMEs, privacy policies, curadex.app). Darsi & Madrasti facts come from its repo (darsi-madrasti) and its screens from the app's own preview test (`flutter test test_preview --update-goldens`, sample data).
 - `build.py`: layout and components. Generates all pages plus `sitemap.xml`.
 - `assets/site.css`: the design system (see `DESIGN.md`). `assets/site.js`: small progressive enhancements; every page works without it.
 - `assets/img/`: app icons, product screenshots, brand mark, `og.jpg` (site) and `og-<id>-<lang>.jpg` (one per product), `apple-touch-icon.png`, `logo-512.png`.

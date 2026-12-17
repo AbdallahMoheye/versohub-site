@@ -20,6 +20,7 @@ product-colours:           # --tint (text/icons, AA on white) and --soft (panel 
   sirr:        { tint: "#5b3fd6", soft: "#f1eefe" }
   ishtirakati: { tint: "#0f766e", soft: "#fff6e5" }
   curadex:     { tint: "#11805f", soft: "#e8f5ef" }
+  darsi:       { tint: "#5b43c4", soft: "#f0edfc" }
 
 typography:
   families:

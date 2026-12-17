@@ -48,6 +48,14 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/curadex/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/curadex/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/curadex/"/></url>
+  <url><loc>https://versohub.net/darsi/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/darsi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/darsi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/darsi/"/></url>
+  <url><loc>https://versohub.net/en/darsi/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/darsi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/darsi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://versohub.net/darsi/"/></url>
   <url><loc>https://versohub.net/about/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://versohub.net/about/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://versohub.net/en/about/"/>
