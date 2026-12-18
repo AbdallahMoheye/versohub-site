@@ -261,10 +261,11 @@ LEGAL = {
 <h2>البيانات التي نحفظها</h2>
 <ul>
 <li><b>الحساب:</b> البريد الإلكتروني، والاسم الذي يكتبه ولي الأمر. كلمة المرور تديرها خدمة Firebase Authentication من Google، ولا نستطيع الاطلاع عليها.</li>
-<li><b>ملف الابن:</b> الاسم والصف والمدرسة والمواد وجدول الحصص، وصورة شخصية إن أضفتها.</li>
-<li><b>الدروس:</b> أسماء المدرسين وأرقام هواتفهم، والمواعيد والأماكن والأسعار، وطلبات التعديل ومن وافق عليها ومتى.</li>
+<li><b>ملف الابن:</b> الاسم والصف والمدرسة والمواد وجدول الحصص، والشخصية المرسومة التي تختارها (ولد أو بنت)، وصورة شخصية إن أضفتها.</li>
+<li><b>الدروس:</b> أسماء المدرسين وأرقام هواتفهم، والمواعيد والأماكن (وقد تتضمن عنوانًا إن كتبته) والأسعار، وطلبات التعديل ومن وافق عليها ومتى.</li>
 <li><b>بيانات خاصة اختيارية:</b> هاتف الطالب وبريده. لا تظهر هذه البيانات إلا لأولياء الأمر في الأسرة.</li>
 <li><b>الدعوات:</b> بريد الشخص المدعو، واسم من دعاه وبريده.</li>
+<li><b>موافقة ولي الأمر:</b> اسم من وافق وبريده وتاريخ الموافقة.</li>
 </ul>
 <h2>كيف نستخدمها</h2>
 <p>لتشغيل التطبيق ومزامنة الجدول بين أجهزة الأسرة فقط. لا إعلانات، ولا أدوات تحليل أو تتبّع، ولا نبيع بياناتك.</p>
@@ -274,8 +275,9 @@ LEGAL = {
 <li><b>الطالب</b> يرى ملفه وجدوله ودروسه وأسعارها ومدرسي الأسرة، ولا يرى ملفات إخوته ولا البيانات الخاصة.</li>
 <li>لا تستطيع أي أسرة أخرى الوصول إلى بياناتكم.</li>
 </ul>
-<h2>حسابات الأطفال</h2>
-<p>قد يكون الطالب طفلًا دون 13 عامًا. لا يرتبط حساب الطالب بأي ملف إلا بدعوة من ولي أمره على بريد يحدّده هو. ويستطيع ولي الأمر في أي وقت إلغاء الربط، أو تعديل بيانات الملف، أو طلب حذف حساب ابنه. لا يوجد في التطبيق محادثات ولا محتوى عام ولا تواصل مع غرباء.</p>
+<h2>بيانات الأطفال وموافقة ولي الأمر</h2>
+<p>قبل إضافة أول ابن، يعرض التطبيق على ولي الأمر ما نحفظه وسببه ومكانه ومدته، ولا تُضاف ملفات أبناء جديدة ولا تُرسل دعوة لطالب قبل أن يقرّ بأنه ولي الأمر أو الوصي ويوافق. نسجّل هذه الموافقة، ويستطيع ولي الأمر مراجعتها من «حسابي». ويمكن سحبها في أي وقت بحذف الحساب والأسرة من التطبيق، أو بمراسلتنا لتصحيح بيانات ابن أو حذفها.</p>
+<p>قد يكون الطالب طفلًا دون 13 عامًا. يطلب منه التطبيق انتظار دعوة ولي أمره قبل إنشاء حسابه. لا يرتبط حساب الطالب بأي ملف إلا بدعوة من ولي أمره على بريد يحدّده هو. ويستطيع ولي الأمر في أي وقت إلغاء الربط، أو تعديل بيانات الملف، أو طلب حذف حساب ابنه. لا يوجد في التطبيق محادثات ولا محتوى عام ولا تواصل مع غرباء.</p>
 <h2>أين تُحفظ</h2>
 <p>على خدمة Google Firebase (Authentication وCloud Firestore)، وقاعدة البيانات في أوروبا. تنتقل البيانات مشفّرة، وقد تعالج Google بيانات تقنية مثل عنوان IP لتشغيل الخدمة وحمايتها. يحتفظ الهاتف بنسخة من جدولك لعرضها، وتُمسح عند تسجيل الخروج.</p>
 <h2>أذونات الهاتف</h2>
@@ -294,10 +296,11 @@ LEGAL = {
 <h2>What we store</h2>
 <ul>
 <li><b>Account:</b> email address, and the name a parent enters. Passwords are handled by Google’s Firebase Authentication; we cannot see them.</li>
-<li><b>Child profile:</b> name, grade, school, subjects and timetable, and a profile photo if you add one.</li>
-<li><b>Lessons:</b> tutors’ names and phone numbers, times, places and prices, and change requests with who decided on them and when.</li>
+<li><b>Child profile:</b> name, grade, school, subjects and timetable, the illustrated character you choose (boy or girl), and a profile photo if you add one.</li>
+<li><b>Lessons:</b> tutors’ names and phone numbers, times, places (which may include an address if you type one) and prices, and change requests with who decided on them and when.</li>
 <li><b>Optional private details:</b> the student’s phone and email. Only the parents in the family can see these.</li>
 <li><b>Invitations:</b> the invited person’s email, and the name and email of the parent who invited them.</li>
+<li><b>Parental consent:</b> the name and email of the parent who consented, and the date.</li>
 </ul>
 <h2>How we use it</h2>
 <p>Only to run the app and sync the timetable between the family’s devices. No ads, no analytics or tracking, and we do not sell your data.</p>
@@ -307,8 +310,9 @@ LEGAL = {
 <li><b>A student</b> sees their own profile, timetable, lessons and prices, and the family’s tutors. They do not see siblings’ profiles or the private details.</li>
 <li>No other family can access your data.</li>
 </ul>
-<h2>Children’s accounts</h2>
-<p>A student may be a child under 13. A student account is linked to a profile only through an invitation that a parent sends to an email address the parent chooses. A parent can unlink the account, edit the profile, or ask us to delete their child’s account at any time. The app has no chat, no public content and no contact with strangers.</p>
+<h2>Children’s data and parental consent</h2>
+<p>Before the first child is added, the app shows the parent what we store, why, where and for how long. No new child profile can be added and no student can be invited until the parent confirms they are the parent or legal guardian and agrees. We record this consent, and the parent can review it under My account (حسابي). Consent can be withdrawn at any time by deleting the account and family in the app, or by emailing us to correct or delete a child’s data.</p>
+<p>A student may be a child under 13. The app asks them to wait for a parent’s invitation before creating an account. A student account is linked to a profile only through an invitation that a parent sends to an email address the parent chooses. A parent can unlink the account, edit the profile, or ask us to delete their child’s account at any time. The app has no chat, no public content and no contact with strangers.</p>
 <h2>Where it is stored</h2>
 <p>On Google Firebase (Authentication and Cloud Firestore), with the database in Europe. Data is encrypted in transit, and Google may process technical data such as IP addresses to run and protect the service. The phone keeps a copy of your timetable for display, and it is erased when you sign out.</p>
 <h2>Phone permissions</h2>
