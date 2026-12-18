@@ -411,8 +411,11 @@ def device(p, lang, n=1, cls="", lazy=True, priority=False, tag="div"):
     stem = f'{p["id"]}-{lang}-{n}' if p.get("screen_by_lang") else f'{p["id"]}-{n}'
     w, h = p["screen"]
     load = ' loading="lazy"' if lazy else (' fetchpriority="high"' if priority else "")
-    return (f'<{tag} class="device {cls}"><img src="/assets/img/screens/{stem}.webp" width="{w}" height="{h}" '
-            f'alt=""{load} decoding="async"></{tag}>')
+    # Every frame has a tall 19.5:9 screen (Galaxy S26 Ultra proportions). A shorter crop sits at the
+    # top on the app's own background colour; a taller one is trimmed from the bottom.
+    fit = "contain" if h / w < 19.5 / 9 else "cover"
+    return (f'<{tag} class="device {cls}" style="--scr:{p["screen_bg"]}"><img class="fit-{fit}" src="/assets/img/screens/{stem}.webp" '
+            f'width="{w}" height="{h}" alt=""{load} decoding="async"></{tag}>')
 
 
 def duo(p, lang, lazy=True, priority=False):

@@ -378,11 +378,11 @@ for _p in PRODUCTS:
 # Brand B ("ecosystem in depth"): each app's own visual personality, its real screens cropped
 # out of the store graphics (assets/img/screens/, see DESIGN.md), and who it is for.
 LOOK = {
-    "masroof":     {"glow": "#2f8f68", "deep": "#16302a", "screen": (600, 1301), "hero": (1, 2)},
-    "sirr":        {"glow": "#6d4cf0", "deep": "#1a1340", "screen": (600, 1112), "hero": (1, 2)},
-    "ishtirakati": {"glow": "#e7a51e", "deep": "#0f4d42", "screen": (600, 1090), "hero": (1, 4)},
-    "curadex":     {"glow": "#1aa3a8", "deep": "#10233b", "screen": (338, 730), "hero": (1, 2), "screen_by_lang": True},
-    "darsi":       {"glow": "#6a52d9", "deep": "#221a5c", "screen": (600, 1333), "hero": (1, 2)},
+    "masroof":     {"glow": "#2f8f68", "deep": "#16302a", "screen": (600, 1301), "screen_bg": "#f8f4ee", "hero": (1, 2)},
+    "sirr":        {"glow": "#6d4cf0", "deep": "#1a1340", "screen": (600, 1112), "screen_bg": "#04050c", "hero": (1, 2)},
+    "ishtirakati": {"glow": "#e7a51e", "deep": "#0f4d42", "screen": (600, 1090), "screen_bg": "#f5f8f7", "hero": (1, 4)},
+    "curadex":     {"glow": "#1aa3a8", "deep": "#10233b", "screen": (338, 730), "screen_bg": "#121f31", "hero": (1, 2), "screen_by_lang": True},
+    "darsi":       {"glow": "#6a52d9", "deep": "#221a5c", "screen": (600, 1333), "screen_bg": "#ffffff", "hero": (1, 2)},
 }
 FOR = {
     "masroof": {"en": "Partners who share the household budget and want one clear record of requests and payments.",
