@@ -574,17 +574,18 @@ ul, ol { padding: 0; list-style: none; }
 [dir="rtl"] .slot-2 { transform: translateX(calc(-50% + 265px)) rotate(5deg); }
 [dir="rtl"] .slot-3 { transform: translateX(calc(-50% - 265px)) rotate(-5deg); }
 [dir="rtl"] .slot-4 { transform: translateX(calc(-50% - 530px)) rotate(-10deg); }
-.tag { position: absolute; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 10px; border-radius: 18px; background: rgba(255, 255, 255, .88); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .9), 0 0 0 1px rgba(15, 23, 42, .06), 0 18px 40px -18px rgba(15, 23, 42, .35); text-align: start; white-space: nowrap; }
+.tag { position: absolute; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 10px; border-radius: 18px; background: rgba(255, 255, 255, .88); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .9), 0 0 0 1px rgba(15, 23, 42, .06), 0 18px 40px -18px rgba(15, 23, 42, .35); text-align: start; white-space: nowrap; width: max-content; }
 [dir="rtl"] .tag { padding: 10px 10px 10px 18px; }
 .tag span { display: flex; flex-direction: column; line-height: 1.3; }
 .tag b { font-size: 14.5px; font-weight: 650; color: var(--ink); }
-.tag small { font-size: 12.5px; color: var(--muted); }
+.tag small { font-size: 12.5px; color: var(--muted); white-space: normal; max-width: 165px; }
+/* English categories run about twice as long as the Arabic ones: wrap them so each tag stays as compact as its Arabic twin. */
 .tag .chip { height: 22px; font-size: 11px; }
 .tag-1 { inset-inline-start: max(2%, calc(50% - 700px)); bottom: 243px; }
 .tag-2 { inset-inline-start: calc(50% - 470px); bottom: 350px; }
 .tag-3 { inset-inline-start: calc(50% + 300px); bottom: 426px; }
 .tag-4 { inset-inline-end: max(2%, calc(50% - 700px)); bottom: 315px; }
-.tag-5 { inset-inline-start: calc(50% - 60px); bottom: 411px; }
+.tag-5 { inset-inline-start: auto; left: 50%; transform: translateX(-50%); bottom: 426px; }
 /* Tags sit a fixed distance above their phone's top, measured from the stage bottom, so they never ride on a screen whatever the stage height. */
 .js .slot, .js .tag { animation: rise 1s var(--ease) both; }
 .js .slot-2, .js .tag-2 { animation-delay: .08s; } .js .slot-3, .js .tag-3 { animation-delay: .16s; } .js .slot-4, .js .tag-4 { animation-delay: .24s; } .js .slot-5, .js .tag-5 { animation-delay: .04s; }
@@ -644,7 +645,7 @@ ul, ol { padding: 0; list-style: none; }
   .slot-2 { width: 240px; transform: translateX(calc(-50% - 215px)) rotate(-5deg); } .slot-3 { width: 240px; transform: translateX(calc(-50% + 215px)) rotate(5deg); }
   [dir="rtl"] .slot-2 { transform: translateX(calc(-50% + 215px)) rotate(5deg); } [dir="rtl"] .slot-3 { transform: translateX(calc(-50% - 215px)) rotate(-5deg); }
   .slot-5 { width: 260px; }
-  .tag-2 { inset-inline-start: calc(50% - 400px); } .tag-3 { inset-inline-start: calc(50% + 240px); }
+  .tag-2 { inset-inline-start: calc(50% - 400px); } .tag-3 { inset-inline-start: min(calc(50% + 240px), calc(100% - 262px)); }
   .tag-1 { bottom: 206px; } .tag-2 { bottom: 314px; } .tag-3 { bottom: 384px; } .tag-4 { bottom: 273px; } .tag-5 { bottom: 390px; }
 }
 @media (max-width: 959px) {
@@ -672,7 +673,7 @@ ul, ol { padding: 0; list-style: none; }
   .stage { height: 400px; }
   .tag { padding: 8px 12px 8px 8px; gap: 10px; } [dir="rtl"] .tag { padding: 8px 8px 8px 12px; }
   .tag img { width: 34px; height: 34px; }
-  .tag small { font-size: 11.5px; }
+  .tag small { font-size: 11.5px; max-width: 150px; }
   .chapter .actions > * { flex: 1 1 auto; }
 }
 @media (prefers-reduced-motion: reduce) { .js .slot, .js .tag { animation: none; } }
@@ -757,7 +758,7 @@ ul, ol { padding: 0; list-style: none; }
   .nav-apps a { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: var(--r-md); background: var(--bg-alt); }
   .nav-apps span { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
   .nav-apps b { font-size: var(--fs-sm); font-weight: 650; color: var(--ink); }
-  .nav-apps small { font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nav-apps small { font-size: 11px; color: var(--muted); }
 }
 
 /* legal documents hosted on this site (legal.py) */
