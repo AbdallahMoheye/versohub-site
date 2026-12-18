@@ -286,8 +286,8 @@ def page_home(lang):
     order = [PRODUCTS[i] for i in (2, 1, 0, 3, 4)]  # stage slots: Ishtirakati, Sirr | Masroof, Curadex, and Darsi in the centre
     stage = "".join(
         f'<div class="slot slot-{i}" style="--glow:{p["glow"]}"><span class="slot-glow"></span>{device(p, lang, 1, lazy=i in (1, 4), priority=i in (2, 3, 5))}</div>'
-        f'<div class="tag tag-{i}">{app_icon(p, 40, lazy=False)}<span><b>{esc(p[lang]["name"])}</b><small>{esc(p[lang]["cat"])}</small></span>'
-        f'{status_chip(p, t) if p["status"] == "soon" else ""}</div>'
+        f'<div class="tag tag-{i}">{app_icon(p, 40, lazy=False)}<span><b>{esc(p[lang]["name"])}'
+        f'{status_chip(p, t) if p["status"] == "soon" else ""}</b><small>{esc(p[lang]["cat"])}</small></span></div>'
         for i, p in enumerate(order, 1))
     band = "".join(
         f'<a class="band-cell" href="{href(lang, p["id"] + "/")}" style="--glow:{p["glow"]}"><span class="band-n ltr">0{n}</span>'
