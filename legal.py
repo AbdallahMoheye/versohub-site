@@ -159,7 +159,7 @@ LEGAL = {
 <tr><td data-label="الميزة">حماية التطبيق</td><td data-label="ما يُرسل">إشارات سلامة الجهاز والتطبيق</td><td data-label="إلى أين">Google Play Integrity و Firebase App Check، لمنع إساءة الاستخدام</td></tr>
 </tbody></table></div>
 <h3>القراءة بالذكاء الاصطناعي</h3>
-<p>عند طلبك قراءة تقرير، يُرسل ملف التقرير وحده إلى Google لمعالجته وفق <a href="https://ai.google.dev/gemini-api/terms" rel="noopener" target="_blank">شروط Gemini API</a>. لا نحتفظ بنسخة منه على أي خادم. نستخدم فئة الخدمة المدفوعة التي لا تستخدم فيها Google المحتوى لتحسين منتجاتها. النتائج استرشادية وقد تحتوي على أخطاء، فراجعها دائمًا مع طبيبك.</p>
+<p>عند طلبك قراءة تقرير، يُرسل ملف التقرير وحده إلى Google لمعالجته وفق <a href="https://ai.google.dev/gemini-api/terms" rel="noopener" target="_blank">شروط Gemini API</a>. لا نحتفظ بنسخة منه على أي خادم. نستخدم حاليًا الفئة المجانية من الخدمة، وفيها قد تستخدم Google المحتوى المرسل لتحسين منتجاتها، وقد يراجعه موظفون لديها. لذلك لا يُرسل أي مستند إلا بعد موافقتك عليه في كل مرة، ولا ترسل مستندًا لا تريد مشاركته بهذه الطريقة. النتائج استرشادية وقد تحتوي على أخطاء، فراجعها دائمًا مع طبيبك.</p>
 <h2>4. ما لا نفعله</h2>
 <ul>
 <li>لا نبيع بياناتك ولا نؤجرها ولا نشاركها مع معلنين أو وسطاء بيانات.</li>
@@ -222,7 +222,7 @@ LEGAL = {
 <tr><td data-label="Feature">App protection</td><td data-label="What is sent">Device and app integrity signals</td><td data-label="Where">Google Play Integrity and Firebase App Check, to prevent abuse</td></tr>
 </tbody></table></div>
 <h3>AI reading</h3>
-<p>When you ask for an AI reading, only that report is sent to Google for processing under the <a href="https://ai.google.dev/gemini-api/terms" rel="noopener" target="_blank">Gemini API terms</a>. We keep no copy on any server. We use the paid service tier, under which Google does not use the content to improve its products. AI results are for guidance only and may contain errors; always review them with your doctor.</p>
+<p>When you ask for an AI reading, only that report is sent to Google for processing under the <a href="https://ai.google.dev/gemini-api/terms" rel="noopener" target="_blank">Gemini API terms</a>. We keep no copy on any server. We currently use the free tier of the service, under which Google may use the content sent to improve its products, and it may be reviewed by people at Google. That is why nothing is sent without your consent each time; do not send a document you would not share this way. AI results are for guidance only and may contain errors; always review them with your doctor.</p>
 <h2>4. What we never do</h2>
 <ul>
 <li>We do not sell, rent or share your data with advertisers or data brokers.</li>
