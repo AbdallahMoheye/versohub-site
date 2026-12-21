@@ -22,6 +22,7 @@ LEGAL = {
 <p>فقط لتشغيل التطبيق: مزامنة طلبات البيت بين أفراده وإرسال الإشعارات. لا نبيع البيانات ولا نشاركها مع أي جهة إعلانية، ولا يوجد في التطبيق إعلانات أو تتبع.</p>
 <h2>أين تُحفظ</h2>
 <p>على Google Firebase (Firestore) في أوروبا. لا يرى بيانات البيت إلا أفراده الذين انضموا بكود البيت. تمر الإشعارات عبر خدمة Cloudflare Workers وخدمة إشعارات جوجل دون حفظ محتوى الطلبات.</p>
+<p>وعلى هاتفك، يحتفظ التطبيق بنسخة من بيانات البيت داخل مساحته الخاصة التي يحميها نظام أندرويد من التطبيقات الأخرى. هذه النسخة غير مشفّرة بمفتاح خاص بالتطبيق، لذلك ننصح بتفعيل قفل الشاشة على هاتفك.</p>
 <h2>حذف البيانات</h2>
 <p>من داخل التطبيق: الإعدادات ← «حذف حسابي وبياناتي». إن كنت آخر فرد في البيت يُحذف البيت كله. أو راسلنا على <a href="mailto:support@versohub.net">support@versohub.net</a> وسنحذف بياناتك خلال 30 يوماً.</p>
 <h2>التواصل</h2>
@@ -32,7 +33,7 @@ LEGAL = {
                 "title": "Masroof El Beit — Privacy Policy",
                 "updated": "Last updated: December 2026 · Developer: VersoHub",
                 "body": """
-<p>Masroof El Beit stores the name you enter, your household role, the requests, items, amounts and payments your household records, and transfer screenshots you attach. With Google sign-in we keep your email to link your account, and we keep a push token to send notifications. Data is used only to run the app (syncing a household and notifying its members). We do not sell or share data, and the app has no ads or tracking. Data is stored on Google Firebase (Firestore, Europe) and is visible only to members of the same household. Delete your data in the app (Settings → Delete my account and data) or email <a href="mailto:support@versohub.net">support@versohub.net</a>; we delete it within 30 days.</p>
+<p>Masroof El Beit stores the name you enter, your household role, the requests, items, amounts and payments your household records, and transfer screenshots you attach. With Google sign-in we keep your email to link your account, and we keep a push token to send notifications. Data is used only to run the app (syncing a household and notifying its members). We do not sell or share data, and the app has no ads or tracking. Data is stored on Google Firebase (Firestore, Europe) and is visible only to members of the same household. On your phone, the app keeps a copy in its private storage, which Android protects from other apps; that copy is not encrypted with an app-specific key, so we recommend a screen lock. Delete your data in the app (Settings → Delete my account and data) or email <a href="mailto:support@versohub.net">support@versohub.net</a>; we delete it within 30 days.</p>
 """,
             },
         },
@@ -40,16 +41,17 @@ LEGAL = {
             "original": "https://gist.github.com/AbdallahMoheye/eae216d3cbd990fd956d2783ea7c8fcb",
             "ar": {
                 "title": "سر — سياسة الخصوصية",
-                "updated": "المطوّر: VersoHub · التواصل: support@versohub.net · سارية من: 15 ديسمبر 2026",
+                "updated": "المطوّر: VersoHub · التواصل: support@versohub.net · سارية من: 21 ديسمبر 2026",
                 "body": """
 <p>سر تطبيق أندرويد لإدارة كلمات المرور، ومعه إضافة لمتصفح كروم. صُمّم بحيث لا يستطيع أحد غيرك قراءة كلمات مرورك، ولا نحن.</p>
 <p><b>ما يبقى على هاتفك:</b> تُحفظ حساباتك وكلمات مرورك وملاحظاتك على جهازك فقط. وهي مشفّرة بخوارزمية AES-256-GCM، بمفتاح مشتق من كلمة مرورك الرئيسية بخوارزمية Argon2id. لا نستلم كلمة مرورك الرئيسية ولا حساباتك ولا المفتاح، وليست لدينا خوادم تحفظ بياناتك.</p>
 <p><b>النسخ الاحتياطي على Google Drive (اختياري):</b> إذا سجّلت الدخول بحساب Google، يرفع سر خزنتك مشفّرة إلى مجلد مخفي خاص بالتطبيق في حساب Drive الخاص بك. لا يرى سر إلا الملفات التي أنشأها هو، ولا يمكن قراءة هذه الملفات دون كلمة مرورك الرئيسية. ويُستخدم بريدك على Google فقط لعرض الحساب المتصل والتعرّف على حساب المطوّر نفسه.</p>
-<p><b>إضافة كروم:</b> تنزّل الإضافة الملف المشفّر نفسه من حسابك على Drive، وتفكّ تشفيره داخل متصفحك بعد إدخال كلمة مرورك الرئيسية. ويبقى المفتاح في ذاكرة الجلسة إلى أن تُقفل الإضافة.</p>
+<p><b>كود الاسترداد (اختياري):</b> إن أنشأت كود استرداد، يُشفَّر مفتاح الخزنة به أيضًا (Argon2id) حتى تستطيع فتح خزنتك إن نسيت كلمة مرورك. لا نستلم الكود ولا يُحفظ على هاتفك، ويُعرض لك مرة واحدة. احتفظ به في مكان آمن، فمن يملكه مع ملف خزنتك يستطيع فتحها.</p>
+<p><b>إضافة كروم:</b> تنزّل الإضافة الملف المشفّر نفسه من حسابك على Drive، وتفكّ تشفيره داخل متصفحك بعد إدخال كلمة مرورك الرئيسية. ويبقى المفتاح في ذاكرة الجلسة إلى أن تُقفل الإضافة (بعد 15 دقيقة افتراضيًا، أو عند إغلاق كروم). أيقونات المواقع في الإضافة مقفولة افتراضيًا، وإن فعّلتها تُطلب من خدمة الأيقونات لدى Google باسم نطاق الموقع فقط.</p>
 <p><b>فحص التسريب:</b> يرسل سر أول 5 أحرف فقط من بصمة SHA-1 لكل كلمة مرور إلى خدمة Have I Been Pwned، وتتم المقارنة على هاتفك. لا تغادر كلمات مرورك جهازك أبدًا.</p>
 <p><b>أيقونات المواقع (اختيارية، ويمكن إيقافها):</b> تُطلب الأيقونات باسم نطاق الموقع فقط، من خدمتي الأيقونات لدى Google وDuckDuckGo. وتُحفظ الأيقونات المنزّلة على هاتفك باسم مشفّر (بصمة) لا باسم النطاق نفسه.</p>
-<p><b>الملء التلقائي:</b> عند تفعيله، يُطلع أندرويد سر على اسم التطبيق أو الموقع الذي تسجّل الدخول إليه، ليقترح الحساب المناسب. لا يحفظ سر هذه المعلومة ولا يرسلها.</p>
-<p><b>المشتريات:</b> تتم الاشتراكات عبر Google Play، ولا نستلم بيانات الدفع. نعرف من Google Play فقط ما إذا كان اشتراكك مفعّلًا.</p>
+<p><b>الملء التلقائي:</b> عند تفعيله، يُطلع أندرويد سر على اسم التطبيق أو الموقع الذي تسجّل الدخول إليه، ليقترح الحساب المناسب. لا يحفظ سر هذه المعلومة ولا يرسلها. وإن فعّلت «عرض حساباتي قبل الفتح» (مقفول افتراضيًا)، تُحفظ على هاتفك أسماء حساباتك ومواقعها، دون كلمات المرور، بشكل غير مشفّر حتى تظهر قبل فتح الخزنة.</p>
+<p><b>المشتريات وأكواد الهدايا:</b> تتم الاشتراكات عبر Google Play، ولا نستلم بيانات الدفع. نعرف من Google Play فقط ما إذا كان اشتراكك مفعّلًا. وعند استخدام كود هدية، يُسجَّل بريدك على Google ووقت الاستخدام على الكود في خادمنا (Firebase) حتى يعمل الكود لصاحبه فقط.</p>
 <p><b>بلا تتبّع:</b> لا إعلانات، ولا أدوات تحليل، ولا تتبّع، ولا بيع أو مشاركة لأي بيانات شخصية.</p>
 <p><b>حذف بياناتك:</b> يحذف خيار «مسح كل شيء» في الإعدادات الخزنة من هاتفك، ويحذف أيضًا ملفات النسخ الاحتياطي الخاصة بسر من Google Drive إن كنت مسجّلًا الدخول. وإن تعذّر الوصول إلى Drive يخبرك التطبيق أن نسخ Drive قد تكون باقية؛ ويمكنك حذفها بنفسك من Google Drive ← الإعدادات ← إدارة التطبيقات ← سر ← حذف بيانات التطبيق المخفية. وحذف التطبيق يزيل الخزنة من هاتفك. أما ملفات النسخ الاحتياطي التي صدّرتها بنفسك فحذفها إليك.</p>
 <p><b>الأطفال:</b> سر غير موجّه للأطفال دون 13 عامًا.</p>
@@ -59,16 +61,17 @@ LEGAL = {
             },
             "en": {
                 "title": "Sirr — Privacy Policy",
-                "updated": "Developer: VersoHub · Contact: support@versohub.net · Effective: 15 December 2026",
+                "updated": "Developer: VersoHub · Contact: support@versohub.net · Effective: 21 December 2026",
                 "body": """
 <p>Sirr is a password manager for Android, with a companion Chrome extension. It is built so that nobody but you can read your passwords. That includes us.</p>
 <p><b>What stays on your phone.</b> Your accounts, passwords and notes are stored only on your device. They are encrypted with AES-256-GCM using a key derived from your master password (Argon2id). We never receive your master password, your accounts or the key. We run no servers that hold your data.</p>
 <p><b>Google Drive backup (optional).</b> If you sign in with Google, Sirr uploads your vault, already encrypted, to a hidden app folder in your own Google Drive (the "appDataFolder" scope). Sirr can see only the files it created there. The files cannot be read without your master password. Sirr uses your Google email address only to show which account is connected and to recognise the developer's own account.</p>
-<p><b>Chrome extension.</b> The extension downloads the same encrypted file from your Google Drive and decrypts it in your browser after you enter your master password. While it is unlocked, the key is kept in the browser's session memory, and it is cleared when the extension locks.</p>
+<p><b>Recovery code (optional).</b> If you create a recovery code, the vault key is also encrypted with it (Argon2id) so you can open your vault if you forget your master password. We never receive the code and it is not stored on your phone; it is shown to you once. Keep it somewhere safe: anyone who has it and your vault file can open the vault.</p>
+<p><b>Chrome extension.</b> The extension downloads the same encrypted file from your Google Drive and decrypts it in your browser after you enter your master password. While it is unlocked, the key is kept in the browser's session memory, and it is cleared when the extension locks (after 15 minutes by default, or when Chrome closes). Site icons in the extension are off by default; if you turn them on, they are requested from Google's icon service using only the site's domain.</p>
 <p><b>Leak check.</b> When you check for leaked passwords, Sirr sends only the first 5 characters of a SHA-1 hash of each password to the Have I Been Pwned service (api.pwnedpasswords.com). The comparison happens on your phone. Your passwords never leave the device.</p>
 <p><b>Website icons (optional, can be turned off).</b> To show icons, Sirr requests them using only the website's domain name, from Google's and DuckDuckGo's icon services. Downloaded icons are cached on your phone under a hashed name, not the domain itself.</p>
-<p><b>Autofill.</b> When you allow it, Android's autofill service shows Sirr the names of the app or website you are signing into, so it can suggest the right account. Sirr does not store or send this information.</p>
-<p><b>Purchases.</b> Subscriptions are processed by Google Play. We do not receive your payment details. We only learn from Google Play whether your subscription is active.</p>
+<p><b>Autofill.</b> When you allow it, Android's autofill service shows Sirr the names of the app or website you are signing into, so it can suggest the right account. Sirr does not store or send this information. If you turn on "Show my accounts before unlocking" (off by default), the names of your accounts and their sites, never the passwords, are kept on your phone unencrypted so they can appear before the vault is opened.</p>
+<p><b>Purchases and gift codes.</b> Subscriptions are processed by Google Play. We do not receive your payment details. We only learn from Google Play whether your subscription is active. When you redeem a gift code, your Google email and the time are recorded on that code on our server (Firebase) so it works only for its owner.</p>
 <p><b>No tracking.</b> Sirr contains no ads, no analytics and no third-party tracking. It does not sell or share personal data.</p>
 <p><b>Deleting your data.</b> "Erase everything" in Settings deletes the vault from your phone and, when you are signed in, also deletes Sirr's backup files from your Google Drive. If Drive cannot be reached, the app tells you the Drive copies may remain; you can delete them yourself from Google Drive → Settings → Manage apps → Sirr → Delete hidden app data. Uninstalling the app removes the vault from your phone. Backup files you exported yourself are yours to delete.</p>
 <p><b>Children.</b> Sirr is not directed at children under 13.</p>
@@ -101,8 +104,8 @@ LEGAL = {
 <li>التذكيرات تعمل على هاتفك نفسه دون خادم.</li>
 </ul>
 <p>لعرض شعارات الخدمات (مثل نتفليكس) يطلب التطبيق الشعار من خدمة شعارات جوجل بعنوان موقع الخدمة فقط، دون أي بيانات عنك.</p>
-<h2>5. القفل بالبصمة</h2>
-<p>يستخدم نظام الهاتف للتحقق من البصمة، ولا يصل التطبيق إلى بصمتك.</p>
+<h2>5. القفل بالبصمة وحفظ البيانات على الهاتف</h2>
+<p>يستخدم نظام الهاتف للتحقق من البصمة، ولا يصل التطبيق إلى بصمتك. قفل البصمة يمنع فتح التطبيق فقط، ولا يشفّر البيانات: تُحفظ بياناتك في مساحة التطبيق الخاصة على هاتفك التي يحميها نظام أندرويد من التطبيقات الأخرى، لكنها غير مشفّرة بمفتاح خاص بالتطبيق. وملفات التصدير أو المشاركة التي تُنشئها غير مشفّرة أيضًا، فاحفظها أو شاركها بحذر.</p>
 <h2>6. حذف البيانات</h2>
 <p>من داخل التطبيق: الإعدادات ← «امسح نسختي من الحساب» لحذف النسخة المحفوظة في حسابك. حذف التطبيق من الهاتف يحذف البيانات المحفوظة عليه. أو راسلنا على <a href="mailto:support@curadex.app">support@curadex.app</a> ونحذف بياناتك خلال 30 يومًا.</p>
 <h2>7. الأطفال</h2>
@@ -118,7 +121,7 @@ LEGAL = {
 <p>My Subscriptions by VersoHub keeps your data on your phone. The subscriptions, dues, savings circles (members and phone numbers you enter), payments, your optional name and settings are stored on the device only. When you pick a contact, the app receives only that contact's name and number.</p>
 <p><b>Google account (optional):</b> if you link it, we keep your email and account id and store a copy of your data in Google Firebase (Cloud Firestore, Europe), readable only by you, so it comes back on a new phone.</p>
 <p><b>Pro and gift codes:</b> Pro is bought through Google Play; we never see payment details. Redeeming a gift code records the redeeming email and time on that code so it works only for its owner.</p>
-<p><b>We don't:</b> show ads, use analytics or tracking, or sell or share data. Reminders run on the phone. Service logos are requested from Google's favicon service with the service's web address only. Fingerprint unlock uses the phone's own system; the app never sees your fingerprint.</p>
+<p><b>We don't:</b> show ads, use analytics or tracking, or sell or share data. Reminders run on the phone. Service logos are requested from Google's favicon service with the service's web address only. Fingerprint unlock uses the phone's own system; the app never sees your fingerprint. The fingerprint lock only stops the app from opening; it does not encrypt your data. Data is kept in the app's private storage, which Android protects from other apps, but it is not encrypted with an app-specific key, and export or share files you create are not encrypted either.</p>
 <p><b>Deletion:</b> in the app, Settings → "Delete my account copy" removes the copy in your account; uninstalling removes the data on the phone. Or email <a href="mailto:support@curadex.app">support@curadex.app</a> and we delete your data within 30 days. The app is for adults and not directed at children.</p>
 """,
             },
@@ -177,7 +180,7 @@ LEGAL = {
 <li>يمكنك أيضًا حذف النسخة الاحتياطية من Google Drive: الإعدادات ← إدارة التطبيقات ← Curadex ← حذف البيانات المخفية.</li>
 </ul>
 <h2>7. الأمان</h2>
-<p>تنتقل البيانات عبر اتصالات مشفرة (HTTPS)، وتُحفظ النسخ الاحتياطية في حسابك على Google المحمي بكلمة مرورك. ننصحك بتفعيل قفل الشاشة على هاتفك والتحقق بخطوتين على حساب Google.</p>
+<p>تنتقل البيانات عبر اتصالات مشفرة (HTTPS)، وتُحفظ النسخ الاحتياطية في حسابك على Google المحمي بكلمة مرورك. وعلى هاتفك، تُحفظ ملفاتك ونتائجك في مساحة التطبيق الخاصة التي يحميها نظام أندرويد من التطبيقات الأخرى، لكنها غير مشفّرة بمفتاح خاص بالتطبيق، وقفل التطبيق بالرمز أو البصمة يمنع فتحه فقط ولا يشفّر البيانات. لذلك ننصحك بتفعيل قفل الشاشة على هاتفك والتحقق بخطوتين على حساب Google.</p>
 <h2>8. الأطفال</h2>
 <p>التطبيق موجّه للبالغين الذين يديرون ملفاتهم وملفات أسرهم، بما فيها ملفات أطفالهم. لا نجمع عن قصد بيانات من أطفال يستخدمون التطبيق بأنفسهم.</p>
 <h2>9. حقوقك</h2>
@@ -240,7 +243,7 @@ LEGAL = {
 <li>You can also remove the backup from Google Drive: Settings → Manage apps → Curadex → Delete hidden app data.</li>
 </ul>
 <h2>7. Security</h2>
-<p>Data travels over encrypted connections (HTTPS), and backups live in your password-protected Google account. We recommend a screen lock and 2-step verification.</p>
+<p>Data travels over encrypted connections (HTTPS), and backups live in your password-protected Google account. On your phone, your files and results are kept in the app's private storage, which Android protects from other apps, but they are not encrypted with an app-specific key, and the app's PIN or fingerprint lock only stops it from opening; it does not encrypt the data. We recommend a screen lock and 2-step verification.</p>
 <h2>8. Children</h2>
 <p>The app is intended for adults managing their own and their family's records, including their children's. We do not knowingly collect data from children using the app themselves.</p>
 <h2>9. Your rights</h2>

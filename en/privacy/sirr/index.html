@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sirr — Privacy Policy | VersoHub</title>
-<meta name="description" content="Sirr — Privacy Policy — VersoHub. Developer: VersoHub · Contact: support@versohub.net · Effective: 15 December 2026">
+<meta name="description" content="Sirr — Privacy Policy — VersoHub. Developer: VersoHub · Contact: support@versohub.net · Effective: 21 December 2026">
 <link rel="canonical" href="https://versohub.net/en/privacy/sirr/">
 <link rel="alternate" hreflang="ar" href="https://versohub.net/privacy/sirr/">
 <link rel="alternate" hreflang="en" href="https://versohub.net/en/privacy/sirr/">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VersoHub">
 <meta property="og:title" content="Sirr — Privacy Policy | VersoHub">
-<meta property="og:description" content="Sirr — Privacy Policy — VersoHub. Developer: VersoHub · Contact: support@versohub.net · Effective: 15 December 2026">
+<meta property="og:description" content="Sirr — Privacy Policy — VersoHub. Developer: VersoHub · Contact: support@versohub.net · Effective: 21 December 2026">
 <meta property="og:url" content="https://versohub.net/en/privacy/sirr/">
 <meta property="og:image" content="https://versohub.net/assets/img/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -25,7 +25,7 @@
 <meta property="og:locale:alternate" content="ar_EG">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sirr — Privacy Policy | VersoHub">
-<meta name="twitter:description" content="Sirr — Privacy Policy — VersoHub. Developer: VersoHub · Contact: support@versohub.net · Effective: 15 December 2026">
+<meta name="twitter:description" content="Sirr — Privacy Policy — VersoHub. Developer: VersoHub · Contact: support@versohub.net · Effective: 21 December 2026">
 <meta name="twitter:image" content="https://versohub.net/assets/img/og.jpg">
 <meta name="twitter:image:alt" content="Sirr — Privacy Policy | VersoHub">
 <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="/assets/site.css">
 <script>document.documentElement.className = "js";</script>
 <script src="/assets/site.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://versohub.net/en/"},{"@type":"ListItem","position":2,"name":"Privacy","item":"https://versohub.net/en/privacy/"},{"@type":"ListItem","position":3,"name":"Sirr — Privacy Policy","item":"https://versohub.net/en/privacy/sirr/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Sirr — Privacy Policy","description":"Sirr — Privacy Policy — VersoHub. Developer: VersoHub · Contact: support@versohub.net · Effective: 15 December 2026","url":"https://versohub.net/en/privacy/sirr/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"VersoHub","url":"https://versohub.net/"},"publisher":{"@type":"Organization","name":"VersoHub","url":"https://versohub.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://versohub.net/en/"},{"@type":"ListItem","position":2,"name":"Privacy","item":"https://versohub.net/en/privacy/"},{"@type":"ListItem","position":3,"name":"Sirr — Privacy Policy","item":"https://versohub.net/en/privacy/sirr/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Sirr — Privacy Policy","description":"Sirr — Privacy Policy — VersoHub. Developer: VersoHub · Contact: support@versohub.net · Effective: 21 December 2026","url":"https://versohub.net/en/privacy/sirr/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"VersoHub","url":"https://versohub.net/"},"publisher":{"@type":"Organization","name":"VersoHub","url":"https://versohub.net/"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -55,7 +55,7 @@
   <div class="wrap">
     <span class="kicker">Privacy</span>
     <h1>Sirr — Privacy Policy</h1>
-    <p class="lead">Developer: VersoHub · Contact: support@versohub.net · Effective: 15 December 2026</p>
+    <p class="lead">Developer: VersoHub · Contact: support@versohub.net · Effective: 21 December 2026</p>
   </div>
 </section>
 <section class="section section-tight">
@@ -64,11 +64,12 @@
 <p>Sirr is a password manager for Android, with a companion Chrome extension. It is built so that nobody but you can read your passwords. That includes us.</p>
 <p><b>What stays on your phone.</b> Your accounts, passwords and notes are stored only on your device. They are encrypted with AES-256-GCM using a key derived from your master password (Argon2id). We never receive your master password, your accounts or the key. We run no servers that hold your data.</p>
 <p><b>Google Drive backup (optional).</b> If you sign in with Google, Sirr uploads your vault, already encrypted, to a hidden app folder in your own Google Drive (the "appDataFolder" scope). Sirr can see only the files it created there. The files cannot be read without your master password. Sirr uses your Google email address only to show which account is connected and to recognise the developer's own account.</p>
-<p><b>Chrome extension.</b> The extension downloads the same encrypted file from your Google Drive and decrypts it in your browser after you enter your master password. While it is unlocked, the key is kept in the browser's session memory, and it is cleared when the extension locks.</p>
+<p><b>Recovery code (optional).</b> If you create a recovery code, the vault key is also encrypted with it (Argon2id) so you can open your vault if you forget your master password. We never receive the code and it is not stored on your phone; it is shown to you once. Keep it somewhere safe: anyone who has it and your vault file can open the vault.</p>
+<p><b>Chrome extension.</b> The extension downloads the same encrypted file from your Google Drive and decrypts it in your browser after you enter your master password. While it is unlocked, the key is kept in the browser's session memory, and it is cleared when the extension locks (after 15 minutes by default, or when Chrome closes). Site icons in the extension are off by default; if you turn them on, they are requested from Google's icon service using only the site's domain.</p>
 <p><b>Leak check.</b> When you check for leaked passwords, Sirr sends only the first 5 characters of a SHA-1 hash of each password to the Have I Been Pwned service (api.pwnedpasswords.com). The comparison happens on your phone. Your passwords never leave the device.</p>
 <p><b>Website icons (optional, can be turned off).</b> To show icons, Sirr requests them using only the website's domain name, from Google's and DuckDuckGo's icon services. Downloaded icons are cached on your phone under a hashed name, not the domain itself.</p>
-<p><b>Autofill.</b> When you allow it, Android's autofill service shows Sirr the names of the app or website you are signing into, so it can suggest the right account. Sirr does not store or send this information.</p>
-<p><b>Purchases.</b> Subscriptions are processed by Google Play. We do not receive your payment details. We only learn from Google Play whether your subscription is active.</p>
+<p><b>Autofill.</b> When you allow it, Android's autofill service shows Sirr the names of the app or website you are signing into, so it can suggest the right account. Sirr does not store or send this information. If you turn on "Show my accounts before unlocking" (off by default), the names of your accounts and their sites, never the passwords, are kept on your phone unencrypted so they can appear before the vault is opened.</p>
+<p><b>Purchases and gift codes.</b> Subscriptions are processed by Google Play. We do not receive your payment details. We only learn from Google Play whether your subscription is active. When you redeem a gift code, your Google email and the time are recorded on that code on our server (Firebase) so it works only for its owner.</p>
 <p><b>No tracking.</b> Sirr contains no ads, no analytics and no third-party tracking. It does not sell or share personal data.</p>
 <p><b>Deleting your data.</b> "Erase everything" in Settings deletes the vault from your phone and, when you are signed in, also deletes Sirr's backup files from your Google Drive. If Drive cannot be reached, the app tells you the Drive copies may remain; you can delete them yourself from Google Drive → Settings → Manage apps → Sirr → Delete hidden app data. Uninstalling the app removes the vault from your phone. Backup files you exported yourself are yours to delete.</p>
 <p><b>Children.</b> Sirr is not directed at children under 13.</p>
