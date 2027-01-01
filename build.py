@@ -606,8 +606,8 @@ def page_product(lang, p):
     <div class="more-grid">{others}</div>
   </div>
 </section>'''
-    # Every app states a free plan in its copy (Masroof: free at launch), so a zero-price
-    # offer is factual; paid tiers exist for some apps and no paid price is claimed here.
+    # Apps with a free plan stated in their copy get a zero-price offer, which is factual;
+    # paid tiers exist for some apps and no paid price is claimed here.
     app = {"@context": "https://schema.org", "@type": "MobileApplication", "name": c["name"],
            "alternateName": p["en" if lang == "ar" else "ar"]["name"], "description": c["desc"],
            "applicationCategory": p["category"], "operatingSystem": "Android",
