@@ -20,11 +20,12 @@ PRODUCTS = [
     {
         "id": "masroof",
         "tint": "#1f7a5c", "soft": "#eaf6f1",
-        "status": "soon",
+        "status": "live",
         "play": "https://play.google.com/store/apps/details?id=com.moheyapps.masroof",
         "privacy": "privacy/masroof/",
         "delete": "https://masroof-notify.abdallahmohey.workers.dev/delete-account",
         "support": EMAIL,
+        "free": False,  # free to download, then a subscription after two weeks: no zero-price claim in JSON-LD
         "category": "FinanceApplication",
         "shots": 2, "shot_size": (540, 1171),
         "en": {
@@ -43,10 +44,10 @@ PRODUCTS = [
                 ("bell", "Instant notifications", "For every new request, payment or edit. Amounts can be adjusted, and both of you see the same numbers."),
                 ("archive", "Every month kept", "This month, last month and a complete archive, each item with its own icon."),
             ],
-            "steps": [("Link both phones", "Connect the two phones with a six-digit home code."),
+            "steps": [("Link both phones", "Connect the two phones with a home code."),
                       ("Send the month’s list", "One partner updates the monthly list and their expense statement, then sends them."),
                       ("Settle and follow up", "The other partner pays in full or in part, and both of you see the status right away.")],
-            "notes": ["No ads or tracking.", "Arabic interface."],
+            "notes": ["Every new household gets two free weeks. After that, one subscription covers the whole home.", "Without a subscription you can still open and see everything you recorded.", "No ads or tracking.", "Arabic interface."],
         },
         "ar": {
             "name": "مصروف البيت", "cat": "ميزانية البيت",
@@ -64,10 +65,10 @@ PRODUCTS = [
                 ("bell", "إشعارات فورية", "مع كل طلب أو سداد أو تعديل. المبالغ تتعدّل، والاتنين شايفين نفس الأرقام."),
                 ("archive", "كل الشهور محفوظة", "الشهر ده، واللي قبله، وأرشيف كامل، وكل بند بأيقونته."),
             ],
-            "steps": [("اربطوا الموبايلين", "الموبايلين بيترابطوا بكود بيت من ٦ أرقام."),
+            "steps": [("اربطوا الموبايلين", "الموبايلين بيترابطوا بكود البيت."),
                       ("ابعتوا طلب الشهر", "الطرف اللي بيجهّز الطلب بيحدّث قايمة الشهر وكشف مصروفاته، ويبعتهم."),
                       ("سدّد وتابع", "الطرف التاني بيسدّد كامل أو جزئي، والاتنين بيشوفوا الحالة في ساعتها.")],
-            "notes": ["من غير إعلانات ولا تتبّع.", "الواجهة بالعربي."],
+            "notes": ["كل بيت جديد ليه أسبوعين مجاناً، وبعدهم اشتراك واحد للبيت كله.", "من غير اشتراك تقدر برضه تفتح التطبيق وتشوف كل اللي سجّلته.", "من غير إعلانات ولا تتبّع.", "الواجهة بالعربي."],
         },
     },
     {
@@ -310,11 +311,11 @@ EXTRA = {
     "masroof": {
         "en": {"captions": ["Home: what is still owed across all months, with this month’s requests and advances",
                             "The monthly request, item by item, with a button to settle it"],
-               "trust": ["Free at launch", "No ads or tracking", "Arabic interface"],
+               "trust": ["Two free weeks", "No ads or tracking", "Arabic interface"],
                "name_note": "Short for Masroof El Beit, Arabic for “the household allowance”."},
         "ar": {"captions": ["الرئيسية: المتبقي عليك في كل الشهور، وطلبات الشهر والسلف",
                             "طلب الشهر بند بند، ومعاه زرار السداد"],
-               "trust": ["مجاني عند الإطلاق", "من غير إعلانات ولا تتبّع", "واجهة عربي"]},
+               "trust": ["أول أسبوعين مجاناً", "من غير إعلانات ولا تتبّع", "واجهة عربي"]},
     },
     "sirr": {
         "en": {"captions": ["All your accounts in one place, encrypted on your phone and unlocked with your fingerprint",
@@ -452,7 +453,7 @@ T = {
         "pi_desc": "Every VersoHub product: Masroof for the household budget, Sirr for passwords, Ishtirakati for subscriptions and savings groups, Curadex for family health records, and Darsi & Madrasti for the children’s school timetable and lessons.",
         "pi_kicker": "Products", "pi_h1": "Everyday problems, solved one at a time.",
         "pi_lead": "Each VersoHub product focuses on a single part of daily life and does it well. Together they share one standard of care, clarity and privacy.",
-        "pi_note": "All our apps are built for Android and are coming soon to Google Play.",
+        "pi_note": "All our apps are built for Android. The ones already out have a Google Play button; the rest are coming soon.",
         # product page
         "pp_problem": "The problem", "pp_features": "What it does", "pp_how": "How it works",
         "pp_shots": "Inside the app", "pp_shots_ar_ui": "Screenshots of the app’s Arabic interface.", "pp_access": "Get started", "pp_access_soon": "Availability", "pp_good": "Good to know",
@@ -591,7 +592,7 @@ T = {
         "pi_desc": "كل منتجات VersoHub: مصروف البيت لميزانية البيت، وسر للباسوردات، واشتراكاتي للاشتراكات والجمعيات، وCuradex للملف الطبي للعيلة، ودرسي ومدرستي لجدول المدرسة والدروس.",
         "pi_kicker": "المنتجات", "pi_h1": "مشاكل يومية، بنحلها واحدة واحدة.",
         "pi_lead": "كل منتج من VersoHub بيركّز على جزء واحد من حياتك اليومية ويعمله صح. وكلهم ماشيين على نفس المستوى من الاهتمام والوضوح والخصوصية.",
-        "pi_note": "كل تطبيقاتنا معمولة لأندرويد، وجاية قريب على Google Play.",
+        "pi_note": "كل تطبيقاتنا معمولة لأندرويد. اللي نزل منها عليه زرار Google Play، والباقي جاي قريب.",
         "pp_problem": "المشكلة", "pp_features": "بيعمل إيه", "pp_how": "بيشتغل إزاي",
         "pp_shots": "من جوه التطبيق", "pp_access": "ابدأ دلوقتي", "pp_access_soon": "هينزل فين", "pp_good": "حلو تعرف",
         "pp_support": "الدعم", "pp_support_p": "عندك سؤال أو مشكلة في {name}؟ ابعتلنا على",

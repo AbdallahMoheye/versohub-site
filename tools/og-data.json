@@ -2,19 +2,19 @@
  "masroof": {
   "tint": "#1f7a5c",
   "soft": "#eaf6f1",
-  "live": false,
+  "live": true,
   "shot": "/assets/img/masroof-shot-1.webp",
   "ar": {
    "name": "مصروف البيت",
    "cat": "ميزانية البيت",
    "tagline": "مصروف البيت بين الطرفين، متسوّي في مكان واحد.",
-   "foot": "قريباً"
+   "foot": "على Google Play"
   },
   "en": {
    "name": "Masroof",
    "cat": "Household Budget Manager",
    "tagline": "The household budget between partners, settled in one place.",
-   "foot": "Coming soon"
+   "foot": "On Google Play"
   }
  },
  "sirr": {
