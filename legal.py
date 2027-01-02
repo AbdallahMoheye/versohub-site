@@ -38,7 +38,6 @@ LEGAL = {
             },
         },
         "sirr": {
-            "original": "https://gist.github.com/AbdallahMoheye/eae216d3cbd990fd956d2783ea7c8fcb",
             "ar": {
                 "title": "سر — سياسة الخصوصية",
                 "updated": "المطوّر: VersoHub · التواصل: support@versohub.net · سارية من: 21 ديسمبر 2026",
